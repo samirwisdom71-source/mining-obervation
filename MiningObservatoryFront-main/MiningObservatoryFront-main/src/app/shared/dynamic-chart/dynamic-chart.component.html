@@ -1,0 +1,100 @@
+<div class="flex flex-col gap-3">
+    <div>
+        <div class="flex justify-between my-5 items-center">
+            <div>
+                <div class="font-bold text-2xl text-customGray-primary dark:text-white">
+                    {{'chart_values'|translate}}
+                </div>
+            </div>
+        </div>
+        <form [formGroup]="dataSetForm">
+            <table formArrayName="rows" class="my-10"
+                class="w-full text-sm text-left rounded-t-2xl     rtl:text-right bg-customGray-light  text-customGray-dark dark:text-gray-400 table-auto">
+                <thead class="text-xs relative text-uppercase bg-customGray-light dark:bg-gray-700 dark:text-gray-400">
+                    <tr>
+                        <th>
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-center">
+                            {{'title'|translate}}
+                        </th>
+                        @for(col of columns;track col;let i = $index){
+                        <th>
+                            <div class="flex  flex-col items-center">
+                                <input [value]="columnNames[i]" (change)="onColumnNameInput(i, $event)"
+                                    class="bg-gray-50 border m-3 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomOrange-primary  block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                                    required />
+
+                                <span (click)="removeColumn(col)"
+                                    class=" rounded-full w-3 h-3 flex justify-center items-center cursor-pointer bg-red-500 p-3">
+                                    <i class="fa-solid fa-minus text-clight"></i>
+                                </span>
+                            </div>
+                        </th>
+
+                        }
+                        <th scope="col" class="px-6 py-3  text-center">
+
+                        </th>
+                        <span pTooltip="{{'Add_Column'|translate}}" tooltipPosition="right" placeholder="Right"
+                            (click)=" addColumn()" style="border-radius: 50%; position: absolute; left: 0; top: 0;"
+                            class=" rounded-full w-3 h-3 flex justify-center items-center cursor-pointer bg-green-500 p-3">
+                            <i class="fa-solid fa-plus text-clight"></i>
+                        </span>
+                    </tr>
+                </thead>
+                <tbody class="border relative">
+                    @for (row of rows.controls ;track row;let i = $index) {
+
+                    <tr [formGroupName]="i" class="bg-white border-b dark:bg-gray-800 dark:border-gray-700" scope="row">
+
+
+                        <td class="flex justify-center items-center px-6 py-3">
+                            <span (click)="DeleteDataSet(i)" style="border-radius: 50%;"
+                                class="rounded-full w-3  h-3 flex justify-center items-center cursor-pointer bg-red-500 p-3">
+                                <i class="fa-solid fa-minus text-clight"></i>
+                            </span>
+                        </td>
+
+                        <td scope="col" class="px-6 py-3 text-center">
+                            <div>
+                                <input formControlName="name" type="text" id="name"
+                                    class="bg-gray-50border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                                    placeholder="" required />
+                            </div>
+                        </td>
+                        @for (col of columns;track col;let i=$index) {
+                        <td>
+                            <input [formControlName]="col" type="string" id="value"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block  p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                                placeholder="{{'values'|translate}}" required />
+                        </td>
+                        }
+                        <td scope="col" class="px-6 py-3 text-center">
+                            <div class="flex gap-3">
+                                @if(isEditMode&&i==selectRowIndex){
+                                <button [disabled]="row.get('value')?.hasError('required')||row.get('value')?.invalid"
+                                    class="c-btn bg-customOrange-primary text-clight" (click)="saveNewRow(i)">
+                                    {{'save'|translate}}
+                                </button>
+                                }
+
+                                <button class="c-btn bg-customOrange-light rounded-full text-clight"
+                                    (click)="ediRow(i)">
+                                    <i class="fa-solid fa-pen text-customGreen-dark"></i>
+                                </button>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    }
+                    <span pTooltip="{{'Add_Row'|translate}}" tooltipPosition="right" placeholder="Right"
+                        (click)="addRow()" style="border-radius: 50%; position: absolute; right: 0; bottom: 0;"
+                        class=" rounded-full w-3 h-3 flex justify-center items-center cursor-pointer bg-green-500 p-3">
+                        <i class="fa-solid fa-plus text-clight"></i>
+                    </span>
+                </tbody>
+            </table>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+# Copy to C:\inetpub\mining-observatory\api\appsettings.Production.json
+# Fill secrets — do NOT commit the real file to Git.
+
+{
+  "FeatureFlags": {
+    "EnableSwagger": true
+  },
+  "ApiProduction": {
+    "UseForwardedHeaders": true,
+    "KnownProxies": []
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=YOUR_SQL_SERVER;Initial Catalog=MiningObservatoryV1;User Id=YOUR_USER;Password=YOUR_PASSWORD;TrustServerCertificate=True"
+  },
+  "JWT": {
+    "Key": "REPLACE_WITH_SECURE_BASE64_KEY",
+    "Issuer": "MiningObservatoryApi",
+    "Audience": "MiningObservatoryUsers",
+    "DurationInDays": 30
+  },
+  "AlgoliaConfig": {
+    "AppId": "YOUR_ALGOLIA_APP_ID",
+    "SearchAPIKey": "YOUR_ALGOLIA_SEARCH_KEY",
+    "WriteAPIKey": "YOUR_ALGOLIA_WRITE_KEY",
+    "Index": "mining_observatory_data_index"
+  },
+  "CloudflareTurnstile": {
+    "SecretKey": "YOUR_TURNSTILE_SECRET"
+  },
+  "EmailSettings": {
+    "DisplayName": "Marsad Platform",
+    "MailHost": "smtp.office365.com",
+    "MailFrom": "your-sender@domain.com",
+    "MailUserName": "your-sender@domain.com",
+    "MailPassword": "YOUR_SMTP_PASSWORD",
+    "MailPort": "587",
+    "enableSSL": "true"
+  },
+  "AllowedOrigins": {
+    "AllowedOrigins": [
+      "https://fmo.fnrc.gov.ae"
+    ]
+  },
+  "AppSettings": {
+    "ApiUrl": "https://fmo.fnrc.gov.ae/",
+    "ClientUrl": "https://fmo.fnrc.gov.ae/"
+  }
+}

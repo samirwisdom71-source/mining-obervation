@@ -1,0 +1,74 @@
+@font-face {
+  font-family: "Cairo";
+  src: url("/fonts/Cairo/static/Cairo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cairo";
+  src: url("/fonts/Cairo/static/Cairo-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cairo";
+  src: url("/fonts/Cairo/static/Cairo-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cairo";
+  src: url("/fonts/Cairo/static/Cairo-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+}
+
+.public-site .btn:focus,
+.public-site .btn:active:focus,
+.public-site .btn-link.nav-link:focus,
+.public-site .form-control:focus,
+.public-site .form-check-input:focus,
+.portal-admin .btn:focus,
+.portal-admin .form-control:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.2rem rgba(247, 147, 43, 0.45);
+  border-color: #f7932b;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}

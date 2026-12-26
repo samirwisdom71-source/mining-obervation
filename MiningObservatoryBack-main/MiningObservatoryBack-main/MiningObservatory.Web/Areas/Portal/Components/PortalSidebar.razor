@@ -1,0 +1,108 @@
+@inject IPortalNavigationService Navigation
+@inject AuthenticationStateProvider AuthState
+@inject NavigationManager Nav
+
+<aside id="portal-sidebar" class="portal-sidebar" aria-label="@(IsRtl ? "قائمة البوابة" : "Portal navigation")">
+    <nav>
+        <ul class="portal-nav-list">
+            @foreach (var item in _visibleItems)
+            {
+                @if (item.Children.Count > 0)
+                {
+                    var expanded = Navigation.IsGroupActive(item, _currentPath);
+                    var groupActive = expanded;
+                    <li class="portal-nav-item portal-nav-group @(groupActive ? "portal-nav-group-active" : "") @(expanded ? "portal-nav-group-expanded" : "")"
+                        data-portal-nav-group>
+                        <button type="button"
+                                class="portal-nav-link portal-nav-group-toggle @(groupActive ? "portal-nav-group-open" : "")"
+                                data-portal-nav-group-toggle
+                                aria-expanded="@(expanded ? "true" : "false")"
+                                aria-controls="portal-nav-@item.Id">
+                            <span class="portal-nav-icon">
+                                <i class="bi @item.Icon" aria-hidden="true"></i>
+                            </span>
+                            @if (!Collapsed)
+                            {
+                                <span class="portal-nav-label">@item.Label(IsRtl)</span>
+                                <i class="bi bi-chevron-down portal-nav-chevron @(expanded ? "expanded" : "")" aria-hidden="true"></i>
+                            }
+                        </button>
+                        @if (!Collapsed)
+                        {
+                            <ul id="portal-nav-@item.Id"
+                                class="portal-nav-sublist @(!expanded ? "portal-nav-sublist-collapsed" : "")">
+                                @foreach (var child in item.Children)
+                                {
+                                    <li class="portal-nav-subitem">
+                                        <PortalNavLink Href="@child.Href" CssClass="portal-nav-link portal-nav-sublink" Title="@child.Label(IsRtl)">
+                                            <span class="portal-nav-subicon">
+                                                <i class="bi @(child.Icon ?? "bi-arrow-left-short")" aria-hidden="true"></i>
+                                            </span>
+                                            <span class="portal-nav-label">@child.Label(IsRtl)</span>
+                                        </PortalNavLink>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </li>
+                }
+                else
+                {
+                    var linkClass = $"portal-nav-link {(item.IsEnabled ? "" : "disabled")}";
+                    var isFa = item.Icon?.StartsWith("fa-", StringComparison.Ordinal) == true;
+                    <li class="portal-nav-item">
+                        @if (item.IsEnabled)
+                        {
+                            <PortalNavLink Href="@item.Href" CssClass="@linkClass" Title="@item.Label(IsRtl)">
+                                <span class="portal-nav-icon">
+                                    @if (isFa)
+                                    {
+                                        <i class="@item.Icon" aria-hidden="true"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi @item.Icon" aria-hidden="true"></i>
+                                    }
+                                </span>
+                                @if (!Collapsed)
+                                {
+                                    <span class="portal-nav-label">@item.Label(IsRtl)</span>
+                                }
+                            </PortalNavLink>
+                        }
+                        else
+                        {
+                            <span class="@linkClass" title="@(IsRtl ? "قريباً" : "Coming soon")">
+                                @if (!Collapsed)
+                                {
+                                    <span class="portal-nav-label">@item.Label(IsRtl)</span>
+                                }
+                            </span>
+                        }
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+</aside>
+
+@code {
+    [Parameter] public bool Collapsed { get; set; }
+    [Parameter] public bool IsRtl { get; set; }
+
+    private IReadOnlyList<PortalNavItem> _visibleItems = Array.Empty<PortalNavItem>();
+    private string _currentPath = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await AuthState.GetAuthenticationStateAsync();
+        var user = state.User;
+        _visibleItems = Navigation.GetMenuItems(IsRtl)
+            .Where(item => item.Roles.Any(user.IsInRole))
+            .ToList();
+
+        _currentPath = Nav.ToBaseRelativePath(Nav.Uri);
+        if (!string.IsNullOrEmpty(_currentPath) && !_currentPath.StartsWith('/'))
+            _currentPath = "/" + _currentPath;
+    }
+}

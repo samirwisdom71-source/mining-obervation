@@ -1,0 +1,23 @@
+/* Portal design tokens — aligned with Angular portal sidebar & tables */
+:root {
+  --portal-primary: #4156a5;
+  --portal-primary-dark: #2b396e;
+  --portal-accent: #f7932b;
+  --portal-accent-light: #fde9d5;
+  --portal-accent-dark: #a5621d;
+  --portal-green: #79953f;
+  --portal-sidebar-bg: #ffffff;
+  --portal-sidebar-text: #212121;
+  --portal-sidebar-width: 16rem;
+  --portal-sidebar-collapsed: 3.75rem;
+  --portal-topbar-height: 3.5rem;
+  --portal-content-bg: #f7f7f7;
+  --portal-card-bg: #ffffff;
+  --portal-border: #e1e3e5;
+  --portal-text: #212121;
+  --portal-text-muted: #8e8e8e;
+  --portal-table-head: #f7f7f7;
+  --portal-shadow: 0 4px 6px -4px rgba(27, 29, 33, 0.25);
+  --portal-radius: 0.5rem;
+  --portal-font: "Cairo", "Segoe UI", Tahoma, sans-serif;
+}

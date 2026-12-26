@@ -1,0 +1,54 @@
+@inject LeafletInterop Leaflet
+@implements IAsyncDisposable
+
+<div class="portal-card p-2 mb-3">
+    <p class="small text-muted mb-2">@(IsRtl ? "انقر على الخريطة لتعيين الإحداثيات" : "Click the map to set coordinates")</p>
+    <div id="@_mapId" style="min-height:240px;border-radius:8px;"></div>
+    <div class="small text-muted mt-2">
+        @(IsRtl ? "العرض" : "Lat"): <strong>@Latitude.ToString("F5")</strong> —
+        @(IsRtl ? "الطول" : "Lng"): <strong>@Longitude.ToString("F5")</strong>
+    </div>
+</div>
+
+@code {
+    [Parameter] public double Latitude { get; set; } = 25.276987;
+    [Parameter] public double Longitude { get; set; } = 56.34115;
+    [Parameter] public EventCallback<(double Lat, double Lng)> CoordinatesChanged { get; set; }
+    [Parameter] public bool IsRtl { get; set; } = true;
+
+    private readonly string _mapId = $"picker-{Guid.NewGuid():N}";
+    private DotNetObjectReference<LeafletCoordinatePicker>? _dotNetRef;
+    private bool _initialized;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || _initialized) return;
+        var lat = Latitude == 0 && Longitude == 0 ? 25.276987 : Latitude;
+        var lng = Latitude == 0 && Longitude == 0 ? 56.34115 : Longitude;
+        _dotNetRef = DotNetObjectReference.Create(this);
+        await Leaflet.InitPickerAsync(_mapId, lat, lng, 8, _dotNetRef);
+        _initialized = true;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_initialized)
+            await Leaflet.SetPickerMarkerAsync(_mapId, Latitude, Longitude);
+    }
+
+    [JSInvokable]
+    public async Task OnMapClick(double lat, double lng)
+    {
+        Latitude = lat;
+        Longitude = lng;
+        await CoordinatesChanged.InvokeAsync((lat, lng));
+        StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_initialized)
+            await Leaflet.DisposeMapAsync(_mapId);
+        _dotNetRef?.Dispose();
+    }
+}

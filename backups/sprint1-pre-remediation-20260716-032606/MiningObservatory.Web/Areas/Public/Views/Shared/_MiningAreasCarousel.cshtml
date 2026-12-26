@@ -1,0 +1,97 @@
+@model MiningObservatory.Web.ViewModels.Public.MiningMapsSectionViewModel
+
+@{
+
+    var items = Model?.Items ?? Array.Empty<MiningObservatory.Web.ViewModels.Public.MiningMapItemViewModel>();
+
+    var isRtl = ViewData["IsRtl"] as bool? ?? true;
+
+}
+
+<section class="fmo-mining-areas-section">
+
+    <div class="container fmo-mining-areas-inner">
+
+        <h2 class="fmo-minerals-section-title fmo-mining-areas-heading">@Model?.SectionTitle</h2>
+
+        @if (items.Count > 0)
+
+        {
+
+            <div class="fmo-carousel-host fmo-mining-carousel-host" data-fmo-carousel data-interval="3000">
+
+                <button type="button" class="fmo-carousel-btn fmo-carousel-prev" aria-label="Previous">
+
+                    <i class="fa-solid fa-chevron-left"></i>
+
+                </button>
+
+                <div class="fmo-carousel-viewport" dir="ltr">
+
+                    <div class="fmo-carousel-track fmo-mining-maps-track">
+
+                        @foreach (var map in items)
+
+                        {
+
+                            <div class="fmo-carousel-item fmo-mining-map-item" dir="@(isRtl ? "rtl" : "ltr")">
+
+                                <article class="fmo-mining-map-card cus-shadow">
+
+                                    <div class="fmo-mining-map-title text-center fw-semibold py-2">@map.Title</div>
+
+                                    <div class="fmo-mining-map-img-wrap overflow-hidden">
+
+                                        @if (!string.IsNullOrWhiteSpace(map.ImageSrc))
+
+                                        {
+
+                                            <img src="@map.ImageSrc" alt="@map.Title" loading="lazy" />
+
+                                        }
+
+                                        else
+
+                                        {
+
+                                            <div class="fmo-mining-map-placeholder"></div>
+
+                                        }
+
+                                    </div>
+
+                                    @if (!string.IsNullOrWhiteSpace(map.SubTitle))
+
+                                    {
+
+                                        <div class="fmo-mining-map-subtitle fmo-mining-map-subtitle-mobile">@map.SubTitle</div>
+
+                                    }
+
+                                </article>
+
+                            </div>
+
+                        }
+
+                    </div>
+
+                </div>
+
+                <button type="button" class="fmo-carousel-btn fmo-carousel-next" aria-label="Next">
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+                <div class="fmo-carousel-dots" data-fmo-carousel-dots aria-hidden="true"></div>
+
+            </div>
+
+        }
+
+    </div>
+
+</section>
+
+

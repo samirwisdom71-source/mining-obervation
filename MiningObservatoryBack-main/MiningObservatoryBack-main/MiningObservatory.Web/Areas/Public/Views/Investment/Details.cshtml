@@ -1,0 +1,36 @@
+@model InvestmentDetailsViewModel
+@{
+    var isRtl = Model.IsRtl;
+}
+<partial name="_DetailHero" model="Model.Hero" />
+<div class="container py-4 fmo-investment-detail">
+    @if (!string.IsNullOrWhiteSpace(Model.TotalImports) || !string.IsNullOrWhiteSpace(Model.TotalExports))
+    {
+        <div class="row g-3 mb-4">
+            @if (!string.IsNullOrWhiteSpace(Model.TotalImports))
+            {
+                <div class="col-md-6">
+                    <div class="fmo-kpi-tile p-3">
+                        <strong>@(isRtl ? "إجمالي الواردات" : "Total imports")</strong>
+                        <div class="mt-1">@Model.TotalImports</div>
+                    </div>
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.TotalExports))
+            {
+                <div class="col-md-6">
+                    <div class="fmo-kpi-tile p-3">
+                        <strong>@(isRtl ? "إجمالي الصادرات" : "Total exports")</strong>
+                        <div class="mt-1">@Model.TotalExports</div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    <div class="fmo-richtext study-body">@Html.Raw(Model.Body)</div>
+</div>
+<p class="container pb-4"><a asp-action="Index" class="c-btn">@(isRtl ? "← فرص الاستثمار" : "← Investment list")</a></p>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/public-sprint3-business.css" asp-append-version="true" />
+}

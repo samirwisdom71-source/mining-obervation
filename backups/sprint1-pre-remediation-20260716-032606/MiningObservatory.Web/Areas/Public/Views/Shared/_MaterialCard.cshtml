@@ -1,0 +1,20 @@
+@model MiningObservatory.Web.ViewModels.Public.MaterialCardViewModel
+<div class="col-6 col-md-4 col-lg-3">
+    <a asp-area="Public" asp-controller="Minerals" asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none text-reset">
+    <div class="card h-100 border-0 shadow-sm fmo-material-card">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageSrc))
+        {
+            <img src="@Model.ImageSrc" class="card-img-top fmo-material-img" alt="@Model.Name" loading="lazy" />
+        }
+        else
+        {
+            <div class="fmo-material-placeholder bg-light d-flex align-items-center justify-content-center">
+                <span class="text-muted small">—</span>
+            </div>
+        }
+        <div class="card-body text-center py-3">
+            <h3 class="h6 fw-bold text-primary mb-0">@Model.Name</h3>
+        </div>
+    </div>
+    </a>
+</div>

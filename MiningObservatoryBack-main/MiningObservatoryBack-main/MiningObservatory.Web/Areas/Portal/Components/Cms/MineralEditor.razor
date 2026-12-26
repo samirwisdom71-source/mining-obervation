@@ -1,0 +1,233 @@
+@using MiningObservatory.Web.Areas.Portal.Models.Cms
+
+<EditForm Model="Model" OnValidSubmit="HandleSave">
+    <AdminValidationSummary />
+
+    <div class="portal-card p-3 mb-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الاسم (عربي)" : "Name (AR)")</label>
+                <input class="form-control" dir="rtl" @bind="Model.Name" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الاسم (إنجليزي)" : "Name (EN)")</label>
+                <input class="form-control" dir="ltr" @bind="Model.NameEn" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف (عربي)" : "Description (AR)")</label>
+                <textarea class="form-control" dir="rtl" rows="4" @bind="Model.Description"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف (إنجليزي)" : "Description (EN)")</label>
+                <textarea class="form-control" dir="ltr" rows="4" @bind="Model.DescriptionEn"></textarea>
+            </div>
+            <div class="col-12">
+                <ImageUpload Label="@(IsRtl ? "صورة المعدن" : "Mineral image")"
+                             PreviewUrl="@MainImagePreview"
+                             FileChanged="f => Model.MineralsImage = f" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">@(IsRtl ? "الحالة" : "Status")</label>
+                <input class="form-control" @bind="Model.Status" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">@(IsRtl ? "ترتيب العرض" : "Display order")</label>
+                <input type="number" class="form-control" @bind="Model.DisplayOrder" />
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="mineralVisible" @bind="Model.Visible" />
+                    <label class="form-check-label" for="mineralVisible">@(IsRtl ? "ظاهر" : "Visible")</label>
+                </div>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="mineralApproved" @bind="Model.Approved" />
+                    <label class="form-check-label" for="mineralApproved">@(IsRtl ? "معتمد" : "Approved")</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="portal-card p-3 mb-3">
+        <h3 class="h6 mb-3">@(IsRtl ? "الوصف الجيولوجي والمراجعة" : "Geological description and review")</h3>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف الجيولوجي (عربي)" : "Geological description (AR)")</label>
+                <textarea class="form-control" dir="rtl" rows="4" @bind="Model.GeologicalDescriptionAr"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف الجيولوجي (إنجليزي)" : "Geological description (EN)")</label>
+                <textarea class="form-control" dir="ltr" rows="4" @bind="Model.GeologicalDescriptionEn"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "وصف الموقع (عربي)" : "Location description (AR)")</label>
+                <textarea class="form-control" dir="rtl" rows="3" @bind="Model.LocationDescriptionAr"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "وصف الموقع (إنجليزي)" : "Location description (EN)")</label>
+                <textarea class="form-control" dir="ltr" rows="3" @bind="Model.LocationDescriptionEn"></textarea>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">@(IsRtl ? "مرجع الخريطة" : "Map reference")</label>
+                <input class="form-control" @bind="Model.MapReference" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">@(IsRtl ? "المصدر المرجعي" : "Reference source")</label>
+                <input class="form-control" @bind="Model.ReferenceSource" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">@(IsRtl ? "تم التحقق بواسطة" : "Verified by")</label>
+                <input class="form-control" @bind="Model.VerifiedBy" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">@(IsRtl ? "آخر مراجعة" : "Last reviewed")</label>
+                <InputDate class="form-control" @bind-Value="Model.LastReviewed" />
+            </div>
+        </div>
+    </div>
+
+    <div class="portal-card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="h6 mb-0">@(IsRtl ? "الخصائص" : "Properties")</h3>
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="AddProperty">+</button>
+        </div>
+        @foreach (var (prop, idx) in Model.Properties.Select((p, i) => (p, i)))
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="row g-2">
+                    <div class="col-md-3"><input class="form-control form-control-sm" placeholder="AR title" dir="rtl" @bind="prop.Title" /></div>
+                    <div class="col-md-3"><input class="form-control form-control-sm" placeholder="EN title" dir="ltr" @bind="prop.TitleEn" /></div>
+                    <div class="col-md-3"><input class="form-control form-control-sm" placeholder="AR desc" dir="rtl" @bind="prop.Description" /></div>
+                    <div class="col-md-2"><input class="form-control form-control-sm" placeholder="EN desc" dir="ltr" @bind="prop.DescriptionEn" /></div>
+                    <div class="col-md-1 text-end">
+                        <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                        Icon="fa-solid fa-xmark"
+                                        OnClick="@(() => RemoveProperty(idx))" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="portal-card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="h6 mb-0">@(IsRtl ? "مواقع المعدن" : "Mineral locations")</h3>
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="AddLocation">+</button>
+        </div>
+        <p class="small text-muted">@(IsRtl ? "اترك الحقول فارغة حتى توفر الإدارة بيانات رسمية. لن تظهر المواقع غير المعتمدة للعامة." : "Leave blank until official data is available. Unapproved locations are hidden publicly.")</p>
+        @foreach (var (loc, idx) in Model.Locations.Select((p, i) => (p, i)))
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="row g-2">
+                    <div class="col-md-3"><textarea class="form-control form-control-sm" dir="rtl" rows="2" @bind="loc.LocationDescriptionAr" placeholder="AR location"></textarea></div>
+                    <div class="col-md-3"><textarea class="form-control form-control-sm" dir="ltr" rows="2" @bind="loc.LocationDescriptionEn" placeholder="EN location"></textarea></div>
+                    <div class="col-md-2"><input class="form-control form-control-sm" @bind="loc.Governorate" placeholder="Governorate" /></div>
+                    <div class="col-md-2"><input class="form-control form-control-sm" @bind="loc.Region" placeholder="Region" /></div>
+                    <div class="col-md-2"><input class="form-control form-control-sm" @bind="loc.MapLayer" placeholder="Map layer" /></div>
+                    <div class="col-md-2"><input type="number" step="0.000001" class="form-control form-control-sm" @bind="loc.Latitude" placeholder="Latitude" /></div>
+                    <div class="col-md-2"><input type="number" step="0.000001" class="form-control form-control-sm" @bind="loc.Longitude" placeholder="Longitude" /></div>
+                    <div class="col-md-2"><input class="form-control form-control-sm" @bind="loc.GisReference" placeholder="GIS ref" /></div>
+                    <div class="col-md-2"><input class="form-control form-control-sm" @bind="loc.ReferenceSource" placeholder="Source" /></div>
+                    <div class="col-md-2"><input class="form-control form-control-sm" @bind="loc.VerifiedBy" placeholder="Verified by" /></div>
+                    <div class="col-md-1"><input type="number" class="form-control form-control-sm" @bind="loc.DisplayOrder" placeholder="#" /></div>
+                    <div class="col-md-3 d-flex gap-3 align-items-center">
+                        <label class="form-check-label"><input type="checkbox" class="form-check-input me-1" @bind="loc.Visible" />@(IsRtl ? "ظاهر" : "Visible")</label>
+                        <label class="form-check-label"><input type="checkbox" class="form-check-input me-1" @bind="loc.Approved" />@(IsRtl ? "معتمد" : "Approved")</label>
+                    </div>
+                    <div class="col-md-1 text-end">
+                        <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                        Icon="fa-solid fa-xmark"
+                                        OnClick="@(() => RemoveLocation(idx))" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="portal-card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="h6 mb-0">@(IsRtl ? "درجات الخام" : "Ore grades")</h3>
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="AddOreGrade">+</button>
+        </div>
+        <p class="small text-muted">@(IsRtl ? "لا تدخل درجات إلا من مصدر رسمي معتمد." : "Only enter grades from an approved official source.")</p>
+        @foreach (var (grade, idx) in Model.OreGrades.Select((p, i) => (p, i)))
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-2"><input class="form-control form-control-sm" @bind="grade.OreGrade" placeholder="Grade" /></div>
+                    <div class="col-md-2"><input class="form-control form-control-sm" @bind="grade.Unit" placeholder="Unit" /></div>
+                    <div class="col-md-3"><input class="form-control form-control-sm" @bind="grade.Source" placeholder="Source" /></div>
+                    <div class="col-md-2"><InputDate class="form-control form-control-sm" @bind-Value="grade.VerifiedDate" /></div>
+                    <div class="col-md-1"><input type="number" class="form-control form-control-sm" @bind="grade.DisplayOrder" placeholder="#" /></div>
+                    <div class="col-md-1"><label class="form-check-label"><input type="checkbox" class="form-check-input me-1" @bind="grade.Visible" />@(IsRtl ? "ظاهر" : "Visible")</label></div>
+                    <div class="col-md-1"><label class="form-check-label"><input type="checkbox" class="form-check-input me-1" @bind="grade.Approved" />@(IsRtl ? "معتمد" : "Approved")</label></div>
+                    <div class="col-md-1 text-end">
+                        <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                        Icon="fa-solid fa-xmark"
+                                        OnClick="@(() => RemoveOreGrade(idx))" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="portal-card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="h6 mb-0">@(IsRtl ? "الصناعات / المعرض" : "Industries gallery")</h3>
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="AddIndustry">+</button>
+        </div>
+        @foreach (var (ind, idx) in Model.Industries.Select((p, i) => (p, i)))
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-3"><input class="form-control form-control-sm" dir="rtl" @bind="ind.Title" placeholder="AR" /></div>
+                    <div class="col-md-3"><input class="form-control form-control-sm" dir="ltr" @bind="ind.TitleEn" placeholder="EN" /></div>
+                    <div class="col-md-4">
+                        <ImageUpload Label=""
+                                     PreviewUrl="@(ind.IndustryImage is null ? PublicMediaUrls.MineralImage(ApiBaseUrl, ind.IndustryImagePath) : null)"
+                                     FileChanged="f => ind.IndustryImage = f" />
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                        Icon="fa-solid fa-xmark"
+                                        OnClick="@(() => RemoveIndustry(idx))" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <AdminFormActions IsRtl="IsRtl" IsSaving="IsSaving" CancelHref="@CancelHref" />
+</EditForm>
+
+@code {
+    [Parameter] public PortalMineralEditModel Model { get; set; } = new();
+    [Parameter] public bool IsRtl { get; set; } = true;
+    [Parameter] public bool IsSaving { get; set; }
+    [Parameter] public string ApiBaseUrl { get; set; } = "";
+    [Parameter] public string CancelHref { get; set; } = "/portal/mineral-list-management";
+    [Parameter] public EventCallback OnSave { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        Model.Properties ??= [];
+        Model.Industries ??= [];
+        Model.Locations ??= [];
+        Model.OreGrades ??= [];
+    }
+
+    private string? MainImagePreview =>
+        Model.MineralsImage is not null ? null : PublicMediaUrls.MineralImage(ApiBaseUrl, Model.MineralsImagePath);
+
+    private void AddProperty() => Model.Properties.Add(new PortalMineralPropertyModel());
+    private void RemoveProperty(int index) { if (index >= 0 && index < Model.Properties.Count) Model.Properties.RemoveAt(index); }
+    private void AddIndustry() => Model.Industries.Add(new PortalMineralIndustryModel());
+    private void RemoveIndustry(int index) { if (index >= 0 && index < Model.Industries.Count) Model.Industries.RemoveAt(index); }
+    private void AddLocation() => Model.Locations.Add(new PortalMineralLocationModel());
+    private void RemoveLocation(int index) { if (index >= 0 && index < Model.Locations.Count) Model.Locations.RemoveAt(index); }
+    private void AddOreGrade() => Model.OreGrades.Add(new PortalMineralOreGradeModel());
+    private void RemoveOreGrade(int index) { if (index >= 0 && index < Model.OreGrades.Count) Model.OreGrades.RemoveAt(index); }
+
+    private async Task HandleSave() => await OnSave.InvokeAsync();
+}

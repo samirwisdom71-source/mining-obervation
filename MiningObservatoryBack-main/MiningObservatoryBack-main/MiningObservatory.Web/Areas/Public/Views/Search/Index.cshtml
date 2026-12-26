@@ -1,0 +1,42 @@
+@model MiningObservatory.Web.ViewModels.Public.SearchResultsViewModel
+@{
+    var isRtl = Model.IsRtl;
+}
+<section class="container py-4">
+    <h1 class="h3 mb-3">@(isRtl ? "نتائج البحث" : "Search results")</h1>
+    @if (!Model.AlgoliaConfigured)
+    {
+        <div class="alert alert-warning">@(isRtl ? "البحث غير مُعد — راجع AlgoliaConfig." : "Search is not configured — check AlgoliaConfig.")</div>
+    }
+    else if (string.IsNullOrWhiteSpace(Model.Query))
+    {
+        <p class="text-muted">@(isRtl ? "أدخل كلمة بحث." : "Enter a search term.")</p>
+    }
+    else if (Model.Hits.Count == 0)
+    {
+        <p class="text-muted">@(isRtl ? $"لا نتائج لـ «{Model.Query}»." : $"No results for \"{Model.Query}\".")</p>
+    }
+    else
+    {
+        <p class="text-muted mb-3">@(isRtl ? $"{Model.Hits.Count} نتيجة" : $"{Model.Hits.Count} results")</p>
+        <div class="list-group">
+            @foreach (var hit in Model.Hits)
+            {
+                var title = isRtl ? hit.Title : (hit.TitleEn ?? hit.Title);
+                <a href="@hit.Route" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h2 class="h6 mb-1">@title</h2>
+                        @if (!string.IsNullOrEmpty(hit.TypeLabel))
+                        {
+                            <small class="text-muted">@hit.TypeLabel</small>
+                        }
+                    </div>
+                    @if (!string.IsNullOrEmpty(hit.Snippet))
+                    {
+                        <p class="mb-1 small text-muted">@hit.Snippet</p>
+                    }
+                </a>
+            }
+        </div>
+    }
+</section>

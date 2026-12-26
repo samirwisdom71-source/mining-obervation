@@ -1,0 +1,84 @@
+@page "/portal/notifications"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@implements IDisposable
+@inject IPortalNotificationService Notifications
+
+<PageTitle>@(IsRtl ? "مركز الإشعارات" : "Notification center")</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">@(IsRtl ? "مركز الإشعارات" : "Notification center")</h1>
+    <div class="d-flex gap-2 align-items-center">
+        <span class="badge bg-secondary">@Notifications.ConnectionState</span>
+        @if (Notifications.UnreadCount > 0)
+        {
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="MarkAllRead">
+                @(IsRtl ? "تعليم الكل كمقروء" : "Mark all read")
+            </button>
+        }
+        <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="Refresh">
+            <i class="bi bi-arrow-clockwise"></i>
+        </button>
+    </div>
+</div>
+
+@if (Notifications.Notifications.Count == 0)
+{
+    <EmptyState Title="@(IsRtl ? "لا إشعارات" : "No notifications")"
+                Message="@(IsRtl ? "ستظهر الإشعارات الجديدة هنا." : "New notifications will appear here.")" />
+}
+else
+{
+    <div class="portal-card overflow-hidden">
+        <ul class="list-group list-group-flush">
+            @foreach (var n in Notifications.Notifications)
+            {
+                <li class="list-group-item @(n.IsRead ? "" : "bg-light")">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold">@n.Title</div>
+                            <div class="small text-muted">@n.Message</div>
+                            <div class="smaller text-muted">@n.CreatedAt.ToLocalTime().ToString("g")</div>
+                            @if (!string.IsNullOrEmpty(n.Type))
+                            {
+                                <span class="badge bg-info text-dark mt-1">@n.Type</span>
+                            }
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            @if (!string.IsNullOrEmpty(n.LinkUrl))
+                            {
+                                <a href="@n.LinkUrl" class="btn btn-sm btn-outline-primary">@(IsRtl ? "فتح" : "Open")</a>
+                            }
+                            @if (!n.IsRead)
+                            {
+                                <button type="button" class="btn btn-sm btn-link" @onclick="() => MarkOne(n.Id)">
+                                    @(IsRtl ? "مقروء" : "Read")
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        SetBreadcrumbs((IsRtl ? "مركز الإشعارات" : "Notifications", null));
+        Notifications.OnChange += OnNotificationsChanged;
+    }
+
+    protected override async Task OnInitializedAsync() =>
+        await Notifications.StartConnectionAsync();
+
+    private async Task MarkOne(int id) => await Notifications.MarkAsReadAsync(id);
+    private async Task MarkAllRead() => await Notifications.MarkAllAsReadAsync();
+    private async Task Refresh() => await Notifications.RefreshFromApiAsync();
+
+    private void OnNotificationsChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Notifications.OnChange -= OnNotificationsChanged;
+}

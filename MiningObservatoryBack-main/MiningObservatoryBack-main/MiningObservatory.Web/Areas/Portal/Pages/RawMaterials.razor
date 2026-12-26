@@ -1,0 +1,12 @@
+@page "/portal/raw-materials"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+
+<PageTitle>@(IsRtl ? "المواد الخام" : "Raw materials")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "قسم المواد الخام" : "Raw materials section")</h1>
+<SectionMetricEditor StaticId="@PortalStaticIds.RawMaterialsId" IsRtl="IsRtl" />
+
+@code {
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "المعادن" : "Minerals", "/portal/minerals-management"), (IsRtl ? "المواد الخام" : "Raw materials", null)!);
+}

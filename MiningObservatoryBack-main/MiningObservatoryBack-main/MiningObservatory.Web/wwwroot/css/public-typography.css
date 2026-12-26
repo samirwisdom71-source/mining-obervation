@@ -1,0 +1,67 @@
+/* Public typography tokens — final font family/size subject to client confirmation */
+:root {
+  --fmo-font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  --fmo-type-page-title: clamp(1.75rem, 2.5vw, 2.25rem);
+  --fmo-type-section-title: clamp(1.35rem, 2vw, 1.75rem);
+  --fmo-type-card-title: clamp(1rem, 1.4vw, 1.125rem);
+  --fmo-type-body: 1rem;
+  --fmo-type-meta: 0.875rem;
+}
+
+.public-site {
+  font-family: var(--fmo-font-family);
+  font-size: var(--fmo-type-body);
+}
+
+.public-site .display-6,
+.public-site .fmo-hero-title {
+  font-size: var(--fmo-type-page-title);
+  line-height: 1.2;
+}
+
+.public-site .fmo-blue-heading,
+.public-site .fmo-section-title {
+  font-size: var(--fmo-type-section-title);
+  line-height: 1.25;
+}
+
+.public-site .fmo-company-card h3,
+.public-site .fmo-material-card h3,
+.public-site .fmo-investment-card h3,
+.public-site .fmo-study-card-title {
+  font-size: var(--fmo-type-card-title);
+  line-height: 1.35;
+}
+
+.public-site .small,
+.public-site .text-muted.small,
+.public-site time {
+  font-size: var(--fmo-type-meta);
+}
+
+.fmo-card-media,
+.fmo-material-card .fmo-material-img,
+.fmo-card-img,
+.fmo-detail-hero-img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.fmo-public-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fmo-hero-video {
+    display: none;
+  }
+
+  .fmo-hero-fallback {
+    display: block !important;
+    background: url("/images/placeholders/hero-poster.svg") center/cover no-repeat;
+    min-height: 100%;
+  }
+}

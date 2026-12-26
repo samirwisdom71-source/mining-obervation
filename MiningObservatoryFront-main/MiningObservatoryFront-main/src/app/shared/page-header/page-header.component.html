@@ -1,0 +1,26 @@
+<div class="min-h-52 py-16 overflow-hidden"
+    style="background: url('images/pattern.png') no-repeat center center; background-size: cover;">
+    @if(isAllowedToEdit&&staticId){
+
+    <div class="flex container justify-between">
+        <div>
+
+        </div>
+        <button class="c-btn bg-customOrange-light rounded-full text-clight flex-shrink-0"
+            [routerLink]="['/portal','page-header-management',staticId]">
+            <i class="fa-solid fa-pen text-customGreen-dark"></i>
+        </button>
+    </div>
+    }
+    <div class="container flex flex-col gap-8">
+        <div class="overflow-hidden">
+            <ng-content selector="[breadcrumb]"></ng-content>
+        </div>
+        <div class="text-2xl font-bold text-[#512A2A] break-words overflow-hidden text-ellipsis">
+            {{mainTitel}}
+        </div>
+        <div class="overflow-hidden">
+            <ng-content selector="[desc]"></ng-content>
+        </div>
+    </div>
+</div>

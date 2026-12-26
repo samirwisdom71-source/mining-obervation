@@ -1,0 +1,94 @@
+@model MiningObservatory.Web.ViewModels.Public.HomeIndexViewModel
+@{
+    var isRtl = Model.IsRtl;
+    ViewData["BodyClass"] = "public-home";
+    ViewData["IsRtl"] = isRtl;
+    var facilitiesDetailsUrl = Url.Action("Index", "Facilities", new { area = "Public" });
+    var logisticsDetailsUrl = facilitiesDetailsUrl;
+}
+
+<partial name="_HeroSection" model="Model" />
+
+<div class="fmo-home-body">
+    @if (Model.WorkforceNumbers != null)
+    {
+        <div class="animate-on-scroll">
+            <partial name="_NumbersSection" model="Model.WorkforceNumbers" />
+        </div>
+    }
+
+    <partial name="_WhyObservatorySection" model="Model.About" />
+
+    @if (Model.MiningFacilitiesPreview != null)
+    {
+        <div class="bg-light animate-on-scroll fmo-home-section">
+            @{
+                ViewData["SectionTitle"] = isRtl ? "المرافق التعدينية" : "Mining facilities";
+                ViewData["DetailsUrl"] = facilitiesDetailsUrl;
+            }
+            <partial name="_HomeSectionHeader" />
+            <partial name="_SectionMetrics" model="Model.MiningFacilitiesPreview" />
+        </div>
+    }
+
+    <partial name="_ResearchStudiesSection" model="Model" />
+
+    @if (Model.LogisticsCompanies != null)
+    {
+        <div class="animate-on-scroll fmo-home-section">
+            @{
+                ViewData["SectionTitle"] = isRtl ? "شركات الخدمات اللوجستية" : "Logistics companies";
+                ViewData["DetailsUrl"] = logisticsDetailsUrl;
+            }
+            <partial name="_HomeSectionHeader" />
+            <partial name="_SectionMetrics" model="Model.LogisticsCompanies" />
+        </div>
+    }
+
+    <div class="animate-on-scroll fmo-home-section">
+        @{
+            ViewData["MapElementId"] = "home-mining-sector-map";
+            ViewData["MarkersDataId"] = "home-mining-sector-map-markers";
+            ViewData["LazyMap"] = true;
+            ViewData["MapHeading"] = isRtl ? "خريطة مناطق التعدين" : "Mining areas map";
+            ViewData["MapLead"] = isRtl
+                ? "عرض تفاعلي لقطاع التعدين في الفجيرة (قطاعات، محاجر، مصانع) باستخدام الإحداثيات المعتمدة فقط."
+                : "Interactive Fujairah mining-sector view (sectors, quarries, factories) using approved coordinates only.";
+        }
+        <partial name="_MiningSectorMap" model="Model.MapMarkers" />
+    </div>
+
+    @if (Model.MiningMaps != null)
+    {
+        <div class="animate-on-scroll fmo-home-section">
+            <partial name="_MiningMaps" model="Model.MiningMaps" />
+        </div>
+    }
+
+    <div class="animate-on-scroll">
+        <partial name="_LatestNews" model="Model.LatestNews" />
+    </div>
+
+    <section class="fmo-inquiry py-5 animate-on-scroll" id="inquiry">
+        <div class="container" style="max-width: 560px;">
+            <h2 class="h4 fw-bold fmo-blue-heading mb-3">@(isRtl ? "استفسار / توصية" : "Inquiry / recommendation")</h2>
+            @if (TempData["InquirySuccess"] as bool? == true)
+            {
+                <div class="alert alert-success">@(isRtl ? "تم إرسال رسالتك بنجاح." : "Your message was sent successfully.")</div>
+            }
+            <partial name="_InquiryForm" model="new RecommendationFormViewModel()" />
+        </div>
+    </section>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="~/css/public-pass7-facilities.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-pass8-sprint1.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="~/js/public/mining-sector-map.js" asp-append-version="true"></script>
+}

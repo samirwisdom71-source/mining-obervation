@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "الوصول مرفوض";
+}
+
+<h1>الوصول مرفوض</h1>
+<p class="text-muted">ليس لديك صلاحية لعرض هذه الصفحة.</p>
+
+<p>
+    <a asp-action="Login" class="btn btn-outline-primary">تسجيل الدخول بحساب آخر</a>
+    <a asp-area="Public" asp-controller="Home" asp-action="Index" class="btn btn-link">الرئيسية</a>
+</p>

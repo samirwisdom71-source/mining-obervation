@@ -1,0 +1,100 @@
+@page "/portal/company-profiles-list"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@inject IPortalCompaniesAdminService CompaniesAdmin
+@inject IModalService Modal
+
+<PageTitle>@(IsRtl ? "ملفات الشركات" : "Company profiles")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<h1 class="h4 mb-3">@(IsRtl ? "الشركات المسجلة" : "Registered companies")</h1>
+
+<SearchFilterToolbar @bind-SearchText="_search" SearchLabel="@(IsRtl ? "بحث" : "Search")" OnSearchRequested="LoadAsync" />
+
+<AdminDataGrid TItem="CompanyRow" Items="_rows" IsLoading="_loading"
+               EmptyTitle="@(IsRtl ? "لا توجد شركات" : "No companies")"
+               Page="_page" PageSize="_pageSize" PagerTotal="_total"
+               OnPageChanged="OnPageChanged"
+               Columns="_columns"
+               RowActions="RowActions" />
+
+@code {
+    private sealed record CompanyRow(int Id, string AccountId, string Name, bool Published);
+
+    private bool _loading = true;
+    private int _page = 1;
+    private const int _pageSize = 10;
+    private int _total;
+    private string _search = "";
+    private List<CompanyRow> _rows = [];
+    private List<DataGridColumn<CompanyRow>> _columns = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _columns =
+        [
+            new() { Header = IsRtl ? "الشركة" : "Company", ValueSelector = r => r.Name },
+            new() { Header = IsRtl ? "منشور" : "Published", ValueSelector = r => r.Published ? (IsRtl ? "نعم" : "Yes") : (IsRtl ? "لا" : "No") }
+        ];
+        SetBreadcrumbs(
+            (IsRtl ? "البوابة" : "Portal", "/portal/dashboard"),
+            (IsRtl ? "قطاع الأعمال" : "Business sector", "/portal/company-management"),
+            (IsRtl ? "الشركات" : "Companies", null)!);
+        await LoadAsync();
+    }
+
+    private RenderFragment<CompanyRow> RowActions => row => @<text>
+        <GridIconLink Href="@($"/portal/company-profile-management/{row.Id}")" Title="@(IsRtl ? "تعديل" : "Edit")" />
+        <GridIconButton Title="@(row.Published ? (IsRtl ? "إلغاء النشر" : "Unpublish") : (IsRtl ? "نشر" : "Publish"))"
+                        Icon="@(row.Published ? "fa-solid fa-eye-slash" : "fa-solid fa-eye")"
+                        Variant="@(row.Published ? GridActionVariant.Warning : GridActionVariant.Success)"
+                        OnClick="@(() => ToggleAsync(row))" />
+        <GridIconButton Title="@(IsRtl ? "حذف" : "Delete")" OnClick="@(() => DeleteAsync(row.Id))" />
+    </text>;
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        try
+        {
+            var paged = await CompaniesAdmin.GetPagedListAsync(_page, _pageSize, string.IsNullOrWhiteSpace(_search) ? null : _search.Trim());
+            _total = paged.TotalRecords;
+            _rows = paged.data.Select(c => new CompanyRow(c.Id, c.CompanyId, c.CompanyName ?? "—", c.IsApproved)).ToList();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _loading = false; }
+    }
+
+    private async Task OnPageChanged(int page) { _page = page; await LoadAsync(); }
+
+    private async Task ToggleAsync(CompanyRow row)
+    {
+        try
+        {
+            await CompaniesAdmin.ToggleVisibilityAsync(row.AccountId, !row.Published);
+            Toasts.Success(IsRtl ? "تم التحديث" : "Updated");
+            await LoadAsync();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+    }
+
+    private async Task DeleteAsync(int id)
+    {
+        var ok = await Modal.ConfirmAsync(new ConfirmDialogOptions
+        {
+            Title = IsRtl ? "تأكيد" : "Confirm",
+            Message = IsRtl ? "حذف ملف الشركة؟" : "Delete company profile?",
+            ConfirmText = IsRtl ? "حذف" : "Delete",
+            CancelText = IsRtl ? "إلغاء" : "Cancel"
+        });
+        if (!ok) return;
+        try
+        {
+            await CompaniesAdmin.DeleteAsync(id);
+            Toasts.Success(IsRtl ? "تم الحذف" : "Deleted");
+            await LoadAsync();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+    }
+}

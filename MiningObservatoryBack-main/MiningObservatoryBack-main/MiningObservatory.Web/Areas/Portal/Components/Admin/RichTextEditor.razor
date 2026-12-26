@@ -1,0 +1,56 @@
+@inject RichTextEditorInterop RichText
+@implements IAsyncDisposable
+
+<label class="form-label">@Label</label>
+<div id="@_elementId" class="portal-rte-host"></div>
+
+@code {
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public string Html { get; set; } = "";
+    [Parameter] public EventCallback<string> HtmlChanged { get; set; }
+    [Parameter] public bool IsRtl { get; set; } = true;
+
+    private readonly string _elementId = $"rte-{Guid.NewGuid():N}";
+    private bool _initialized;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || _initialized)
+            return;
+
+        try
+        {
+            await RichText.InitEditorAsync(_elementId, Html, IsRtl);
+            _initialized = true;
+        }
+        catch
+        {
+            // Static prerender — editor will init on the interactive pass.
+        }
+    }
+
+    public async Task<string?> GetHtmlAsync()
+    {
+        if (!_initialized)
+            return Html;
+
+        return await RichText.GetHtmlAsync(_elementId) ?? Html;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (!_initialized)
+            return;
+
+        try
+        {
+            await RichText.DestroyEditorAsync(_elementId);
+        }
+        catch
+        {
+            // Circuit ended or prerender teardown.
+        }
+
+        _initialized = false;
+    }
+}

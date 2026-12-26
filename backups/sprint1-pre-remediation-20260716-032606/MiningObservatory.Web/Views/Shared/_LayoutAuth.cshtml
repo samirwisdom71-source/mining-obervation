@@ -1,0 +1,22 @@
+@using System.Globalization
+@{
+    var uiCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var isRtl = uiCulture == "ar";
+}
+<!DOCTYPE html>
+<html lang="@uiCulture" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — @(isRtl ? "مرصد الفجيرة التعديني" : "FMO")</title>
+    <meta name="description" content="@(isRtl ? "تسجيل الدخول إلى بوابة مرصد الفجيرة التعديني" : "Sign in to the Fujairah Mining Observatory portal")" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+</head>
+<body class="fmo-auth-body">
+    @RenderBody()
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

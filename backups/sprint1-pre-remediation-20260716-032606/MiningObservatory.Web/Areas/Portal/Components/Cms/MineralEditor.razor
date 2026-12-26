@@ -1,0 +1,107 @@
+@using MiningObservatory.Web.Areas.Portal.Models.Cms
+
+<EditForm Model="Model" OnValidSubmit="HandleSave">
+    <AdminValidationSummary />
+
+    <div class="portal-card p-3 mb-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الاسم (عربي)" : "Name (AR)")</label>
+                <input class="form-control" dir="rtl" @bind="Model.Name" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الاسم (إنجليزي)" : "Name (EN)")</label>
+                <input class="form-control" dir="ltr" @bind="Model.NameEn" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف (عربي)" : "Description (AR)")</label>
+                <textarea class="form-control" dir="rtl" rows="4" @bind="Model.Description"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف (إنجليزي)" : "Description (EN)")</label>
+                <textarea class="form-control" dir="ltr" rows="4" @bind="Model.DescriptionEn"></textarea>
+            </div>
+            <div class="col-12">
+                <ImageUpload Label="@(IsRtl ? "صورة المعدن" : "Mineral image")"
+                             PreviewUrl="@MainImagePreview"
+                             FileChanged="f => Model.MineralsImage = f" />
+            </div>
+        </div>
+    </div>
+
+    <div class="portal-card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="h6 mb-0">@(IsRtl ? "الخصائص" : "Properties")</h3>
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="AddProperty">+</button>
+        </div>
+        @foreach (var (prop, idx) in Model.Properties.Select((p, i) => (p, i)))
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="row g-2">
+                    <div class="col-md-3"><input class="form-control form-control-sm" placeholder="AR title" dir="rtl" @bind="prop.Title" /></div>
+                    <div class="col-md-3"><input class="form-control form-control-sm" placeholder="EN title" dir="ltr" @bind="prop.TitleEn" /></div>
+                    <div class="col-md-3"><input class="form-control form-control-sm" placeholder="AR desc" dir="rtl" @bind="prop.Description" /></div>
+                    <div class="col-md-2"><input class="form-control form-control-sm" placeholder="EN desc" dir="ltr" @bind="prop.DescriptionEn" /></div>
+                    <div class="col-md-1 text-end">
+                        <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                        Icon="fa-solid fa-xmark"
+                                        OnClick="@(() => RemoveProperty(idx))" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="portal-card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="h6 mb-0">@(IsRtl ? "الصناعات / المعرض" : "Industries gallery")</h3>
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="AddIndustry">+</button>
+        </div>
+        @foreach (var (ind, idx) in Model.Industries.Select((p, i) => (p, i)))
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-3"><input class="form-control form-control-sm" dir="rtl" @bind="ind.Title" placeholder="AR" /></div>
+                    <div class="col-md-3"><input class="form-control form-control-sm" dir="ltr" @bind="ind.TitleEn" placeholder="EN" /></div>
+                    <div class="col-md-4">
+                        <ImageUpload Label=""
+                                     PreviewUrl="@(ind.IndustryImage is null ? PublicMediaUrls.MineralImage(ApiBaseUrl, ind.IndustryImagePath) : null)"
+                                     FileChanged="f => ind.IndustryImage = f" />
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                        Icon="fa-solid fa-xmark"
+                                        OnClick="@(() => RemoveIndustry(idx))" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <AdminFormActions IsRtl="IsRtl" IsSaving="IsSaving" CancelHref="@CancelHref" />
+</EditForm>
+
+@code {
+    [Parameter] public PortalMineralEditModel Model { get; set; } = new();
+    [Parameter] public bool IsRtl { get; set; } = true;
+    [Parameter] public bool IsSaving { get; set; }
+    [Parameter] public string ApiBaseUrl { get; set; } = "";
+    [Parameter] public string CancelHref { get; set; } = "/portal/mineral-list-management";
+    [Parameter] public EventCallback OnSave { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        Model.Properties ??= [];
+        Model.Industries ??= [];
+    }
+
+    private string? MainImagePreview =>
+        Model.MineralsImage is not null ? null : PublicMediaUrls.MineralImage(ApiBaseUrl, Model.MineralsImagePath);
+
+    private void AddProperty() => Model.Properties.Add(new PortalMineralPropertyModel());
+    private void RemoveProperty(int index) { if (index >= 0 && index < Model.Properties.Count) Model.Properties.RemoveAt(index); }
+    private void AddIndustry() => Model.Industries.Add(new PortalMineralIndustryModel());
+    private void RemoveIndustry(int index) { if (index >= 0 && index < Model.Industries.Count) Model.Industries.RemoveAt(index); }
+
+    private async Task HandleSave() => await OnSave.InvokeAsync();
+}

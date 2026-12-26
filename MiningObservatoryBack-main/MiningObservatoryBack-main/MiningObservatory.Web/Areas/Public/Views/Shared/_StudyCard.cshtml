@@ -1,0 +1,87 @@
+@model MiningObservatory.Web.ViewModels.Public.StudyCardViewModel
+
+@{
+
+    var isRtl = ViewData["IsRtl"] as bool? ?? true;
+
+    var img = Model.ImageSrc ?? Model.CoverImageSrc;
+
+    var viewDetails = isRtl ? "عرض التفاصيل" : "View Details";
+
+    var studyType = isRtl ? "دراسة علمية" : "Scientific Study";
+
+}
+
+<li class="fmo-study-card" data-study-id="@Model.Id">
+
+    <a asp-area="Public" asp-controller="Studies" asp-action="Details" asp-route-id="@Model.Id"
+
+       class="fmo-study-card-link text-decoration-none text-reset">
+
+        <div class="fmo-study-card-media">
+
+            <partial name="_PublicImage" model='new PublicImageViewModel { Src = img ?? "/images/placeholders/study.svg", Alt = Model.Title, CssClass = "", Width = 400, Height = 240, FallbackSrc = "/images/placeholders/study.svg" }' />
+
+            <div class="fmo-study-card-media-overlay"></div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.CategoryName))
+
+            {
+
+                <div class="fmo-study-card-badge">
+
+                    @if (!string.IsNullOrWhiteSpace(Model.CategoryImageSrc))
+
+                    {
+
+                        <img src="@Model.CategoryImageSrc" alt="" class="fmo-study-card-badge-icon" />
+
+                    }
+
+                    <span>@Model.CategoryName</span>
+
+                </div>
+
+            }
+
+        </div>
+
+        <div class="fmo-study-card-body">
+
+            <h3 class="fmo-study-card-title">@Model.Title</h3>
+
+            <div class="fmo-study-card-meta">
+
+                <div class="fmo-study-card-meta-item">
+
+                    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+
+                    <span>@Model.PublishDate.ToString("d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(isRtl ? "ar-AE" : "en-US"))</span>
+
+                </div>
+
+                <div class="fmo-study-card-meta-item">
+
+                    <i class="fa-solid fa-flask" aria-hidden="true"></i>
+
+                    <span>@studyType</span>
+
+                </div>
+
+            </div>
+
+            <div class="fmo-study-card-footer">
+
+                <span class="fmo-study-card-cta-label">@viewDetails</span>
+
+                <i class="fa-solid @(isRtl ? "fa-arrow-left" : "fa-arrow-right") fmo-study-card-cta-icon" aria-hidden="true"></i>
+
+            </div>
+
+        </div>
+
+    </a>
+
+</li>
+
+

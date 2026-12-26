@@ -1,0 +1,15 @@
+@page "/portal/access-denied"
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+<div class="portal-card p-4 text-center">
+    <i class="bi bi-shield-lock display-4 text-warning"></i>
+    <h1 class="h4 mt-3">@(IsRtl ? "غير مصرح" : "Access denied")</h1>
+    <p class="text-muted">@(IsRtl ? "ليس لديك صلاحية للوصول إلى هذه الصفحة." : "You do not have permission to access this page.")</p>
+    <a href="/portal/dashboard" class="btn btn-primary me-2">@(IsRtl ? "لوحة التحكم" : "Dashboard")</a>
+    <a href="/Account/Auth/Login" class="btn btn-outline-secondary">@(IsRtl ? "تسجيل الدخول" : "Login")</a>
+</div>
+
+@code {
+    private bool IsRtl => System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}

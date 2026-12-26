@@ -1,0 +1,42 @@
+@model MiningObservatory.Web.ViewModels.Status.AppStatusViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@Model.ApplicationName — Status</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light py-4">
+<div class="container" style="max-width: 720px;">
+    <h1 class="h3">@Model.ApplicationName</h1>
+    <p class="text-muted mb-3">Environment: <strong>@Model.Environment</strong> · UTC: @Model.ServerTimeUtc.ToString("u")</p>
+    <div class="alert @(Model.OverallStatus == "Healthy" ? "alert-success" : Model.OverallStatus == "Degraded" ? "alert-warning" : "alert-danger")">
+        Overall: <strong>@Model.OverallStatus</strong>
+    </div>
+    @if (!string.IsNullOrEmpty(Model.ApiUrl))
+    {
+        <p class="small">API URL: <code>@Model.ApiUrl</code></p>
+    }
+    <table class="table table-sm bg-white shadow-sm">
+        <thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead>
+        <tbody>
+        @foreach (var c in Model.Checks)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.Status</td>
+                <td class="small text-muted">@c.Description (@c.DurationMs.ToString("F0") ms)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <p class="small text-muted">
+        JSON: <a href="/health">/health</a> · <a href="/health/ready">/health/ready</a> · <a href="/health/live">/health/live</a>
+    </p>
+</div>
+</body>
+</html>

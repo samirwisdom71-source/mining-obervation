@@ -1,0 +1,19 @@
+@if (Messages is { Count: > 0 })
+{
+    <div class="alert alert-danger" role="alert">
+        <ul class="mb-0 ps-3">
+            @foreach (var msg in Messages)
+            {
+                <li>@msg</li>
+            }
+        </ul>
+    </div>
+}
+else
+{
+    <ValidationSummary class="text-danger mb-3" />
+}
+
+@code {
+    [Parameter] public IReadOnlyList<string>? Messages { get; set; }
+}

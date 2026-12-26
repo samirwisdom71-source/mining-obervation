@@ -1,0 +1,15 @@
+@{
+    var isRtl = ViewData["IsRtl"] as bool? ?? false;
+    var title = ViewData["SectionTitle"] as string ?? "";
+    var detailsUrl = ViewData["DetailsUrl"] as string;
+    var detailsLabel = isRtl ? "التفاصيل" : "Details";
+}
+<div class="container py-3">
+    <div class="d-flex justify-content-between align-items-center">
+        <span class="fw-semibold fmo-blue-heading">@title</span>
+        @if (!string.IsNullOrWhiteSpace(detailsUrl))
+        {
+            <a href="@detailsUrl" class="small text-decoration-none text-fmo-accent">@detailsLabel →</a>
+        }
+    </div>
+</div>

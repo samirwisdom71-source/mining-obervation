@@ -1,0 +1,88 @@
+@using MiningObservatory.Web.Areas.Portal.Models.Cms
+
+<EditForm Model="Model" OnValidSubmit="HandleSave">
+    <AdminValidationSummary />
+
+    <div class="portal-card p-3 mb-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "العنوان (عربي)" : "Title (AR)")</label>
+                <input class="form-control" dir="rtl" @bind="Model.Title" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "العنوان (إنجليزي)" : "Title (EN)")</label>
+                <input class="form-control" dir="ltr" @bind="Model.TitleEn" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "ملخص (عربي)" : "Summary (AR)")</label>
+                <textarea class="form-control" dir="rtl" rows="2" @bind="Model.Summary"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "ملخص (إنجليزي)" : "Summary (EN)")</label>
+                <textarea class="form-control" dir="ltr" rows="2" @bind="Model.SummaryEn"></textarea>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">@(IsRtl ? "الكاتب" : "Author")</label>
+                <input class="form-control" @bind="Model.Author" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">@(IsRtl ? "تاريخ النشر" : "Publish date")</label>
+                <InputDate class="form-control" @bind-Value="Model.PublishedDate" />
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="newsPub" @bind="Model.IsPublished" />
+                    <label class="form-check-label" for="newsPub">@(IsRtl ? "منشور" : "Published flag")</label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <ImageUpload Label="@(IsRtl ? "صورة الخبر" : "News image")"
+                             PreviewUrl="@NewsImagePreview"
+                             FileChanged="f => Model.Image = f" />
+            </div>
+            <div class="col-md-6">
+                <ImageUpload Label="@(IsRtl ? "صورة الغلاف" : "Cover image")"
+                             PreviewUrl="@CoverPreview"
+                             FileChanged="f => Model.CoverImage = f" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <RichTextEditor @ref="_bodyAr" Label="@(IsRtl ? "المحتوى (عربي)" : "Content (AR)")" Html="@Model.Content" IsRtl="true" />
+        </div>
+        <div class="col-md-6">
+            <RichTextEditor @ref="_bodyEn" Label="@(IsRtl ? "المحتوى (إنجليزي)" : "Content (EN)")" Html="@Model.ContentEn" IsRtl="false" />
+        </div>
+    </div>
+
+    <AdminFormActions IsRtl="IsRtl" IsSaving="IsSaving" CancelHref="@CancelHref" />
+</EditForm>
+
+@code {
+    [Parameter] public PortalNewsEditModel Model { get; set; } = new();
+    [Parameter] public bool IsRtl { get; set; } = true;
+    [Parameter] public bool IsSaving { get; set; }
+    [Parameter] public string ApiBaseUrl { get; set; } = "";
+    [Parameter] public string CancelHref { get; set; } = "/portal/news-management";
+    [Parameter] public EventCallback OnSave { get; set; }
+
+    private RichTextEditor? _bodyAr;
+    private RichTextEditor? _bodyEn;
+
+    private string? NewsImagePreview =>
+        Model.Image is not null ? null : PublicMediaUrls.NewsImage(ApiBaseUrl, Model.ImageUrl);
+
+    private string? CoverPreview =>
+        Model.CoverImage is not null ? null : PublicMediaUrls.NewsImage(ApiBaseUrl, Model.CoverImagePath);
+
+    private async Task HandleSave()
+    {
+        if (_bodyAr is not null)
+            Model.Content = await _bodyAr.GetHtmlAsync() ?? Model.Content;
+        if (_bodyEn is not null)
+            Model.ContentEn = await _bodyEn.GetHtmlAsync() ?? Model.ContentEn;
+        await OnSave.InvokeAsync();
+    }
+}

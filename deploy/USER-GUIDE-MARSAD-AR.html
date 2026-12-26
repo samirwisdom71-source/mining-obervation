@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>دليل مستخدم مرصاد</title>
+<style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Calibri", Tahoma, Arial, sans-serif;
+  color: #1a2332;
+  font-size: 11pt;
+  line-height: 1.55;
+}
+h1 { font-size: 20pt; margin: 0 0 10px; color: #0b3d2e; }
+h2 { font-size: 14pt; margin: 22px 0 8px; color: #0b3d2e; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 16px 0 6px; color: #1f4d3a; page-break-after: avoid; }
+p { margin: 0 0 8px; }
+hr { border: 0; border-top: 1px solid #c9d4cc; margin: 14px 0; }
+ul, ol { margin: 0 0 10px; padding-left: 22px; }
+body[dir="rtl"] ul, body[dir="rtl"] ol { padding-left: 0; padding-right: 22px; }
+li { margin: 2px 0; }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9.5pt;
+  background: #eef3ef;
+  padding: 1px 4px;
+  border-radius: 3px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 14px;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #b7c4bb;
+  padding: 6px 8px;
+  vertical-align: top;
+  text-align: left;
+}
+body[dir="rtl"] th, body[dir="rtl"] td { text-align: right; }
+th { background: #0b3d2e; color: #fff; }
+tr:nth-child(even) td { background: #f4f7f5; }
+</style>
+</head>
+<body dir="rtl">
+<h1>دليل مستخدم مرصاد الفجيرة التعديني</h1>
+<p>آخر مطابقة مع الكود: 1 سبتمبر 2026<br>الموقع العام: <code>/</code><br>الدخول: <code>/Account/Auth/Login</code><br>البوابة: <code>/portal</code><br>English guide: <code>deploy/USER-GUIDE-MARSAD-EN.md</code></p>
+<hr>
+<h2>1) الدخول واللغة</h2>
+<ol>
+<li>افتح صفحة تسجيل الدخول.</li>
+<li>اكتب البريد وكلمة المرور.</li>
+<li>بعد النجاح:</li>
+</ol>
+<ul>
+<li><strong>Admin / DataEntry / University / CRU</strong> → <code>/portal</code></li>
+<li><strong>AccountManager</strong> → إدارة الحسابات</li>
+<li><strong>Company</strong> → ملف الشركة <code>/Company/Profile/Edit</code></li>
+</ul>
+<p>تبديل اللغة من أي صفحة عامة أو من أعلى البوابة: <strong>عربي</strong> أو <strong>EN</strong>.<br>الترجمة تظهر فقط إذا الحقل الإنجليزي متعبّي والعنصر <strong>نشط</strong> أو <strong>منشور</strong>.</p>
+<hr>
+<h2>2) الصلاحيات</h2>
+<table>
+<thead><tr><th>الدور</th><th>يدخل إزاي</th><th>يشوف إيه</th><th>يعمل إيه</th></tr></thead><tbody>
+<tr><td><strong>Admin</strong></td><td>حساب داخلي</td><td>كل البوابة</td><td>كل المحتوى + الحسابات + الاستفسارات + نشر الشركات + الموافقة على UNI/CRU</td></tr>
+<tr><td><strong>DataEntry</strong></td><td>حساب داخلي</td><td>CMS + الاستفسارات</td><td>إدخال وتعديل ونشر المحتوى. <strong>لا</strong> يدير الحسابات</td></tr>
+<tr><td><strong>AccountManager</strong></td><td>حساب داخلي</td><td>الحسابات</td><td>حظر / إلغاء حظر / كلمة مرور / حذف ناعم. <strong>لا</strong> يحرر المحتوى</td></tr>
+<tr><td><strong>University (UNI)</strong></td><td>تسجيل عام ثم موافقة</td><td>نفس قوائم CMS تقريباً</td><td>إدخال بيانات بعد إلغاء الحظر</td></tr>
+<tr><td><strong>CRU</strong></td><td>تسجيل عام ثم موافقة</td><td>نفس UNI</td><td>نفس UNI</td></tr>
+<tr><td><strong>Company</strong></td><td>حساب شركة</td><td>ملفها فقط</td><td>تعديل بياناتها. الظهور للعامة بعد <strong>نشر</strong> من الأدمن</td></tr>
+<tr><td><strong>زائر</strong></td><td>بدون حساب</td><td>الموقع العام</td><td>تصفح، بحث، إرسال استفسار، طلب حساب UNI/CRU</td></tr>
+</tbody></table>
+<p>حساب UNI/CRU الجديد يُنشأ <strong>محظوراً</strong>. لن يدخل البوابة قبل <strong>الحسابات → إلغاء الحظر</strong>.</p>
+<hr>
+<h2>3) الموقع العام — الزائر يعمل إيه</h2>
+<table>
+<thead><tr><th>المطلوب</th><th>أين</th><th>الخطوات</th></tr></thead><tbody>
+<tr><td>قراءة البيانات</td><td>الرئيسية، المنشآت، المواد، الدراسات، قطاع الأعمال</td><td>القائمة العلوية</td></tr>
+<tr><td>تغيير اللغة</td><td>أعلى الصفحة</td><td>عربي / English</td></tr>
+<tr><td>إرسال استفسار</td><td>الرئيسية — قسم استفسار / توصية</td><td>املأ النموذج وأرسل</td></tr>
+<tr><td>طلب حساب UNI/CRU</td><td>الدخول → إنشاء حساب</td><td>اختر جامعة أو CRU وانتظر الموافقة</td></tr>
+<tr><td>شركة تعدّل ملفها</td><td>بعد الدخول</td><td><code>/Company/Profile/Edit</code> ثم انتظار نشر الأدمن</td></tr>
+</tbody></table>
+<hr>
+<h2>4) قواعد تظهر على الموقع</h2>
+<ul>
+<li>بطاقات الأرقام/النسب: لازم خانة <strong>نشط</strong>.</li>
+<li>الخبر / الدراسة / الفرصة الاستثمارية: لازم <strong>منشور</strong>.</li>
+<li>الشركة: لازم <strong>نشر</strong> (أيقونة العين) في الشركات المسجلة.</li>
+<li>الترجمة: لازم النص الإنجليزي.</li>
+<li>بعد الحفظ حدّث الصفحة العامة. لو القديم ظاهر دقيقة أو اثنتين فهذا كاش قصير.</li>
+</ul>
+<hr>
+<h2>5) كل شاشة من الأدمن — خطوة بخطوة</h2>
+<p>الصلاحية الافتراضية للشاشات التالية: <strong>Admin, DataEntry, University, CRU</strong> إلا لو مكتوب غير كده.</p>
+<h3>5.1 فيديو الصفحة الرئيسية</h3>
+<p><strong>القائمة:</strong> الرئيسية → صفحة الهبوط<br><strong>الرابط:</strong> <code>/portal/heroSection</code></p>
+<ol>
+<li>افتح الشاشة.</li>
+<li>ارفع فيديو MP4 (الحد تقريباً 20MB).</li>
+<li>انتظر انتهاء الرفع. الفيديو يظهر في هيرو الرئيسية.</li>
+</ol>
+<p>الأقواس حول النص على الفيديو <strong>ليست</strong> شاشة أدمن.</p>
+<h3>5.2 عن المرصد / قطاع التعدين / المؤسسة</h3>
+<p><strong>القائمة:</strong> الرئيسية → عن المرصد<br><strong>الرابط:</strong> <code>/portal/about-observatory</code></p>
+<ol>
+<li>عدّل عنوان القسم.</li>
+<li>عدّل اسم ونص <strong>قطاع التعدين</strong> عربي/إنجليزي.</li>
+<li>عدّل اسم ونص <strong>مؤسسة الفجيرة</strong>.</li>
+<li>اضغط <strong>حفظ النصوص</strong>.</li>
+<li>الصورة من نفس الصفحة: اسم الملف + نص بديل ثم <strong>حفظ إعدادات الصورة</strong>.</li>
+</ol>
+<h3>5.3 أبحاث ودراسات على الرئيسية</h3>
+<p><strong>القائمة:</strong> الرئيسية → أبحاث ودراسات (الرئيسية)<br><strong>الرابط:</strong> <code>/portal/research-studies</code></p>
+<ol>
+<li>عدّل العنوان والنص عربي/إنجليزي.</li>
+<li><strong>حفظ النصوص</strong>.</li>
+<li>مؤشرات القسم (إن وُجدت) من نفس الصفحة تحت النصوص.</li>
+</ol>
+<p>محتوى <strong>صفحة</strong> الدراسات نفسها من مجموعة الدراسات والأبحاث (فقرة 5.12).</p>
+<h3>5.4 آخر الأخبار</h3>
+<p><strong>القائمة:</strong> الرئيسية → آخر الأخبار<br><strong>الرابط:</strong> <code>/portal/news-management</code></p>
+<ol>
+<li><strong>إضافة خبر</strong>.</li>
+<li>املأ العنوان والنص عربي/إنجليزي والتاريخ.</li>
+<li>فعّل <strong>منشور</strong>.</li>
+<li>احفظ. أو من الجدول اضغط أيقونة النشر.</li>
+</ol>
+<h3>5.5 أرقام قطاع التعدين (الهوم)</h3>
+<p><strong>القائمة:</strong> الرئيسية → أرقام وبيانات قطاع التعدين<br><strong>الرابط:</strong> <code>/portal/mining-sector-numbers</code></p>
+<p>عدّل الأرقام والبطاقات، فعّل <strong>نشط</strong>، احفظ.</p>
+<h3>5.6 المنشآت المرخصة عبر السنوات</h3>
+<p><strong>القائمة:</strong> الرئيسية أو بيانات المنشآت → عدد المنشآت التعدينية المصرح لها…<br><strong>الرابط:</strong> <code>/portal/licensed-mining-facilities-Years</code></p>
+<ol>
+<li>عنوان ووصف القسم عربي/إنجليزي.</li>
+<li>أضف بطاقة: فئة، قيمة، سنة، ترتيب.</li>
+<li>فعّل <strong>نشط</strong>.</li>
+<li>احفظ. تظهر على الرئيسية وعلى <code>/Public/Facilities</code>.</li>
+</ol>
+<h3>5.7 شركات نقل التعدين</h3>
+<p><strong>القائمة:</strong> الرئيسية → بيانات شركات نقل التعدين<br><strong>الرابط:</strong> <code>/portal/logistics-management</code></p>
+<p>نفس أسلوب البطاقات في 5.6.</p>
+<h3>5.8 مقدمة صفحة المنشآت</h3>
+<p><strong>القائمة:</strong> بيانات المنشآت → مقدمة الصفحة<br><strong>الرابط:</strong> <code>/portal/facility-header-management</code></p>
+<p>عنوان ووصف وصورة رأس <code>/Public/Facilities</code>.</p>
+<h3>5.9 النسب حسب النشاط</h3>
+<p><strong>القائمة:</strong> بيانات المنشآت → تصنيف المنشآت حسب النشاط<br><strong>الرابط:</strong> <code>/portal/mining-facilities-byActivity</code></p>
+<p>عدّل النسب/البطاقات. نقل مكان الرسم على الصفحة العامة <strong>ليس</strong> خياراً في الأدمن (Side Change).</p>
+<h3>5.10 القوى العاملة</h3>
+<p><strong>القائمة:</strong> بيانات المنشآت → القوة البشرية العاملة<br><strong>الرابط:</strong> <code>/portal/mining-secto-workforce-management</code></p>
+<p>أرقام قسم القوى العاملة في صفحة المنشآت.</p>
+<h3>5.11 الخرائط ومناطق M3</h3>
+<p><strong>القائمة:</strong> الخرائط<br><strong>الرابط:</strong> <code>/portal/maps-management-list</code></p>
+<ol>
+<li><strong>إضافة</strong>.</li>
+<li>عنوان وفرعي عربي/إنجليزي وصورة.</li>
+<li>احفظ. تظهر كروت المناطق على الرئيسية.</li>
+</ol>
+<p>خريطة النقاط التفاعلية تأخذ الإحداثيات من <strong>الشركات المنشورة</strong> فقط.</p>
+<h3>5.12 المواد</h3>
+<table>
+<thead><tr><th>المطلوب</th><th>القائمة</th><th>الرابط</th></tr></thead><tbody>
+<tr><td>هيدر صفحة المواد</td><td>بيانات المواد → مقدمة الصفحة</td><td><code>/portal/minerals-header-management</code></td></tr>
+<tr><td>خامات الإمارة</td><td>بيانات المواد → خامات إمارة الفجيرة</td><td><code>/portal/raw-materials</code></td></tr>
+<tr><td>قائمة المعادن/الصخور</td><td>بيانات المواد → الخامات المعدنية…</td><td><code>/portal/mineral-list-management</code></td></tr>
+</tbody></table>
+<p>للمادة الجديدة: إضافة → بيانات AR/EN وصورة → حفظ.</p>
+<h3>5.13 الدراسات</h3>
+<table>
+<thead><tr><th>المطلوب</th><th>القائمة</th><th>الرابط</th></tr></thead><tbody>
+<tr><td>هيدر صفحة الدراسات</td><td>الدراسات والأبحاث → مقدمة الصفحة</td><td><code>/portal/page-header-management/StudiesAndResearch</code></td></tr>
+<tr><td>قائمة الدراسات</td><td>الدراسات والأبحاث → الدراسات</td><td><code>/portal/studies-list</code></td></tr>
+<tr><td>أنواع الدراسات</td><td>الدراسات والأبحاث → انواع الدراسات</td><td><code>/portal/category-list</code></td></tr>
+</tbody></table>
+<p>دراسة جديدة: إضافة → بيانات + فئة → فعّل <strong>منشور</strong>.</p>
+<h3>5.14 قطاع الأعمال</h3>
+<table>
+<thead><tr><th>المطلوب</th><th>القائمة</th><th>الرابط</th></tr></thead><tbody>
+<tr><td>هيدر الصفحة</td><td>قطاع الأعمال → مقدمة الصفحة</td><td><code>/portal/page-header-management/BusinessSectorPageHeaderId</code></td></tr>
+<tr><td>لماذا الاستثمار</td><td>قطاع الأعمال → محتوى لماذا الاستثمار</td><td><code>/portal/business-content</code></td></tr>
+<tr><td>الشركات</td><td>قطاع الأعمال → الشركات المسجلة</td><td><code>/portal/company-profiles-list</code></td></tr>
+<tr><td>الفرص</td><td>قطاع الأعمال → الفرص الإستثمارية الواعدة</td><td><code>/portal/investment-opportunities-list</code></td></tr>
+</tbody></table>
+<p><strong>نشر شركة:</strong> افتح الشركات المسجلة → أيقونة العين. غير المنشورة لا تظهر للعامة.</p>
+<h3>5.15 الاستفسارات</h3>
+<p><strong>القائمة:</strong> الاستفسارات<br><strong>الرابط:</strong> <code>/portal/inquiriesList</code><br><strong>من يظهر في القائمة:</strong> Admin و DataEntry</p>
+<ol>
+<li>افتح الاستفسار (العين).</li>
+<li><strong>الرد عبر البريد</strong> يفتح برنامج الإيميل.</li>
+<li>لا يوجد صندوق رد داخل النظام.</li>
+</ol>
+<h3>5.16 الحسابات والموافقة على UNI/CRU</h3>
+<p><strong>القائمة:</strong> الحسابات<br><strong>الرابط:</strong> <code>/portal/account-management</code><br><strong>من يقدر:</strong> Admin و AccountManager فقط</p>
+<table>
+<thead><tr><th>الإجراء</th><th>الأيقونة / المكان</th></tr></thead><tbody>
+<tr><td>الموافقة على تسجيل UNI/CRU</td><td>الحساب حالته محظور → إلغاء الحظر</td></tr>
+<tr><td>إيقاف حساب</td><td>حظر</td></tr>
+<tr><td>كلمة مرور جديدة</td><td>المفتاح</td></tr>
+<tr><td>حذف</td><td>سلة (حذف ناعم)</td></tr>
+</tbody></table>
+<p>مسار المستخدم الخارجي:</p>
+<ol>
+<li><code>/Account/Auth/Register</code> → جامعة أو CRU.</li>
+<li>رسالة: الطلب وصل وينتظر الموافقة.</li>
+<li>الأدمن يلغي الحظر.</li>
+<li>المستخدم يدخل <code>/portal</code> ويبدأ الإدخال.</li>
+</ol>
+<hr>
+<h2>6) بحث سريع داخل البوابة</h2>
+<p>أعلى البوابة: <strong>بحث سريع (Ctrl+K)</strong> أو <code>/portal/command-search</code>.<br>اكتب اسم الشاشة أو جزء من الرابط.</p>
+<hr>
+<h2>7) جدول تعليقات FNRC — أين تُنفَّذ</h2>
+<p>النسخة الإنجليزية من هذا الدليل: <code>deploy/USER-GUIDE-MARSAD-EN.md</code></p>
+<p>التفاصيل الكاملة والتحقق في الإكسيل:</p>
+<ul>
+<li>عربي: <code>deploy/FNRC-MARSAD-Admin-Map-AR.xlsx</code></li>
+<li>إنجليزي: <code>deploy/FNRC-MARSAD-Admin-Map-EN.xlsx</code></li>
+</ul>
+<p>الأعمدة: القائمة بالظبط، الرابط، مين يقدر، إزاي، تحقق الكود.<br>ورقة ثانية: <strong>دليل الشاشات</strong> / <strong>Screen guide</strong>.</p>
+<p>بنود ليست من الأدمن أو لسه TBD:</p>
+<ul>
+<li>أقواس فيديو الهيرو: تصميم.</li>
+<li>Side Change لمكان رسم النسب: مش شاشة.</li>
+<li>خريطة التوزيع الجغرافي / خريطة المناطق: بانتظار توضيح FNRC. البيانات المعتمدة تظهر من الشركات والخرائط.</li>
+</ul>
+<hr>
+<h2>8) حسابات التطوير فقط</h2>
+<p>على بيئة Development تظهر تحت صفحة الدخول. كلمة المرور المشتركة للحسابات التجريبية: <code>Admin@123#</code></p>
+<table>
+<thead><tr><th>الدور</th><th>البريد</th></tr></thead><tbody>
+<tr><td>Admin</td><td>admin@fnrc.com</td></tr>
+<tr><td>DataEntry</td><td>dataentry@fnrc.com</td></tr>
+<tr><td>AccountManager</td><td>accountmanager@fnrc.com</td></tr>
+<tr><td>Company</td><td>company@fnrc.com</td></tr>
+<tr><td>University</td><td>university@fnrc.com</td></tr>
+<tr><td>CRU</td><td>cru@fnrc.com</td></tr>
+</tbody></table>
+<p>لا تستخدم هذه الأرقام على الإنتاج.</p>
+</body>
+</html>

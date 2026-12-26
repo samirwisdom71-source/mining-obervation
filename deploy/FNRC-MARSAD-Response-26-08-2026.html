@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>رد FNRC — مرصاد الفجيرة التعديني — 26-08-2026</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.65;
+      color: #1a1a1a;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      border-bottom: 3px solid #4156a5;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      font-size: 18pt;
+      color: #4156a5;
+      margin: 0 0 6px 0;
+    }
+    .meta { font-size: 10pt; color: #555; }
+    .meta p { margin: 2px 0; }
+    h2 {
+      font-size: 13pt;
+      color: #4156a5;
+      margin: 22px 0 10px 0;
+      border-right: 4px solid #f7931e;
+      padding-right: 10px;
+    }
+    h3 { font-size: 11.5pt; color: #333; margin: 16px 0 8px 0; }
+    p { margin: 8px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 9.5pt;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 7px 8px;
+      text-align: right;
+      vertical-align: top;
+    }
+    th {
+      background: #4156a5;
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f7f8fc; }
+    .badge-done { color: #2e7d32; font-weight: 600; }
+    .badge-train { color: #1565c0; font-weight: 600; }
+    .badge-pending { color: #c62828; font-weight: 600; }
+    .summary-box {
+      background: #fff8f0;
+      border: 1px solid #f7931e;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .summary-box ul { margin: 6px 0; padding-right: 20px; }
+    .footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid #ddd;
+      font-size: 10pt;
+      color: #666;
+    }
+    .note { font-size: 9.5pt; color: #555; font-style: italic; }
+    ul { padding-right: 22px; }
+    li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>رد على تعليقات UAT — مرصاد الفجيرة التعديني</h1>
+  <div class="meta">
+    <p><strong>المرجع:</strong> FNRC Mining Dept Comments MARSAD 26-08-2026</p>
+    <p><strong>إلى:</strong> إدارة التعدين — FNRC &nbsp;|&nbsp; <strong>من:</strong> فريق TCL / الدعم الفني</p>
+    <p><strong>التاريخ:</strong> 27 أغسطس 2026</p>
+  </div>
+</div>
+
+<p>السلام عليكم ورحمة الله وبركاته،</p>
+<p>
+  بالإشارة إلى ملف تعليقات FNRC بتاريخ 26-08-2026، يسعدنا مشاركتكم <strong>حالة المعالجة</strong>
+  بعد مراجعة التعليقات وتنفيذ الإصلاحات البرمجية على منصة <strong>مرصاد الفجيرة التعديني</strong>
+  (الموقع العام + بوابة الإدارة).
+</p>
+
+<h2>1) ما تم تنفيذه برمجياً</h2>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>التبويب / العنصر</th>
+      <th>تعليق FNRC</th>
+      <th>الإجراء المتخذ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Home — Brackets on Home Video</td>
+      <td>Do not align</td>
+      <td class="badge-done">تم تعديل هيكلة ومحاذاة الأقواس [ ] في قسم الفيديو (عربي / إنجليزي)</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Studies — Translation</td>
+      <td>Translation not working</td>
+      <td class="badge-done">تم إصلاح تحميل الدراسات ليتبع لغة الموقع المختارة</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Home / Facilities / Materials</td>
+      <td>In admin and not on website</td>
+      <td class="badge-done">نشر تلقائي + مسح الكاش فور الحفظ (منشآت، نقل، خامات، دراسات، استثمار، شركات، معادن)</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Logistics / Raw Materials — Portal</td>
+      <td>Page unresponsive</td>
+      <td class="badge-done">تحسين أداء شاشات التعديل (debounce للمخططات + إزالة overlay ثقيل)</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Materials — Metallic / Raw pages</td>
+      <td>Page unresponsive</td>
+      <td class="badge-done">إصلاح تهيئة مكررة للكارousel كانت تسبب بطء/تجميد</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Materials — Mining Area / M3</td>
+      <td>Unclear</td>
+      <td class="badge-done">ربط Minerals Section Two بالموقع + نص توضيحي M3 + أوصاف أوضح</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Studies / Business</td>
+      <td>In admin and not on website</td>
+      <td class="badge-done">نشر تلقائي للدراسات وفرص الاستثمار والشركات والمعادن من البوابة</td>
+    </tr>
+  </tbody>
+</table>
+<p class="note">ملاحظة للتحقق: بعد نشر التحديث، يُرجى التأكد من تفعيل خانة «نشط» لكل بطاقة مؤشر في البوابة، وإعادة حفظ أي محتوى قديم لم يظهر.</p>
+
+<h2>2) ما لم يُنفَّذ برمجياً — والسبب والمطلوب</h2>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>التعليق</th>
+      <th>السبب</th>
+      <th>المطلوب للحل</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Sign Up Button UNI/CRU</td>
+      <td class="badge-pending">ميزة جديدة</td>
+      <td>قرار إداري: تعريف UNI/CRU + الصلاحيات + الموافقة قبل النشر</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Data entry for outside users UNI/CRU</td>
+      <td class="badge-pending">ميزة جديدة</td>
+      <td>Workflow: تسجيل → موافقة → إدخال → مراجعة → نشر</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Mining Areas Map — TBD</td>
+      <td class="badge-pending">غير محدد</td>
+      <td>توضيح من FNRC: ما المطلوب بالضبط؟</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Geographical Distribution — TBD</td>
+      <td class="badge-pending">غير محدد</td>
+      <td>توضيح من FNRC: ما المطلوب بالضبط؟</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Licensed Facilities by years</td>
+      <td>لا يوجد فلتر سنوات في الواجهة</td>
+      <td>تطوير UI (تبويبات/فلتر) أو قبول العرض الحالي</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>How to respond to inquiry</td>
+      <td>الرد عبر البريد فقط (mailto)</td>
+      <td>اختياري: ميزة رد من داخل النظام (scope إضافي)</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Percentages — Side Change</td>
+      <td>غير واضح</td>
+      <td>توضيح: نقل عنصر واجهة أم تعديل نص/رقم؟</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3) بنود «How to…» — تحتاج تدريب CMS (لا تحتاج تطوير)</h2>
+<p>الشاشات موجودة وتعمل. نقترح <strong>جلسة تدريب 60–90 دقيقة</strong> لمسؤولي المحتوى.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>الموضوع</th>
+      <th>مسار البوابة</th>
+      <th>خطوات التدريب</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>About the observatory / FNRC</td>
+      <td>/portal/about-observatory</td>
+      <td>دخول البوابة → تعديل AR/EN → حفظ → التحقق على الموقع → تبديل اللغة</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Study and Research (Home)</td>
+      <td>/portal/research-studies</td>
+      <td>تعديل عنوان/وصف القسم → حفظ → التحقق على الرئيسية</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Mining Areas M3</td>
+      <td>/portal/maps-management-list<br/>/portal/mining-area</td>
+      <td>إضافة/تعديل خريطة → رفع صورة → عنوان + وصف AR/EN → حفظ → التحقق على /Public/Minerals</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Latest Mining News</td>
+      <td>/portal/news-management</td>
+      <td>إضافة خبر → عنوان + ملخص + صورة AR/EN → نشر → التحقق على الرئيسية</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Inquiry / Recommendation</td>
+      <td>/portal/inquiriesList</td>
+      <td>فتح القائمة → عرض التفاصيل → الرد عبر البريد (mailto) → أرشفة/حذف</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Mining Establishment</td>
+      <td>/portal/facility-header-management<br/>/portal/mining-installations-management</td>
+      <td>تعديل الهيدر + نصوص المنشآت → حفظ → التحقق على /Public/Facilities</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Percentages</td>
+      <td>/portal/mining-facilities-byActivity</td>
+      <td>تعديل بطاقات النسب → تفعيل «نشط» → سنة التقرير → حفظ → تحقق</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>نقاط عامة يُركز عليها المدرب</h3>
+<ul>
+  <li><strong>خانة «نشط»:</strong> يجب تفعيلها لكل بطاقة مؤشر وإلا لن تظهر على الموقع.</li>
+  <li><strong>الترجمة:</strong> المحتوى الإنجليزي يُدخل من حقول EN — إن تُركت فارغة يظهر العربي فقط.</li>
+  <li><strong>بعد الحفظ:</strong> افتح الموقع العام وتأكد (قد تحتاج refresh واحد).</li>
+  <li><strong>المحتوى الجديد:</strong> بعد التحديث يُنشر تلقائياً من البوابة في معظم الأقسام.</li>
+  <li><strong>الاستفسارات:</strong> الرد حالياً خارج النظام (بريد إلكتروني).</li>
+</ul>
+
+<h2>4) المطلوب من FNRC للمتابعة</h2>
+<table>
+  <thead>
+    <tr><th>البند</th><th>المطلوب</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>TBD (2 بند)</td><td>توضيح Mining Areas Map و Geographical Distribution</td></tr>
+    <tr><td>UNI/CRU (2 بند)</td><td>تعريف الأدوار + نطاق البيانات + آلية الموافقة</td></tr>
+    <tr><td>Licensed by years</td><td>قبول العرض الحالي أو طلب فلتر سنوات</td></tr>
+    <tr><td>Side Change</td><td>توضيح: نقل عنصر واجهة أم تعديل نص/رقم؟</td></tr>
+    <tr><td>التدريب</td><td>تحديد موعد + حضور مسؤولي المحتوى (Admin / Data Entry)</td></tr>
+    <tr><td>UAT</td><td>إعادة اختبار البنود المنفذة بعد نشر التحديث</td></tr>
+  </tbody>
+</table>
+
+<div class="summary-box">
+  <h3 style="margin-top:0;">5) الخلاصة</h3>
+  <ul>
+    <li><span class="badge-done">تم معالجة ~14 بنداً</span> تقنياً (واجهة، ترجمة، نشر، أداء، وضوح M3).</li>
+    <li><span class="badge-train">7 بنود</span> تُحل بتدريب CMS (جدول القسم 3).</li>
+    <li><span class="badge-pending">4 بنود</span> تحتاج قرار إداري / توضيح (UNI/CRU + TBD + فلتر السنوات + Side Change).</li>
+    <li>رد الاستفسار من داخل النظام: <strong>اختياري</strong> — يحتاج موافقة على scope إضافي.</li>
+  </ul>
+</div>
+
+<p>نحن جاهزون لتنسيق <strong>جلسة التدريب</strong> و<strong>إعادة UAT</strong> فور نشر التحديث واستلام توضيحات البنود المعلّقة.</p>
+
+<div class="footer">
+  <p>مع التقدير،</p>
+  <p><strong>فريق TCL — الدعم الفني</strong></p>
+  <p>مرصاد الفجيرة التعديني | Fujairah Mining Observatory</p>
+</div>
+
+</body>
+</html>

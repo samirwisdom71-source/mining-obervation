@@ -1,0 +1,83 @@
+@model IReadOnlyList<MiningObservatory.Web.ViewModels.Public.FacilityMapMarkerViewModel>
+@using System.Text.Json
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@{
+    var isRtl = ViewData["IsRtl"] as bool? ?? false;
+    var mapId = ViewData["MapElementId"] as string ?? "fmo-mining-sector-map";
+    var markersDataId = ViewData["MarkersDataId"] as string ?? mapId + "-markers";
+    var lazy = ViewData["LazyMap"] as bool? ?? false;
+    var heading = ViewData["MapHeading"] as string
+        ?? (isRtl ? "التوزيع الجغرافي للمنشآت التعدينية" : "Geographical distribution of mining facilities");
+    var lead = ViewData["MapLead"] as string
+        ?? (isRtl
+            ? "خريطة قطاع التعدين في الفجيرة — تُعرض النقاط المعتمدة فقط دون إحداثيات مخترعة."
+            : "Fujairah mining-sector map — only approved coordinates are shown; none are invented.");
+    var markersJson = "[]";
+    var markersUrl = Url.Action("Markers", "Maps", new { area = "Public" }) ?? "/Public/Maps/Markers";
+    var satUrl = Configuration["Maps:SatelliteTileUrl"];
+    var satAttr = Configuration["Maps:SatelliteAttribution"];
+    var topoUrl = Configuration["Maps:TopoTileUrl"];
+    var topoAttr = Configuration["Maps:TopoAttribution"];
+    var hasMarkers = Model != null && Model.Any(m => m.Latitude != 0 && m.Longitude != 0);
+    if (hasMarkers)
+    {
+        markersJson = JsonSerializer.Serialize(
+            Model!,
+            new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+    }
+}
+<section class="fmo-facilities-geo py-4" aria-labelledby="@(mapId)-heading">
+    <div class="container">
+        <div class="d-flex flex-column gap-3 mb-3">
+            <h2 id="@(mapId)-heading" class="fmo-section-title mb-0">@heading</h2>
+            <p class="fmo-section-lead mb-0">@lead</p>
+        </div>
+
+        <div class="fmo-map-legend d-flex flex-wrap gap-3 mb-3 small" role="list">
+            <span role="listitem"><span class="fmo-legend-swatch" style="background:#4156a5"></span>@(isRtl ? "قطاع تعديني" : "Mining sector")</span>
+            <span role="listitem"><span class="fmo-legend-swatch" style="background:#f7931e"></span>@(isRtl ? "محجر" : "Quarry")</span>
+            <span role="listitem"><span class="fmo-legend-swatch" style="background:#00a651"></span>@(isRtl ? "مصنع" : "Factory")</span>
+            <span role="listitem"><span class="fmo-legend-swatch" style="background:#6b7280"></span>@(isRtl ? "غير مصنّف" : "Unclassified")</span>
+        </div>
+
+        <div class="fmo-map-filters d-flex flex-wrap gap-3 mb-3" data-fmo-map-filters>
+            <label class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="checkbox" data-fmo-layer="sector" checked />
+                <span class="form-check-label">@(isRtl ? "القطاعات" : "Sectors")</span>
+            </label>
+            <label class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="checkbox" data-fmo-layer="quarry" checked />
+                <span class="form-check-label">@(isRtl ? "المحاجر" : "Quarries")</span>
+            </label>
+            <label class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="checkbox" data-fmo-layer="factory" checked />
+                <span class="form-check-label">@(isRtl ? "المصانع" : "Factories")</span>
+            </label>
+            <label class="form-check form-check-inline mb-0">
+                <input class="form-check-input" type="checkbox" data-fmo-layer="other" checked />
+                <span class="form-check-label">@(isRtl ? "أخرى" : "Other")</span>
+            </label>
+        </div>
+
+        <div data-fmo-map-empty class="alert alert-secondary" hidden>
+            @(isRtl
+                ? "لا تتوفر إحداثيات GIS معتمدة للعرض حالياً. يمكن إدخال المواقع المصنّفة من بوابة الإدارة بعد اعتماد دائرة التعدين."
+                : "No approved GIS coordinates are available yet. Classified locations can be entered in the admin portal after Mining Department approval.")
+        </div>
+
+        <div id="@mapId"
+             class="fmo-facilities-map fmo-mining-sector-map rounded-3"
+             role="region"
+             aria-label="@heading"
+             data-fmo-mining-map
+             data-markers-id="@markersDataId"
+             data-markers-url="@markersUrl"
+             data-lazy="@(lazy ? "true" : "false")"
+             data-satellite-url="@satUrl"
+             data-satellite-attribution="@satAttr"
+             data-topo-url="@topoUrl"
+             data-topo-attribution="@topoAttr"></div>
+        <script type="application/json" id="@markersDataId">@Html.Raw(markersJson)</script>
+    </div>
+</section>

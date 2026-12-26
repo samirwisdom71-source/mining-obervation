@@ -1,0 +1,170 @@
+@using MiningObservatory.Web.Infrastructure.Charts
+@inject IPortalCmsService Cms
+@inject IToastService Toasts
+@inject IPortalLoadingService Loading
+
+@if (_loading)
+{
+    <div class="text-center py-4"><span class="spinner-border"></span></div>
+}
+else
+{
+    <EditForm Model="_model" OnValidSubmit="SaveAsync">
+        <div class="portal-card p-3 mb-3">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">@(IsRtl ? "عنوان القسم (عربي)" : "Section title (AR)")</label>
+                    <input class="form-control" @bind="_model.Title" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">@(IsRtl ? "عنوان القسم (إنجليزي)" : "Section title (EN)")</label>
+                    <input class="form-control" dir="ltr" @bind="_model.TitleEn" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">@(IsRtl ? "الوصف (عربي)" : "Description (AR)")</label>
+                    <textarea class="form-control" rows="3" @bind="_model.Description"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">@(IsRtl ? "الوصف (إنجليزي)" : "Description (EN)")</label>
+                    <textarea class="form-control" rows="3" dir="ltr" @bind="_model.DescriptionEn"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h6 mb-0">@(IsRtl ? "بطاقات المؤشرات" : "Metric cards")</h2>
+            <button type="button" class="btn btn-sm btn-primary" @onclick="AddCard" disabled="@(_model.Cards.Count >= 3)">
+                <i class="bi bi-plus"></i> @(IsRtl ? "إضافة" : "Add")
+            </button>
+        </div>
+
+        @if (_model.Cards.Count == 0)
+        {
+            <EmptyState Title="@(IsRtl ? "لا بطاقات" : "No cards")" Message="@(IsRtl ? "أضف حتى 3 بطاقات" : "Add up to 3 cards")" />
+        }
+        else
+        {
+            <div class="portal-card overflow-hidden mb-3">
+                <table class="table table-sm mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@(IsRtl ? "العنوان" : "Title")</th>
+                            <th>@(IsRtl ? "الفرعي" : "Subtitle")</th>
+                            <th>@(IsRtl ? "القيمة" : "Value")</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < _model.Cards.Count; i++)
+                        {
+                            var card = _model.Cards[i];
+                            var idx = i;
+                            <tr>
+                                <td><input class="form-control form-control-sm" @bind="card.MainTitle" placeholder="AR" />
+                                    <input class="form-control form-control-sm mt-1" dir="ltr" @bind="card.MainTitleEn" placeholder="EN" /></td>
+                                <td><input class="form-control form-control-sm" @bind="card.Subtitle" />
+                                    <input class="form-control form-control-sm mt-1" dir="ltr" @bind="card.SubtitleEn" /></td>
+                                <td><input type="number" class="form-control form-control-sm" @bind="card.Value" min="0" step="0.01" /></td>
+                                <td>
+                                    <div class="portal-row-actions">
+                                        <GridIconButton Title="@(IsRtl ? "حذف" : "Delete")" OnClick="@(() => RemoveCard(idx))" />
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <div class="portal-card p-3 mb-3">
+            <h2 class="h6">@(IsRtl ? "المخطط (ECharts)" : "Chart (ECharts)")</h2>
+            <div class="row g-2 mb-2">
+                <div class="col-md-4">
+                    <label class="form-label small">@(IsRtl ? "نوع المخطط" : "Chart type")</label>
+                    <select class="form-select form-select-sm" @bind="_model.ChartType" @bind:after="RebuildChartOptions">
+                        <option value="bar">bar</option>
+                        <option value="line">line</option>
+                        <option value="pie">pie</option>
+                        <option value="LabelBarChart">LabelBarChart</option>
+                    </select>
+                </div>
+            </div>
+            <ChartScaffold HeightPx="220" Options="@ChartOptions" />
+            <label class="form-label small mt-2">@(IsRtl ? "بيانات المخطط (JSON)" : "Chart raw data (JSON)")</label>
+            <textarea class="form-control font-monospace small" rows="3" @bind="_model.ChartRawDataJson" @bind:after="OnChartDataChanged"></textarea>
+        </div>
+
+        <AdminFormActions IsSaving="_saving" SaveText="@(IsRtl ? "حفظ التغييرات" : "Save changes")" ShowCancel="false" />
+    </EditForm>
+}
+
+@code {
+    [Parameter, EditorRequired] public string StaticId { get; set; } = "";
+    [Parameter] public bool IsRtl { get; set; } = true;
+
+    private PortalSectionEditModel _model = new();
+    private bool _loading = true;
+    private bool _saving;
+    private object? ChartOptions;
+
+    private void RebuildChartOptions()
+    {
+        _model.Cards ??= [];
+        var labels = _model.Cards.Select(c => IsRtl ? c.MainTitle : (c.MainTitleEn ?? c.MainTitle)).ToList();
+        var values = _model.Cards.Select(c => (double)c.Value).ToList();
+        ChartOptions = _model.ChartType.Equals("pie", StringComparison.OrdinalIgnoreCase)
+            ? ChartOptionBuilder.BuildPie(_model.ChartRawDataJson, labels, values)
+            : ChartOptionBuilder.BuildBarLine(_model.ChartType, _model.ChartRawDataJson, labels, values);
+    }
+
+    private void OnChartDataChanged() => RebuildChartOptions();
+
+    protected override async Task OnParametersSetAsync() => await ReloadAsync();
+
+    private async Task ReloadAsync()
+    {
+        _loading = true;
+        Loading.Show();
+        _model = await Cms.LoadSectionAsync(StaticId);
+        _model.Cards ??= [];
+        RebuildChartOptions();
+        _loading = false;
+        Loading.Hide();
+    }
+
+    private void AddCard()
+    {
+        if (_model.Cards.Count < 3)
+            _model.Cards.Add(new PortalMetricCardModel());
+        RebuildChartOptions();
+    }
+
+    private void RemoveCard(int index)
+    {
+        _model.Cards.RemoveAt(index);
+        RebuildChartOptions();
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        Loading.Show(IsRtl ? "جاري الحفظ..." : "Saving...");
+        try
+        {
+            _model.StaticId = StaticId;
+            await Cms.SaveSectionAsync(_model);
+            Toasts.Success(IsRtl ? "تم حفظ البيانات بنجاح" : "Data saved successfully");
+            await ReloadAsync();
+        }
+        catch (Exception ex)
+        {
+            Toasts.Error(ex.Message);
+        }
+        finally
+        {
+            _saving = false;
+            Loading.Hide();
+        }
+    }
+}

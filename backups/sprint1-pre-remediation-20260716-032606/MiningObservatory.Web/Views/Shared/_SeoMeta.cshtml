@@ -1,0 +1,14 @@
+@{
+    var canonical = ViewData["CanonicalUrl"] as string;
+    var description = ViewData["MetaDescription"] as string ?? ViewData["Title"] as string;
+    var robots = ViewData["MetaRobots"] as string ?? "index, follow";
+}
+@if (!string.IsNullOrEmpty(description))
+{
+    <meta name="description" content="@description" />
+}
+<meta name="robots" content="@robots" />
+@if (!string.IsNullOrEmpty(canonical))
+{
+    <link rel="canonical" href="@canonical" />
+}

@@ -1,0 +1,24 @@
+@model MiningObservatory.Web.ViewModels.Public.MineralsIndexViewModel
+@{
+    var isRtl = Model.IsRtl;
+    ViewData["BodyClass"] = "public-minerals";
+    ViewData["IsRtl"] = isRtl;
+}
+
+<partial name="_PageHeader" model="Model.PageHeader" />
+
+<div class="container py-10 fmo-minerals-raw fmo-minerals-section-block">
+    <partial name="_RawMaterialsSection" model="Model.RawMaterials" />
+</div>
+
+<div class="container fmo-minerals-carousel-wrap fmo-minerals-section-block">
+    <partial name="_MaterialsCarousel" model="Model.MineralsCarousel" />
+</div>
+
+<div class="fmo-minerals-mining-areas py-5 fmo-minerals-section-block">
+    <partial name="_MiningAreasCarousel" model="Model.MiningMaps" />
+</div>
+
+@section Scripts {
+    <script src="~/js/public/minerals-page.js" asp-append-version="true"></script>
+}

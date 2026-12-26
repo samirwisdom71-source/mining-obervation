@@ -1,0 +1,70 @@
+@model MiningObservatory.Web.ViewModels.Account.ProfileViewModel
+@{
+    ViewData["Title"] = "الملف الشخصي";
+}
+
+<h1>الملف الشخصي</h1>
+
+@if (TempData["StatusMessage"] is string status)
+{
+    <div class="alert alert-success">@status</div>
+}
+
+<div class="row mt-3">
+    <div class="col-md-6">
+        <h2 class="h5">معلومات الحساب</h2>
+        <dl class="row">
+            <dt class="col-sm-4">اسم المستخدم</dt>
+            <dd class="col-sm-8">@Model.UserName</dd>
+            <dt class="col-sm-4">البريد</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+            <dt class="col-sm-4">الأدوار</dt>
+            <dd class="col-sm-8">@string.Join(", ", Model.Roles)</dd>
+            <dt class="col-sm-4">آخر دخول</dt>
+            <dd class="col-sm-8">@(Model.LastLoginDate?.ToString("g") ?? "—")</dd>
+            <dt class="col-sm-4">عدد الدخول</dt>
+            <dd class="col-sm-8">@Model.LoginCount</dd>
+        </dl>
+    </div>
+    <div class="col-md-6">
+        <h2 class="h5">صورة الملف الشخصي</h2>
+        @if (!string.IsNullOrWhiteSpace(Model.ProfileImageUrl))
+        {
+            <p class="text-muted small">@Model.ProfileImageUrl</p>
+        }
+        <form asp-action="UploadProfileImage" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="file" name="ProfileImage" accept="image/*" class="form-control mb-2" />
+            <button type="submit" class="btn btn-primary btn-sm">رفع الصورة</button>
+        </form>
+    </div>
+</div>
+
+<hr class="my-4" />
+
+<h2 class="h5">تغيير كلمة المرور</h2>
+<form asp-action="ChangePassword" method="post" style="max-width: 420px;">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+    <div class="mb-3">
+        <label asp-for="ChangePassword.CurrentPassword" class="form-label"></label>
+        <input asp-for="ChangePassword.CurrentPassword" class="form-control" />
+        <span asp-validation-for="ChangePassword.CurrentPassword" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ChangePassword.NewPassword" class="form-label"></label>
+        <input asp-for="ChangePassword.NewPassword" class="form-control" />
+        <span asp-validation-for="ChangePassword.NewPassword" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ChangePassword.ConfirmPassword" class="form-label"></label>
+        <input asp-for="ChangePassword.ConfirmPassword" class="form-control" />
+        <span asp-validation-for="ChangePassword.ConfirmPassword" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">تحديث كلمة المرور</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

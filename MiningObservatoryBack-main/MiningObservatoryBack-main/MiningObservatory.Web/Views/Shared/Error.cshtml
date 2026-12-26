@@ -1,0 +1,33 @@
+﻿@model ErrorViewModel
+@using System.Globalization
+@{
+    var isRtl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    ViewData["Title"] = isRtl ? "خطأ" : "Error";
+    Layout = "_LayoutPublic";
+}
+
+<section class="container py-5">
+    <div class="portal-card p-4 mx-auto" style="max-width: 42rem;">
+        <h1 class="h3 text-danger mb-3">@(isRtl ? "حدث خطأ" : "Something went wrong")</h1>
+        <p class="mb-3">
+            @(isRtl
+                ? "تعذّر إكمال الطلب. قد يكون السبب انتهاء مهلة الاتصال أو خطأ مؤقت في الخادم."
+                : "We could not complete your request. This may be a temporary timeout or server error.")
+        </p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="small text-muted mb-3">
+                <strong>@(isRtl ? "معرّف الطلب:" : "Request ID:")</strong>
+                <code>@Model.RequestId</code>
+            </p>
+        }
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-area="Public" asp-controller="Home" asp-action="Index" class="btn btn-primary btn-sm">
+                @(isRtl ? "الرئيسية" : "Home")
+            </a>
+            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="history.back()">
+                @(isRtl ? "رجوع" : "Go back")
+            </button>
+        </div>
+    </div>
+</section>

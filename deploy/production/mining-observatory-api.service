@@ -1,0 +1,27 @@
+# Mining Observatory API — systemd unit
+# Install:
+#   sudo cp mining-observatory-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now mining-observatory-api
+
+[Unit]
+Description=Mining Observatory API (.NET 9)
+After=network.target
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/mining-observatory/api
+ExecStart=/usr/bin/dotnet /var/www/mining-observatory/api/MiningObservatory.API.dll
+EnvironmentFile=/etc/mining-observatory/api.env
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=mining-observatory-api
+
+# Uploads and static files
+ReadWritePaths=/var/www/mining-observatory/api/wwwroot/uploads
+
+[Install]
+WantedBy=multi-user.target

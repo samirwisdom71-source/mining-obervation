@@ -1,0 +1,109 @@
+/* Facilities page — Angular parity */
+
+.fmo-facilities-page {
+  background: #fcfcfc;
+}
+
+.fmo-section-title {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 800;
+  color: var(--blue-primary, #4156a5);
+  line-height: 1.3;
+}
+
+.fmo-section-lead {
+  font-size: 1.125rem;
+  line-height: 2;
+  color: var(--text-muted, #4b5563);
+  margin-bottom: 0;
+}
+
+.fmo-metric-card {
+  border: 2px solid var(--orange-primary, #f7931e);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  min-width: 10rem;
+  text-align: center;
+  background: #fff;
+}
+
+.fmo-metric-card-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-primary, #6b7280);
+}
+
+.fmo-metric-card-value {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--green-primary, #00a651);
+  line-height: 1.2;
+}
+
+.fmo-metric-card-sub {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-primary, #6b7280);
+}
+
+.fmo-section-chart-card {
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(27, 29, 33, 0.08);
+  min-height: 340px;
+}
+
+.fmo-section-chart {
+  width: 100% !important;
+  min-height: 320px !important;
+  height: 320px !important;
+}
+
+.fmo-metric-cards {
+  min-height: 120px;
+}
+
+.fmo-metric-card {
+  flex: 1 1 140px;
+  max-width: 200px;
+}
+
+.fmo-workforce-card {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(27, 29, 33, 0.06);
+}
+
+.fmo-workforce-icon i {
+  font-size: 2.5rem;
+  background: linear-gradient(180deg, #f37b21 0%, #4156a5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fmo-workforce-value {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: var(--orange-primary, #f7931e);
+}
+
+.fmo-workforce-label {
+  font-weight: 600;
+  color: var(--gray-primary, #6b7280);
+  font-size: 0.95rem;
+}
+
+.fmo-facilities-map {
+  height: 28rem;
+  width: 100%;
+  z-index: 1;
+}
+
+.fmo-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}

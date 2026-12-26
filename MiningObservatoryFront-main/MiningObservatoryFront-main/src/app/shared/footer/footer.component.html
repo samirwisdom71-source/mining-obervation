@@ -1,0 +1,172 @@
+<div class="bg-customBlue-primary min-h-[50vh] ">
+
+    <img src="images/EEEEE.png " class="w-full" />
+    <div class="h-[0.5px] bg-clight w-full opacity-75">
+    </div>
+    <div class="container grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-5 mt-10">
+        <div class="flex flex-col gap-10">
+            <div>
+                <img class="w-40" src="images/whiteLogo.png" alt="logo">
+            </div>
+            <div class="flex flex-col gap-3">
+                <div class="font-semibold text-clight">
+                    {{'heroTitle'|translate}}
+                </div>
+                <div class="font-semibold text-clight">
+                    [{{"From Our Resources, We Build Our Future"|translate}}]
+                </div>
+                <div class="font-semibold text-clight">
+                    {{'United Arab Emirates - Emirate of Fujairah'|translate}}
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col gap-10">
+            <div class="font-bold text-xl text-clight">
+                {{'ImportantLinks'|translate}}
+            </div>
+            <ul class="flex flex-col gap-3 text-clight">
+                <li [routerLink]="['/']" class="cursor-pointer">
+                    <a>
+                        {{'home'|translate}}
+                    </a>
+                </li>
+                <li [routerLink]="['/facilities']" class="cursor-pointer">
+                    <a>
+                        {{'facilities'|translate}}
+                    </a>
+                </li>
+                <li [routerLink]="['/minerals-data']" class="cursor-pointer">
+                    <a>
+                        {{'material-data'|translate}}
+                    </a>
+
+                </li>
+                <li [routerLink]="['/studies-research' ]" class="cursor-pointer">
+                    <a>
+                        {{'studies-research'|translate}}
+                    </a>
+                </li>
+                <li [routerLink]="['/business-sector' ]" class="cursor-pointer">
+                    <a>
+                        {{'business-sector'|translate}}
+                    </a>
+                </li>
+
+
+            </ul>
+        </div>
+        <div class="flex flex-col gap-10">
+            <div class="font-bold text-xl text-clight">
+                {{'Contact Us'|translate}}
+            </div>
+            <ul class="flex flex-col gap-3 text-clight">
+                <li>
+                    <a class="flex gap-2">
+                        <span class="font-bold">
+                            <i class="fa-solid fa-phone  text-customOrange-primary"></i>
+                        </span>
+                        <span dir="ltr">
+
+                            800 3672
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex gap-3">
+                        <span>
+                            <i class="fa-solid fa-envelope text-customOrange-primary"></i>
+                        </span>
+                        <span class="font-bold">
+                            www.fnrc.gov.com
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <div class="flex gap-5">
+                        <span class="text-customOrange-primary">
+                            <a href="https://www.facebook.com/fnrcuae" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                        </span>
+                        <span class="text-customOrange-primary">
+                            <a href="https://x.com/fnrcfujairah" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-x-twitter"></i>
+                            </a>
+                        </span>
+                        <span class="text-customOrange-primary">
+                            <a href="https://www.instagram.com/fnrcfujairah" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </span>
+                        <span class="text-customOrange-primary">
+                            <a href="https://www.linkedin.com/company/fujairah-natural-resources-corporation/"
+                                target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                        </span>
+                    </div>
+                </li>
+                <li>
+                    <a>
+                        {{'address'|translate}}
+                    </a>
+                </li>
+                <li>
+                    <app-map></app-map>
+                </li>
+            </ul>
+
+        </div>
+        <div>
+
+            <div class="flex flex-col gap-10">
+                <div class="font-bold text-xl text-clight">
+                    {{'Policies'|translate}}
+                </div>
+                <ul class="flex flex-col gap-3 text-clight">
+                    <li>
+                        <a [routerLink]="['/privacy']">
+                            {{'Privacy Policy'|translate}}
+                        </a>
+                    </li>
+                </ul>
+                <ul class="flex flex-col gap-3 text-clight">
+                    <li>
+                        <a [routerLink]="['/open-data-policy']">
+                            {{'Open Data Policy'|translate}}
+                        </a>
+                    </li>
+                </ul>
+                <ul class="flex flex-col gap-3 text-clight">
+                    <li>
+                        <a [routerLink]="['/sharing-data-policy']">
+                            {{'sharing Data Policy'|translate}}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-8  text-center  py-5">
+        <div class="h-[1px] bg-clight w-full">
+        </div>
+        <span class="text-clight text-sm w-full flex gap-1 justify-center my-2 items-center">
+            <span class="font-bold flex items-center gap-2">
+                <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M1.5 7C1.5 7.78793 1.65519 8.56815 1.95672 9.2961C2.25825 10.0241 2.70021 10.6855 3.25736 11.2426C3.81451 11.7998 4.47595 12.2417 5.2039 12.5433C5.93185 12.8448 6.71207 13 7.5 13C8.28793 13 9.06815 12.8448 9.7961 12.5433C10.5241 12.2417 11.1855 11.7998 11.7426 11.2426C12.2998 10.6855 12.7417 10.0241 13.0433 9.2961C13.3448 8.56815 13.5 7.78793 13.5 7C13.5 6.21207 13.3448 5.43185 13.0433 4.7039C12.7417 3.97595 12.2998 3.31451 11.7426 2.75736C11.1855 2.20021 10.5241 1.75825 9.7961 1.45672C9.06815 1.15519 8.28793 1 7.5 1C6.71207 1 5.93185 1.15519 5.2039 1.45672C4.47595 1.75825 3.81451 2.20021 3.25736 2.75736C2.70021 3.31451 2.25825 3.97595 1.95672 4.7039C1.65519 5.43185 1.5 6.21207 1.5 7Z"
+                        stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                        d="M8.83317 5.66683C8.83317 5.31321 8.69269 4.97407 8.44265 4.72402C8.1926 4.47397 7.85346 4.3335 7.49984 4.3335C7.14622 4.3335 6.80708 4.47397 6.55703 4.72402C6.30698 4.97407 6.1665 5.31321 6.1665 5.66683V8.3335C6.1665 8.68712 6.30698 9.02626 6.55703 9.27631C6.80708 9.52635 7.14622 9.66683 7.49984 9.66683C7.85346 9.66683 8.1926 9.52635 8.44265 9.27631C8.69269 9.02626 8.83317 8.68712 8.83317 8.3335"
+                        stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>
+                    2025
+                </span>
+            </span>
+            <span>
+                جميع الحقوق لمؤسسة الفجيرة للموارد الطبيعية
+            </span>
+        </span>
+    </div>
+</div>

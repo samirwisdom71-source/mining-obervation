@@ -1,0 +1,333 @@
+@model MiningObservatory.Web.ViewModels.Account.LoginViewModel
+
+@using System.Globalization
+
+@{
+
+    Layout = "_LayoutAuth";
+
+    var isRtl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+    ViewData["Title"] = isRtl ? "تسجيل الدخول" : "Login";
+
+    var turnstileSiteKey = ViewData["TurnstileSiteKey"] as string ?? "";
+
+}
+
+
+
+<div class="fmo-login-page" data-rtl="@(isRtl ? "true" : "false")">
+
+    <div class="fmo-login-backdrop" aria-hidden="true"></div>
+
+
+
+    <main class="fmo-login-shell">
+
+        <article class="fmo-login-card" aria-labelledby="login-heading">
+
+            <div class="fmo-login-card__accent" aria-hidden="true"></div>
+
+
+
+            <header class="fmo-login-card__header">
+
+                <a class="fmo-login-card__logo-link" asp-area="Public" asp-controller="Home" asp-action="Index" title="@(isRtl ? "الرئيسية" : "Home")">
+
+                    <img class="fmo-login-card__logo"
+
+                         src="@Url.Content(isRtl ? "~/images/logo.png" : "~/images/ltr_logo.png")"
+
+                         alt="@(isRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory")" />
+
+                </a>
+
+                <div class="fmo-login-card__intro">
+
+                    <h1 id="login-heading" class="fmo-login-card__title">@(isRtl ? "تسجيل الدخول" : "Sign in")</h1>
+
+                    <p class="fmo-login-card__subtitle">
+
+                        @(isRtl ? "بوابة إدارة مرصد الفجيرة التعديني" : "Fujairah Mining Observatory administration portal")
+
+                    </p>
+
+                </div>
+
+            </header>
+
+
+
+            <div class="fmo-login-card__body">
+
+                @if (TempData["StatusMessage"] is string status)
+
+                {
+
+                    <div class="fmo-login-alert fmo-login-alert--info" role="status">
+
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+
+                        <span>@status</span>
+
+                    </div>
+
+                }
+
+
+
+                <form asp-area="Account" asp-controller="Auth" asp-action="Login" method="post" class="fmo-login-form" id="loginForm" novalidate>
+
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <input type="hidden" asp-for="TurnstileToken" id="turnstileToken" />
+
+                    @Html.AntiForgeryToken()
+
+
+
+                    @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+
+                    {
+
+                        <div class="fmo-login-alert fmo-login-alert--error" role="alert">
+
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+
+                            <ul class="fmo-login-alert__list">
+
+                                @foreach (var err in ViewData.ModelState[string.Empty]!.Errors)
+
+                                {
+
+                                    <li>@err.ErrorMessage</li>
+
+                                }
+
+                            </ul>
+
+                        </div>
+
+                    }
+
+
+
+                    <div class="fmo-login-field">
+
+                        <label class="fmo-login-label" asp-for="Email">@(isRtl ? "البريد الإلكتروني" : "Email address")</label>
+
+                        <div class="fmo-login-input-group">
+
+                            <span class="fmo-login-input-icon" aria-hidden="true">
+
+                                <i class="fa-regular fa-envelope"></i>
+
+                            </span>
+
+                            <input asp-for="Email"
+
+                                   class="fmo-login-input"
+
+                                   autocomplete="username"
+
+                                   placeholder="@(isRtl ? "name@example.com" : "name@example.com")" />
+
+                        </div>
+
+                        <span asp-validation-for="Email" class="fmo-login-field-error"></span>
+
+                    </div>
+
+
+
+                    <div class="fmo-login-field">
+
+                        <div class="fmo-login-label-row">
+
+                            <label class="fmo-login-label" asp-for="Password">@(isRtl ? "كلمة المرور" : "Password")</label>
+
+                            <a class="fmo-login-link fmo-login-link--inline"
+
+                               asp-area="Account"
+
+                               asp-controller="Auth"
+
+                               asp-action="ForgotPassword">
+
+                                @(isRtl ? "نسيت كلمة المرور؟" : "Forgot password?")
+
+                            </a>
+
+                        </div>
+
+                        <div class="fmo-login-input-group">
+
+                            <span class="fmo-login-input-icon" aria-hidden="true">
+
+                                <i class="fa-solid fa-lock"></i>
+
+                            </span>
+
+                            <input asp-for="Password"
+
+                                   class="fmo-login-input fmo-login-input--password"
+
+                                   id="passwordInput"
+
+                                   autocomplete="current-password"
+
+                                   placeholder="@(isRtl ? "أدخل كلمة المرور" : "Enter your password")" />
+
+                            <button type="button"
+
+                                    class="fmo-login-toggle-pw"
+
+                                    id="togglePassword"
+
+                                    aria-label="@(isRtl ? "إظهار كلمة المرور" : "Show password")"
+
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-eye" id="togglePasswordIcon"></i>
+
+                            </button>
+
+                        </div>
+
+                        <span asp-validation-for="Password" class="fmo-login-field-error"></span>
+
+                    </div>
+
+
+
+                    @if (!string.IsNullOrWhiteSpace(turnstileSiteKey))
+
+                    {
+
+                        <div class="fmo-login-turnstile">
+
+                            <div class="cf-turnstile" data-sitekey="@turnstileSiteKey" data-callback="onTurnstileSuccess"></div>
+
+                        </div>
+
+                    }
+
+
+
+                    <button type="submit" class="fmo-login-submit" id="loginSubmit">
+
+                        <span>@(isRtl ? "تسجيل الدخول" : "Sign in")</span>
+
+                        <i class="fa-solid fa-arrow-left-long fmo-login-submit__icon" aria-hidden="true"></i>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+
+            <footer class="fmo-login-card__footer">
+
+                <a class="fmo-login-link fmo-login-link--muted" asp-area="Public" asp-controller="Home" asp-action="Index">
+
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+
+                    @(isRtl ? "العودة إلى الموقع العام" : "Back to public site")
+
+                </a>
+
+                <p class="fmo-login-card__legal">
+
+                    © @DateTime.UtcNow.Year @(isRtl ? "مؤسسة الفجيرة للموارد الطبيعية" : "Fujairah Natural Resources Corporation")
+
+                </p>
+
+            </footer>
+
+        </article>
+
+        @if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
+        {
+            <aside class="fmo-login-dev-credentials mt-3 p-3 rounded border bg-light small" dir="@(isRtl ? "rtl" : "ltr")">
+                <strong>@(isRtl ? "حسابات التطوير (Development)" : "Development test accounts")</strong>
+                <p class="mb-1 mt-2">@(isRtl ? "كلمة المرور لجميع الحسابات:" : "Password for all accounts:") <code>@DataSeeder.DefaultDevPassword</code></p>
+                <ul class="mb-0 ps-3">
+                    <li><strong>Admin</strong> — @DataSeeder.DefaultAdminEmail → /portal/dashboard</li>
+                    <li><strong>DataEntry</strong> — @DataSeeder.DataEntryEmail → /portal/dashboard</li>
+                    <li><strong>AccountManager</strong> — @DataSeeder.AccountManagerEmail → /portal/account-management</li>
+                    <li><strong>Company</strong> — @DataSeeder.CompanyEmail → /Company/Profile/Edit</li>
+                </ul>
+            </aside>
+        }
+
+    </main>
+
+</div>
+
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (!string.IsNullOrWhiteSpace(turnstileSiteKey))
+
+    {
+
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+        <script>
+
+            window.onTurnstileSuccess = function (token) {
+
+                document.getElementById("turnstileToken").value = token;
+
+            };
+
+        </script>
+
+    }
+
+    else
+
+    {
+
+        <script>document.getElementById("turnstileToken").value = "bypass";</script>
+
+    }
+
+    <script>
+
+        (function () {
+
+            var btn = document.getElementById("togglePassword");
+
+            var input = document.getElementById("passwordInput");
+
+            var icon = document.getElementById("togglePasswordIcon");
+
+            if (!btn || !input) return;
+
+            btn.addEventListener("click", function () {
+
+                var show = input.type === "password";
+
+                input.type = show ? "text" : "password";
+
+                btn.setAttribute("aria-pressed", show ? "true" : "false");
+
+                icon.classList.toggle("fa-eye", show);
+
+                icon.classList.toggle("fa-eye-slash", !show);
+
+            });
+
+        })();
+
+    </script>
+
+}
+
+

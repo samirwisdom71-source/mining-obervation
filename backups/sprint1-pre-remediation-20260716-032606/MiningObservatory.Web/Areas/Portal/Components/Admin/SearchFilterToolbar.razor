@@ -1,0 +1,44 @@
+<div class="portal-card p-3 mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small mb-1">@SearchLabel</label>
+            <input class="form-control" placeholder="@SearchPlaceholder" @bind="SearchText" @bind:event="oninput" />
+        </div>
+        @if (FilterContent is not null)
+        {
+            <div class="col-md-4">@FilterContent</div>
+        }
+        <div class="col-md-3 d-flex gap-2">
+            <button type="button" class="btn btn-primary" @onclick="OnSearch">@SearchButtonText</button>
+            @if (ShowClear)
+            {
+                <button type="button" class="btn btn-outline-secondary" @onclick="OnClear">@ClearButtonText</button>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string SearchText { get; set; } = "";
+    [Parameter] public EventCallback<string> SearchTextChanged { get; set; }
+    [Parameter] public EventCallback OnSearchRequested { get; set; }
+    [Parameter] public RenderFragment? FilterContent { get; set; }
+    [Parameter] public string SearchLabel { get; set; } = "Search";
+    [Parameter] public string SearchPlaceholder { get; set; } = "";
+    [Parameter] public string SearchButtonText { get; set; } = "Search";
+    [Parameter] public string ClearButtonText { get; set; } = "Clear";
+    [Parameter] public bool ShowClear { get; set; } = true;
+
+    private async Task OnSearch()
+    {
+        await SearchTextChanged.InvokeAsync(SearchText);
+        await OnSearchRequested.InvokeAsync();
+    }
+
+    private async Task OnClear()
+    {
+        SearchText = "";
+        await SearchTextChanged.InvokeAsync(SearchText);
+        await OnSearchRequested.InvokeAsync();
+    }
+}

@@ -1,0 +1,376 @@
+@page "/portal/profile"
+@attribute [Authorize]
+@inherits PortalPageBase
+@using Microsoft.AspNetCore.Identity
+@using MiningObservatory.BLL.Interfaces
+@using MiningObservatory.DAL.Entities
+@using MiningObservatory.DAL.Identity.Services
+@inject UserManager<ApplicationUser> UserManager
+@inject IAuthService Auth
+@inject ICompanyProfileService CompanyProfiles
+@inject AuthenticationStateProvider AuthState
+
+<PageTitle>@(IsRtl ? "الملف الشخصي" : "Profile")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<div class="portal-page-shell portal-profile-page">
+    <div class="portal-profile-hero portal-card mb-4">
+        <div class="portal-profile-hero__content">
+            <button type="button" class="portal-profile-avatar-btn" title="@(IsRtl ? "تغيير الصورة" : "Change photo")" @onclick="OpenImageModal">
+                @if (!string.IsNullOrEmpty(_profileImageUrl))
+                {
+                    <img src="@_profileImageUrl" alt="" class="portal-profile-avatar-img" />
+                }
+                else
+                {
+                    <span class="portal-profile-avatar-placeholder"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
+                }
+                <span class="portal-profile-avatar-edit"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>
+            </button>
+            <div class="portal-profile-hero__text">
+                <h1 class="portal-profile-hero__name">@_userName</h1>
+                <p class="portal-profile-hero__roles mb-0">@_rolesDisplay</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="portal-card portal-profile-section h-100">
+                <div class="portal-profile-section__header">@(IsRtl ? "معلومات الحساب" : "Account information")</div>
+                <div class="portal-profile-section__body">
+                    <div class="portal-profile-info-row">
+                        <span class="portal-profile-info-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+                        <div>
+                            <div class="portal-profile-info-label">@(IsRtl ? "الاسم" : "Name")</div>
+                            <div class="portal-profile-info-value">@_userName</div>
+                        </div>
+                    </div>
+                    <div class="portal-profile-info-row">
+                        <span class="portal-profile-info-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                        <div>
+                            <div class="portal-profile-info-label">@(IsRtl ? "البريد الإلكتروني" : "Email")</div>
+                            <div class="portal-profile-info-value">@_email</div>
+                        </div>
+                    </div>
+                    <div class="portal-profile-info-row">
+                        <span class="portal-profile-info-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                        <div>
+                            <div class="portal-profile-info-label">@(IsRtl ? "الصلاحية" : "Role")</div>
+                            <div class="portal-profile-info-value">@_rolesDisplay</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="portal-card portal-profile-section h-100">
+                <div class="portal-profile-section__header">@(IsRtl ? "إحصائيات النشاط" : "Activity statistics")</div>
+                <div class="portal-profile-section__body">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="portal-profile-stat-card text-center">
+                                <div class="portal-profile-stat-card__value">@_loginCount</div>
+                                <div class="portal-profile-stat-card__label">@(IsRtl ? "تسجيلات الدخول" : "Logins")</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="portal-profile-stat-card text-center">
+                                <div class="portal-profile-stat-card__value portal-profile-stat-card__value--sm">@FormatLastLogin()</div>
+                                <div class="portal-profile-stat-card__label">@(IsRtl ? "آخر تسجيل دخول" : "Last login")</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+        <button type="button" class="btn btn-outline-primary" @onclick="OpenPasswordModal">
+            <i class="fa-solid fa-key me-1" aria-hidden="true"></i>
+            @(IsRtl ? "تغيير كلمة المرور" : "Change password")
+        </button>
+    </div>
+</div>
+
+@if (_showPasswordModal)
+{
+    <div class="modal show d-block" tabindex="-1" style="background: rgba(0,0,0,.45);">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@(IsRtl ? "تغيير كلمة المرور" : "Change password")</h5>
+                    <button type="button" class="btn-close" @onclick="ClosePasswordModal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">@(IsRtl ? "كلمة المرور الحالية" : "Current password")</label>
+                        <div class="input-group">
+                            <input type="@(_showCurrentPassword ? "text" : "password")" class="form-control" @bind="_currentPassword" autocomplete="current-password" />
+                            <button type="button" class="btn btn-outline-secondary" @onclick="() => _showCurrentPassword = !_showCurrentPassword">
+                                <i class="fa-regular @(_showCurrentPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">@(IsRtl ? "كلمة المرور الجديدة" : "New password")</label>
+                        <div class="input-group">
+                            <input type="@(_showNewPassword ? "text" : "password")" class="form-control" @bind="_newPassword" autocomplete="new-password" />
+                            <button type="button" class="btn btn-outline-secondary" @onclick="() => _showNewPassword = !_showNewPassword">
+                                <i class="fa-regular @(_showNewPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">@(IsRtl ? "تأكيد كلمة المرور" : "Confirm password")</label>
+                        <div class="input-group">
+                            <input type="@(_showConfirmPassword ? "text" : "password")" class="form-control" @bind="_confirmPassword" autocomplete="new-password" />
+                            <button type="button" class="btn btn-outline-secondary" @onclick="() => _showConfirmPassword = !_showConfirmPassword">
+                                <i class="fa-regular @(_showConfirmPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                            </button>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(_passwordError))
+                    {
+                        <div class="alert alert-danger py-2">@_passwordError</div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="ClosePasswordModal">@(IsRtl ? "إلغاء" : "Cancel")</button>
+                    <button type="button" class="btn btn-primary" disabled="@_savingPassword" @onclick="SubmitPasswordAsync">
+                        @if (_savingPassword) { <span class="spinner-border spinner-border-sm me-1"></span> }
+                        @(IsRtl ? "حفظ" : "Save")
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (_showImageModal)
+{
+    <div class="modal show d-block" tabindex="-1" style="background: rgba(0,0,0,.45);">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@(IsRtl ? "تحديث الصورة الشخصية" : "Update profile photo")</h5>
+                    <button type="button" class="btn-close" @onclick="CloseImageModal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    @if (!string.IsNullOrEmpty(_imagePreviewUrl))
+                    {
+                        <img src="@_imagePreviewUrl" alt="" class="portal-profile-upload-preview mb-3" />
+                    }
+                    <InputFile OnChange="OnImageSelected" accept="image/*" class="form-control" />
+                    @if (!string.IsNullOrEmpty(_imageError))
+                    {
+                        <div class="alert alert-danger py-2 mt-3">@_imageError</div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseImageModal">@(IsRtl ? "إلغاء" : "Cancel")</button>
+                    <button type="button" class="btn btn-primary" disabled="@(_imageFile is null || _savingImage)" @onclick="SubmitImageAsync">
+                        @if (_savingImage) { <span class="spinner-border spinner-border-sm me-1"></span> }
+                        @(IsRtl ? "حفظ" : "Save")
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool _loading = true;
+    private string _userId = "";
+    private string _userName = "—";
+    private string _email = "—";
+    private string _rolesDisplay = "—";
+    private int _loginCount;
+    private DateTime? _lastLogin;
+    private string? _profileImageFileName;
+    private string _profileImageUrl = "";
+
+    private bool _showPasswordModal;
+    private string _currentPassword = "";
+    private string _newPassword = "";
+    private string _confirmPassword = "";
+    private bool _showCurrentPassword;
+    private bool _showNewPassword;
+    private bool _showConfirmPassword;
+    private string? _passwordError;
+    private bool _savingPassword;
+
+    private bool _showImageModal;
+    private IBrowserFile? _imageFile;
+    private string? _imagePreviewUrl;
+    private string? _imageError;
+    private bool _savingImage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        SetBreadcrumbs((IsRtl ? "الملف الشخصي" : "Profile", null)!);
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        try
+        {
+            var state = await AuthState.GetAuthenticationStateAsync();
+            var principal = state.User;
+            if (principal.Identity?.IsAuthenticated != true)
+                return;
+
+            var user = await UserManager.GetUserAsync(principal);
+            if (user is null)
+                return;
+
+            _userId = user.Id;
+            _userName = user.UserName ?? "—";
+            _email = user.Email ?? "—";
+            _loginCount = user.LoginCount;
+            _lastLogin = user.LastLoginDate;
+            _profileImageFileName = string.IsNullOrWhiteSpace(user.ProfileImageUrl) ? null : user.ProfileImageUrl.Trim();
+
+            var roles = await UserManager.GetRolesAsync(user);
+            _rolesDisplay = roles.Count > 0 ? string.Join(" | ", roles) : "—";
+
+            _profileImageUrl = ResolveProfileImageUrl(_profileImageFileName);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private string ResolveProfileImageUrl(string? fileName)
+    {
+        if (string.IsNullOrWhiteSpace(fileName))
+            return "";
+        return PublicMediaUrls.UserProfileImageLocal(fileName);
+    }
+
+    private string FormatLastLogin() =>
+        _lastLogin.HasValue
+            ? _lastLogin.Value.ToLocalTime().ToString(IsRtl ? "dd/MM/yy, h:mm tt" : "g")
+            : "—";
+
+    private void OpenPasswordModal()
+    {
+        _showPasswordModal = true;
+        _currentPassword = "";
+        _newPassword = "";
+        _confirmPassword = "";
+        _passwordError = null;
+        _showCurrentPassword = _showNewPassword = _showConfirmPassword = false;
+    }
+
+    private void ClosePasswordModal() => _showPasswordModal = false;
+
+    private async Task SubmitPasswordAsync()
+    {
+        _passwordError = null;
+        if (string.IsNullOrWhiteSpace(_currentPassword))
+        {
+            _passwordError = IsRtl ? "أدخل كلمة المرور الحالية" : "Enter your current password";
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(_newPassword) || _newPassword.Length < 8)
+        {
+            _passwordError = IsRtl ? "كلمة المرور الجديدة قصيرة جداً (8 أحرف على الأقل)" : "New password must be at least 8 characters";
+            return;
+        }
+        if (_newPassword != _confirmPassword)
+        {
+            _passwordError = IsRtl ? "كلمتا المرور غير متطابقتين" : "Passwords do not match";
+            return;
+        }
+
+        _savingPassword = true;
+        try
+        {
+            await Auth.ChangePasswordAsync(_userId, _currentPassword, _newPassword);
+            Toasts.Success(IsRtl ? "تم تغيير كلمة المرور" : "Password updated");
+            ClosePasswordModal();
+        }
+        catch (Exception ex)
+        {
+            var msg = ex.Message;
+            if (msg.Contains("Incorrect password", StringComparison.OrdinalIgnoreCase) ||
+                msg.Contains("password", StringComparison.OrdinalIgnoreCase) && msg.Contains("incorrect", StringComparison.OrdinalIgnoreCase))
+            {
+                _passwordError = IsRtl ? "كلمة المرور الحالية غير صحيحة" : "Current password is incorrect";
+            }
+            else
+            {
+                _passwordError = msg;
+            }
+        }
+        finally
+        {
+            _savingPassword = false;
+        }
+    }
+
+    private void OpenImageModal()
+    {
+        _showImageModal = true;
+        _imageFile = null;
+        _imagePreviewUrl = null;
+        _imageError = null;
+    }
+
+    private void CloseImageModal() => _showImageModal = false;
+
+    private async Task OnImageSelected(InputFileChangeEventArgs e)
+    {
+        _imageError = null;
+        var file = InputFileChange.FirstOrDefault(e);
+        if (file is null || !file.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+        {
+            _imageError = IsRtl ? "الرجاء اختيار صورة صالحة" : "Please select a valid image";
+            return;
+        }
+
+        _imageFile = file;
+        try
+        {
+            await using var stream = file.OpenReadStream(5_000_000);
+            using var ms = new MemoryStream();
+            await stream.CopyToAsync(ms);
+            _imagePreviewUrl = $"data:{file.ContentType};base64,{Convert.ToBase64String(ms.ToArray())}";
+        }
+        catch
+        {
+            _imageError = IsRtl ? "تعذر قراءة الصورة" : "Could not read image";
+        }
+    }
+
+    private async Task SubmitImageAsync()
+    {
+        if (_imageFile is null) return;
+        _imageError = null;
+        _savingImage = true;
+        try
+        {
+            var formFile = BrowserFormFile.FromBrowser(_imageFile, 5_000_000);
+            if (formFile is null) return;
+
+            var path = await CompanyProfiles.UpdateUserProfileImageAsync(formFile, _userId);
+            _profileImageFileName = path;
+            _profileImageUrl = ResolveProfileImageUrl(path);
+            Toasts.Success(IsRtl ? "تم تحديث الصورة" : "Photo updated");
+            CloseImageModal();
+        }
+        catch (Exception ex)
+        {
+            _imageError = ex.Message;
+        }
+        finally
+        {
+            _savingImage = false;
+        }
+    }
+}

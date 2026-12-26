@@ -1,0 +1,74 @@
+@inject EChartsInterop ECharts
+@inject IJSRuntime Js
+@implements IAsyncDisposable
+
+<div id="@_chartId" class="portal-chart-host" style="min-height: @(HeightPx)px; width: 100%;"></div>
+
+@code {
+    [Parameter] public int HeightPx { get; set; } = 280;
+    [Parameter] public object? Options { get; set; }
+
+    private readonly string _chartId = $"chart-{Guid.NewGuid():N}";
+    private bool _initialized;
+    private object? _lastOptions;
+    private DotNetObjectReference<ChartScaffold>? _dotNetRef;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Options is null) return;
+
+        if (firstRender && !_initialized)
+        {
+            try
+            {
+                await ECharts.InitChartAsync(_chartId, Options);
+                _initialized = true;
+                _lastOptions = Options;
+            }
+            catch
+            {
+                return;
+            }
+
+            _dotNetRef = DotNetObjectReference.Create(this);
+            try
+            {
+                var module = await Js.InvokeAsync<IJSObjectReference>("import", "./js/portal/echarts-resize.js");
+                await module.InvokeVoidAsync("observe", _chartId, _dotNetRef);
+                await module.DisposeAsync();
+            }
+            catch { /* optional */ }
+            return;
+        }
+
+        if (_initialized && !ReferenceEquals(Options, _lastOptions))
+        {
+            await ECharts.InitChartAsync(_chartId, Options);
+            _lastOptions = Options;
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnResize()
+    {
+        if (_initialized)
+            await ECharts.ResizeAsync(_chartId);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_initialized)
+        {
+            try
+            {
+                await ECharts.DisposeChartAsync(_chartId);
+            }
+            catch
+            {
+                // Circuit ended.
+            }
+        }
+
+        _dotNetRef?.Dispose();
+    }
+}

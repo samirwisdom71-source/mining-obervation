@@ -1,0 +1,102 @@
+@page "/portal/infrastructure"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inject IToastService Toasts
+@inject IModalService Modal
+@inject IPortalLoadingService Loading
+@inject IPortalBreadcrumbService Breadcrumbs
+
+<PageTitle>Portal infrastructure</PageTitle>
+
+<h1 class="h4 mb-3">@(_isRtl ? "عرض البنية التحتية" : "Infrastructure showcase")</h1>
+<p class="text-muted mb-4">@(_isRtl ? "مكونات إدارية قابلة لإعادة الاستخدام — بدون وحدات CMS." : "Reusable admin components — no CMS modules.")</p>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <button type="button" class="btn btn-sm btn-outline-primary" @onclick="ShowSuccessToast">Toast</button>
+    <button type="button" class="btn btn-sm btn-outline-warning" @onclick="DemoConfirm">Confirm</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="DemoLoading">Loading</button>
+</div>
+
+<SearchFilterToolbar @bind-SearchText="_search" SearchLabel="@(_isRtl ? "بحث" : "Search")" OnSearchRequested="OnSearch" />
+
+<AdminDataGrid TItem="DemoRow" Items="_rows" IsRtl="_isRtl" Page="_page" PageSize="2" PagerTotal="_rows.Count"
+               Columns="_columns" OnPageChanged="OnPageChanged">
+    <RowActions Context="row">
+        <StatusBadge Text="@row.Name" Kind="@(row.Active ? StatusBadge.StatusBadgeKind.Success : StatusBadge.StatusBadgeKind.Warning)" />
+    </RowActions>
+</AdminDataGrid>
+
+<div class="row g-3 mt-2">
+    <div class="col-lg-6">
+        <div class="portal-card p-3">
+            <h2 class="h6">@(_isRtl ? "محرر نص" : "Rich text")</h2>
+            <RichTextEditor Label="" IsRtl="_isRtl" />
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="portal-card p-3">
+            <h2 class="h6">@(_isRtl ? "متعدد اللغات" : "Multilingual")</h2>
+            <MultilingualInput Title="@(_isRtl ? "العنوان" : "Title")" />
+        </div>
+    </div>
+</div>
+
+<div class="portal-card p-3 mt-3">
+    <h2 class="h6 mb-2">@(_isRtl ? "مخطط (ECharts)" : "Chart (ECharts)")</h2>
+    <ChartScaffold />
+</div>
+
+@code {
+    private bool _isRtl = true;
+    private string _search = "";
+    private int _page = 1;
+
+    private readonly List<DemoRow> _rows =
+    [
+        new(1, "Approved", true),
+        new(2, "Draft", false),
+        new(3, "Pending", false)
+    ];
+
+    private IReadOnlyList<DataGridColumn<DemoRow>> _columns = [];
+
+    protected override void OnInitialized()
+    {
+        _isRtl = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+        _columns =
+        [
+            new DataGridColumn<DemoRow> { Header = "Id", ValueSelector = r => r.Id },
+            new DataGridColumn<DemoRow> { Header = _isRtl ? "الاسم" : "Name", ValueSelector = r => r.Name }
+        ];
+        Breadcrumbs.Set(
+            new BreadcrumbItem { Text = _isRtl ? "البوابة" : "Portal", Href = "/portal/dashboard" },
+            new BreadcrumbItem { Text = _isRtl ? "بنية تحتية" : "Infrastructure", IsActive = true });
+    }
+
+    private void ShowSuccessToast() => Toasts.Success(_isRtl ? "نجاح" : "Success");
+
+    private void OnSearch() => Toasts.Show(_search, ToastLevel.Info);
+
+    private void OnPageChanged(int page) => _page = page;
+
+    private async Task DemoConfirm()
+    {
+        var ok = await Modal.ConfirmAsync(new ConfirmDialogOptions
+        {
+            Title = _isRtl ? "تأكيد" : "Confirm",
+            Message = _isRtl ? "هل تريد المتابعة؟" : "Continue?",
+            ConfirmText = _isRtl ? "نعم" : "Yes",
+            CancelText = _isRtl ? "لا" : "No"
+        });
+        if (ok) Toasts.Success(_isRtl ? "تم التأكيد" : "Confirmed");
+    }
+
+    private async Task DemoLoading()
+    {
+        Loading.Show(_isRtl ? "جاري التحميل..." : "Loading...");
+        await Task.Delay(1200);
+        Loading.Hide();
+        Toasts.Show(_isRtl ? "اكتمل" : "Done", ToastLevel.Info);
+    }
+
+    private sealed record DemoRow(int Id, string Name, bool Active);
+}

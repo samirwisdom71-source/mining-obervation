@@ -1,0 +1,11 @@
+@{
+    var culture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+<div class="d-inline-flex gap-1 align-items-center small">
+    <a class="nav-link py-0 @(culture == "ar" ? "fw-bold" : "")"
+       asp-controller="Culture" asp-action="Set" asp-route-culture="ar" asp-route-returnUrl="@returnUrl">عربي</a>
+    <span class="text-muted">|</span>
+    <a class="nav-link py-0 @(culture == "en" ? "fw-bold" : "")"
+       asp-controller="Culture" asp-action="Set" asp-route-culture="en" asp-route-returnUrl="@returnUrl">EN</a>
+</div>

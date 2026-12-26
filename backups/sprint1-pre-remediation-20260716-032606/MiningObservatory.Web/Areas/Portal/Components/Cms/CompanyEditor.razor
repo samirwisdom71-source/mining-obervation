@@ -1,0 +1,124 @@
+@using MiningObservatory.Web.Areas.Portal.Models.Cms
+
+<EditForm Model="Model" OnValidSubmit="HandleSave">
+    <AdminValidationSummary />
+
+    <div class="portal-card p-3 mb-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "اسم الشركة (عربي)" : "Company name (AR)")</label>
+                <input class="form-control" dir="rtl" @bind="Model.CompanyName" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "اسم الشركة (إنجليزي)" : "Company name (EN)")</label>
+                <input class="form-control" dir="ltr" @bind="Model.CompanyNameEn" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف (عربي)" : "Description (AR)")</label>
+                <textarea class="form-control" dir="rtl" rows="3" @bind="Model.CompanyDescription"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف (إنجليزي)" : "Description (EN)")</label>
+                <textarea class="form-control" dir="ltr" rows="3" @bind="Model.CompanyDescriptionEn"></textarea>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">@(IsRtl ? "عدد المشاريع" : "Projects count")</label>
+                <input class="form-control" @bind="Model.NoProject" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">@(IsRtl ? "عدد المنتجات" : "Products count")</label>
+                <input class="form-control" @bind="Model.NoProduct" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">@(IsRtl ? "خط العرض" : "Latitude")</label>
+                <input type="number" step="any" class="form-control" @bind="Model.Latitude" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">@(IsRtl ? "خط الطول" : "Longitude")</label>
+                <input type="number" step="any" class="form-control" @bind="Model.Longitude" />
+            </div>
+            <div class="col-12">
+                <LeafletCoordinatePicker IsRtl="IsRtl"
+                    Latitude="@(Model.Latitude ?? 25.2048)"
+                    Longitude="@(Model.Longitude ?? 55.2708)"
+                    CoordinatesChanged="OnCoordinatesPicked" />
+            </div>
+            <div class="col-12">
+                <ImageUpload Label="@(IsRtl ? "شعار الشركة" : "Company logo")"
+                             PreviewUrl="@PublicMediaUrls.CompanyImage(ApiBaseUrl, Model.ProfileImage)"
+                             FileChanged="f => Model.CompanyLogo = f" />
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Latitude.HasValue && Model.Longitude.HasValue && Model.Latitude != 0 && Model.Longitude != 0)
+    {
+        <MapPreviewScaffold Latitude="@Model.Latitude.Value" Longitude="@Model.Longitude.Value" IsRtl="IsRtl" />
+    }
+
+    <div class="portal-card p-3 mb-3">
+        <div class="d-flex justify-content-between mb-2">
+            <h3 class="h6 mb-0">@(IsRtl ? "منتجات الشركة" : "Company products")</h3>
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="AddProduct">+</button>
+        </div>
+        @foreach (var (p, idx) in Model.Products.Select((x, i) => (x, i)))
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-3"><input class="form-control form-control-sm" dir="rtl" @bind="p.Title" placeholder="AR" /></div>
+                    <div class="col-md-3"><input class="form-control form-control-sm" dir="ltr" @bind="p.TitleEn" placeholder="EN" /></div>
+                    <div class="col-md-4">
+                        <ImageUpload PreviewUrl="@PublicMediaUrls.CompanyImage(ApiBaseUrl, p.ImagePath)" FileChanged="f => p.ProjectImage = f" />
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                        Icon="fa-solid fa-xmark"
+                                        OnClick="@(() => RemoveProduct(idx))" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="portal-card p-3 mb-3">
+        <h3 class="h6">@(IsRtl ? "صور المشاريع" : "Project gallery")</h3>
+        @if (Model.ExistingProjectPaths.Count > 0)
+        {
+            <ul class="list-group list-group-flush mb-2">
+                @foreach (var path in Model.ExistingProjectPaths)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="@PublicMediaUrls.CompanyImage(ApiBaseUrl, path)" target="_blank">@path</a>
+                        <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                        Icon="fa-solid fa-xmark"
+                                        OnClick="@(() => RemoveProjectPath(path))" />
+                    </li>
+                }
+            </ul>
+        }
+        <InputFile OnChange="OnProjectsSelected" class="form-control" multiple accept="image/*" />
+    </div>
+
+    <AdminFormActions IsRtl="IsRtl" IsSaving="IsSaving" CancelHref="@CancelHref" />
+</EditForm>
+
+@code {
+    [Parameter] public PortalCompanyEditModel Model { get; set; } = new();
+    [Parameter] public bool IsRtl { get; set; } = true;
+    [Parameter] public bool IsSaving { get; set; }
+    [Parameter] public string ApiBaseUrl { get; set; } = "";
+    [Parameter] public string CancelHref { get; set; } = "/portal/company-management";
+    [Parameter] public EventCallback OnSave { get; set; }
+
+    private void OnCoordinatesPicked((double Lat, double Lng) coords)
+    {
+        Model.Latitude = coords.Lat;
+        Model.Longitude = coords.Lng;
+    }
+
+    private void AddProduct() => Model.Products.Add(new PortalCompanyProductModel());
+    private void RemoveProduct(int i) { if (i >= 0 && i < Model.Products.Count) Model.Products.RemoveAt(i); }
+    private void RemoveProjectPath(string path) => Model.ExistingProjectPaths.Remove(path);
+    private void OnProjectsSelected(InputFileChangeEventArgs e) => Model.NewProjectFiles.AddRange(e.GetMultipleFiles());
+    private async Task HandleSave() => await OnSave.InvokeAsync();
+}

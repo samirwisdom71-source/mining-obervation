@@ -1,0 +1,119 @@
+<div class="py-5">
+    <div class="container my-10">
+        <h2 class="font-bold text-2xl  text-customBlue-primary">
+            {{'miningAreas' | translate}}
+        </h2>
+    </div>
+    <!-- <div class="grid grid-cols-l md:grid-cols-2 lg:grid-cols-3  gap-4 container">
+
+        @for (map of mapsList; track map) {
+        <div class="rounded group bg-clight cus-shadow cursor-pointer py-3 relative" (click)="selectArea(map.id)">
+            <div class="text-center font-semibold py-1 text-xl">
+                {{ direction == 'ltr' ? map.titleEn : map.title }}
+            </div>
+            <div class="overflow-hidden">
+                <img class="w-full h-60 object-cover group-hover:scale-110 transition-transform duration-500"
+                    [src]="apiUrl + 'Static/maps?imageName=' + map.imageUrl" alt="Mining Area" />
+            </div>
+            <div class="text-center group-hover:block hidden w-full absolute bottom-0 text-white p-2"
+                style="background: linear-gradient(180deg, #F37B21 0%, #4156A5 100%);">
+                {{ direction == 'ltr' ? map.subTitleEn : map.subTitle }}
+            </div>
+        </div>
+
+        }
+
+
+    </div> -->
+    <div dir="ltr" class="container">
+        @if(mapsList.length > 0){
+
+        <p-carousel [value]="mapsList" [numVisible]="3" [numScroll]="4" [responsiveOptions]="responsiveOptions"
+            styleClass="py-5">
+            <ng-template let-map pTemplate="item">
+
+                <div dir="rtl" class="font-cairo max-w-[32rem] mx-2">
+                    <div class="rounded group bg-clight cus-shadow cursor-pointer py-3 relative"
+                        (click)="selectArea(map.id)">
+                        <div class="text-center font-semibold py-1 text-xl">
+                            {{ direction == 'ltr' ? map.titleEn : map.title }}
+                        </div>
+                        <div class="overflow-hidden">
+                            <img class="w-full h-60 object-cover group-hover:scale-110 transition-transform duration-500"
+                                [src]="apiUrl + 'Static/maps?imageName=' + map.imageUrl" alt="Mining Area" />
+                        </div>
+                        <div class="text-center group-hover:block hidden w-full absolute bottom-0 text-white p-2"
+                            style="background: linear-gradient(180deg, #F37B21 0%, #4156A5 100%);">
+                            {{ direction == 'ltr' ? map.subTitleEn : map.subTitle }}
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+        </p-carousel>
+        }@else{
+        <div class="flex flex-col items-center justify-center h-full">
+            <svg class="w-48 h-48" id="Layer_1" enable-background="new 0 0 512 512" viewBox="0 0 512 512" width="512"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle clip-rule="evenodd" cx="256" cy="256" fill="#ffa726" fill-rule="evenodd" r="256" />
+                <g id="Layer_x0020_1">
+                    <g id="_375030632" clip-rule="evenodd" fill="#fffffe" fill-rule="evenodd">
+                        <path id="_375030848"
+                            d="m187.4 200.2c3.5 20.2 30.5 66.8 50.2 100.8 7.4 12.7 13.9 24 18.4 32.5 4.6-8.5 11.1-19.9 18.4-32.5 19.7-34 46.7-80.6 50.2-100.8 5.7-32.5-4-58.8-27.1-73.9-24.1-15.8-59.1-15.8-83.1 0-23 15.1-32.8 41.5-27 73.9zm68.6 143.7c-1.2 0-2.3-.7-2.9-1.8-4.4-8.7-12.2-22.2-21.2-37.8-21-36.3-47.2-81.6-51-102.9-3.2-18.4-1.8-34.9 4-49.2 5.3-12.8 14.2-23.6 25.9-31.3 12.8-8.4 28.8-13 45.1-13s32.4 4.6 45.1 13c11.7 7.7 20.7 18.5 25.9 31.3 5.9 14.3 7.2 30.9 4 49.2-3.8 21.4-29.9 66.6-51 102.9-9 15.6-16.8 29-21.2 37.8-.3.9-1.5 1.8-2.7 1.8z" />
+                        <path id="_375030776"
+                            d="m256 147.2c-23.1 0-42 18.8-42 42s18.8 42 42 42 42-18.8 42-42c0-23.1-18.9-42-42-42zm0 90.4c-26.7 0-48.5-21.7-48.5-48.5 0-26.7 21.7-48.4 48.5-48.4 26.7 0 48.4 21.7 48.4 48.4.1 26.8-21.6 48.5-48.4 48.5z" />
+                        <path id="_375030512"
+                            d="m400.9 404.1h-289.7c-1.8 0-3.2-1.4-3.2-3.2v-194.3c0-1.8 1.4-3.2 3.2-3.2h74.4c1.8 0 3.2 1.4 3.2 3.2s-1.4 3.2-3.2 3.2h-71.2v187.9h283.3v-187.8h-71.1c-1.8 0-3.2-1.4-3.2-3.2s1.4-3.2 3.2-3.2h74.4c1.8 0 3.2 1.4 3.2 3.2v194.3c-.1 1.6-1.6 3.1-3.3 3.1z" />
+                        <path id="_375030488"
+                            d="m238.6 404.1c-1.1 0-2.2-.5-2.8-1.6l-40.4-70-82.7 45.1c-1.6.9-3.5.3-4.4-1.3s-.3-3.5 1.3-4.4l85.5-46.6c1.6-.8 3.5-.3 4.4 1.2l42.1 72.8c.9 1.6.3 3.5-1.2 4.4-.6.3-1.3.4-1.8.4z" />
+                        <path id="_375030392"
+                            d="m311 404.1c-1.1 0-2.2-.5-2.8-1.6l-24.6-42.6c-.9-1.6-.3-3.5 1.2-4.4l114.6-66.3c1.6-.9 3.5-.3 4.4 1.2.9 1.6.3 3.5-1.2 4.4l-111.7 64.5 23 39.8c.9 1.6.3 3.5-1.2 4.4-.7.5-1.2.6-1.7.6z" />
+                        <path id="_375030920"
+                            d="m172.1 299.1c-1.1 0-2.2-.6-2.8-1.6l-51.5-89.3c-.9-1.6-.3-3.5 1.2-4.4 1.6-.9 3.5-.3 4.4 1.2l50 86.7 43.4-20.7c1.6-.8 3.5-.1 4.3 1.5s.1 3.5-1.5 4.3l-46.1 22c-.4.2-.9.3-1.4.3z" />
+                        <path id="_375030896"
+                            d="m321.5 289.5c-1.1 0-2.2-.5-2.8-1.6l-17.7-30.7c-.9-1.6-.3-3.5 1.2-4.4 1.6-.9 3.5-.3 4.4 1.2l16 27.8 76.5-44.2c1.6-.9 3.5-.3 4.4 1.2.9 1.6.3 3.5-1.2 4.4l-79.3 45.8c-.4.4-.9.5-1.5.5z" />
+                        <path id="_375030416"
+                            d="m234.8 213.8c-.8 0-1.6-.3-2.3-1-1.3-1.3-1.3-3.3 0-4.6l42.5-42.5c1.3-1.2 3.3-1.2 4.6 0 1.3 1.3 1.3 3.3 0 4.6l-42.5 42.5c-.7.6-1.5 1-2.3 1z" />
+                        <path id="_375030272"
+                            d="m277.2 213.8c-.8 0-1.6-.3-2.3-1l-42.5-42.5c-1.3-1.2-1.3-3.3 0-4.6 1.2-1.2 3.3-1.2 4.6 0l42.5 42.5c1.3 1.2 1.3 3.3 0 4.6-.5.6-1.5 1-2.3 1z" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <div class="text-center text-2xl font-bold">
+            {{'noDataFound' | translate}}
+        </div>
+        }
+    </div>
+
+</div>
+
+
+
+
+<p-drawer [(visible)]="visible" position="right" [style]="{ width: '700px' }">
+
+    <div>
+        <div class="text-center font-semibold py-1 text-xl">
+            {{direction == 'ltr' ? selectedMap.titleEn : selectedMap.title}}
+        </div>
+        <div class="overflow-hidden">
+            <img class="w-full h-60 object-cover group-hover:scale-110 transition-transform duration-500"
+                [src]="apiUrl + 'Static/maps?imageName=' + selectedMap.imageUrl" alt="Mining Area" />
+        </div>
+
+    </div>
+    <div class="flex flex-col gap-10">
+        <h2 class="font-bold text-2xl  text-customBlue-primary my-5  text-center">
+            {{direction == 'ltr' ? selectedMap.subTitleEn : selectedMap.subTitle}}
+        </h2>
+        <p class="leading-9">
+            {{direction == 'ltr' ? selectedMap.descriptionEn : selectedMap.description}}
+        </p>
+    </div>
+
+
+
+
+
+</p-drawer>

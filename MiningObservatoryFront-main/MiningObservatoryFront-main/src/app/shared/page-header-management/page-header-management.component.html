@@ -1,0 +1,140 @@
+<div class="container">
+    <nav class="flex" aria-label="Breadcrumb">
+        <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+            <li class="inline-flex items-center">
+                <a [routerLink]="['/portal','minerals-management']" routerLinkActive="router-link-active"
+                    class="inline-flex items-center text-xl text-gray-700 hover:text-customOrange-primary dark:text-gray-400 dark:hover:text-white">
+                    <svg class="w-3 h-3 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                        fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z" />
+                    </svg>
+                    <!-- <span class="text-sm">
+                        -----
+                    </span> -->
+                </a>
+            </li>
+            <li aria-current="page">
+                <div class="flex items-center">
+                    <svg class="rtl:rotate-180 w-3 h-3 text-gray-400 mx-1" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m1 9 4-4-4-4" />
+                    </svg>
+                    <span class="text-sm">
+                        {{'pageHeader' | translate}}
+                    </span>
+                </div>
+            </li>
+        </ol>
+    </nav>
+    <div class="py-5">
+        <div class="flex flex-col py-5">
+            <div class="bg-customGray-light  text-customGray-dark p-3 rounded-t-xl">
+                {{'EditSection' | translate}}
+            </div>
+            <form class="border p-5" #pageHeaderForm="ngForm" (submit)="onSubmit()">
+                <div class="flex flex-col gap-8">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-5">
+                            <label class="font-semibold text-customGray-dark">
+                                {{'titleAr' | translate}}
+                            </label>
+                            <span class=" text-clight max-w-max bg-gray-500 rounded-lg">
+                                {{maxTitleCharacters}} /{{remainingCharacters}}
+                            </span>
+
+                        </div>
+                        <!-- {{pageHeader.title|json}} -->
+                        <input name="titleEle" #titleEle="ngModel" (input)="updateRemainingCharacters()"
+                            [maxLength]="maxTitleCharacters" [(ngModel)]="pageHeader.title" type="text" id="title"
+                            name="title"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block  p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                            placeholder="{{'titleAr' | translate}}" required />
+
+                        @if(titleEle.touched&&titleEle.invalid ||(isSubmitted&&titleEle.invalid)){
+                        <span class="text-red-500">
+                            {{'fieldRequired' | translate}}
+                        </span>
+                        }
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-5">
+                            <label class="font-semibold text-customGray-dark">
+                                {{'titleEn' | translate}}
+                            </label>
+                            <span class=" text-clight max-w-max bg-gray-500 rounded-lg">
+                                {{maxTitleCharactersEn}} /{{remainingCharactersEn}}
+                            </span>
+
+                        </div>
+
+                        <input (input)="updateRemainingCharactersEn()" name="titleEn" #titleEnEle="ngModel"
+                            [maxLength]="maxTitleCharactersEn" [(ngModel)]="pageHeader.titleEn" type="text" id="titleEn"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block  p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                            placeholder="{{'titleEn' | translate}}" required />
+
+                        @if(titleEnEle.touched&&titleEnEle.invalid ||(isSubmitted&&titleEnEle.invalid)){
+                        <span class="text-red-500">
+                            {{'fieldRequired' | translate}}
+                        </span>
+                        }
+                    </div>
+
+
+
+
+
+
+
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-5">
+                            <label class="font-semibold text-customGray-dark">
+                                {{'contentAr' | translate}}
+                            </label>
+                            <span class=" text-clight max-w-max bg-gray-500 rounded-lg">
+                                {{maxDescCharacters}} /{{remainingDescCharacters}}
+                            </span>
+                        </div>
+
+                        <textarea (input)="updateRemainingDescCharacters()" [maxLength]="maxDescCharacters" required
+                            name="content" #contentEle="ngModel" [(ngModel)]="pageHeader.content" id="content" rows="4"
+                            class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-customOrange-primary  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customOrange-primary"
+                            placeholder="{{'contentAr' | translate}}"></textarea>
+                        @if(contentEle.touched&&contentEle.invalid ||(isSubmitted&&contentEle.invalid)){
+                        <span class="text-red-500">
+                            {{'fieldRequired' | translate}}
+                        </span>
+                        }
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-5">
+                            <label class="font-semibold text-customGray-dark">
+                                {{'contentEn' | translate}}
+                            </label>
+                            <span class=" text-clight max-w-max bg-gray-500 rounded-lg">
+                                {{maxDescCharactersEn}} /{{remainingDescCharactersEn}}
+                            </span>
+                        </div>
+
+                        <textarea (input)="updateRemainingDescCharactersEn()" [maxLength]="maxDescCharactersEn" required
+                            name="contentEn" #contentEnEle="ngModel" [(ngModel)]="pageHeader.contentEn" id="content"
+                            rows="4"
+                            class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-customOrange-primary  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customOrange-primary"
+                            placeholder="{{'contentEn' | translate}}"></textarea>
+                        @if(contentEnEle.touched&&contentEnEle.invalid ||(isSubmitted&&contentEnEle.invalid)){
+                        <span class="text-red-500">
+                            {{'fieldRequired' | translate}}
+                        </span>
+                        }
+                    </div>
+                    <button type="submit" class="c-btn bg-customOrange-primary text-customOrange-primary px-5 my-2">
+                        <span>
+                            {{'save' | translate}}
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

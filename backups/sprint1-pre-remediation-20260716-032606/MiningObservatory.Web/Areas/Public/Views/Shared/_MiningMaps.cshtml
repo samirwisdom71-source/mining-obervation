@@ -1,0 +1,30 @@
+@model MiningObservatory.Web.ViewModels.Public.MiningMapsSectionViewModel
+@if (Model?.HasItems == true)
+{
+    <section class="fmo-mining-maps py-5 bg-light">
+        <div class="container">
+            <h2 class="h4 fw-bold text-primary mb-4">@Model.SectionTitle</h2>
+            <div class="row g-4">
+                @foreach (var map in Model.Items)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            @if (!string.IsNullOrWhiteSpace(map.ImageSrc))
+                            {
+                                <img src="@map.ImageSrc" class="card-img-top fmo-map-img" alt="@map.Title" loading="lazy" />
+                            }
+                            <div class="card-body">
+                                <h3 class="h6 fw-bold">@map.Title</h3>
+                                @if (!string.IsNullOrWhiteSpace(map.SubTitle))
+                                {
+                                    <p class="small text-warning mb-1">@map.SubTitle</p>
+                                }
+                                <p class="small text-muted mb-0">@map.Description</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

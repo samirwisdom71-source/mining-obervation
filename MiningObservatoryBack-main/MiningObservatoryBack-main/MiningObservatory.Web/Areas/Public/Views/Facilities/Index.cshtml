@@ -1,0 +1,44 @@
+@model MiningObservatory.Web.ViewModels.Public.FacilitiesIndexViewModel
+@{
+    ViewData["IsRtl"] = Model.IsRtl;
+    ViewData["BodyClass"] = "public-facilities";
+}
+
+<partial name="_PageHeader" model="Model.PageHeader" />
+
+<div class="fmo-facilities-page d-flex flex-column gap-4 py-4">
+    @if (Model.MiningFacilityData != null)
+    {
+        <partial name="_SectionMetricsPanel" model="Model.MiningFacilityData" />
+    }
+
+    @if (Model.MiningfacilitiesByActivity != null)
+    {
+        <partial name="_SectionMetricsPanel" model="Model.MiningfacilitiesByActivity" />
+    }
+
+    @if (Model.WorkforceNumbers != null)
+    {
+        <partial name="_WorkforceNumbersSection" model="Model.WorkforceNumbers" />
+    }
+
+    @{
+        ViewData["MapElementId"] = "facilities-leaflet-map";
+        ViewData["MarkersDataId"] = "facilities-map-markers-data";
+        ViewData["LazyMap"] = true;
+    }
+    <partial name="_MiningSectorMap" model="Model.MapMarkers" />
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="~/css/public-pass7-facilities.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-pass8-sprint1.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="https://unpkg.com/echarts@5.5.1/dist/echarts.min.js" crossorigin="anonymous" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="~/js/public/facilities-page.js" asp-append-version="true"></script>
+    <script src="~/js/public/mining-sector-map.js" asp-append-version="true"></script>
+}

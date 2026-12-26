@@ -1,0 +1,257 @@
+<div class="container relative overflow-x-auto mt-10">
+    <div class="flex justify-between items-center">
+        <div class="text-xl font-bold my-8  text-customGray-dark">
+            {{'companiesAccounts' | translate}}
+        </div>
+    </div>
+    <div class="mb-8 w-full flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-md w-full">
+            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                <i class="fa-solid fa-search text-gray-400"></i>
+            </div>
+            <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="onSearch($event)"
+                class="block w-full p-3 pl-10 text-sm text-gray-800 border border-gray-300 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm hover:border-blue-400 transition-all duration-200"
+                [placeholder]="'searchByEmailOrName' | translate" />
+            @if(searchQuery){
+            <button type="button" (click)="clearSearch()"
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            }
+        </div>
+
+        <!-- Filters -->
+        <div
+            class="flex flex-col md:flex-row gap-4 w-full md:w-auto items-start md:items-end justify-center md:justify-start">
+            <!-- Status Filter -->
+            <div class="w-full md:w-52">
+                <label class="block text-sm font-medium text-gray-700 mb-1 ">
+                    {{'status' | translate}}
+                </label>
+                <div class="relative">
+                    <select [(ngModel)]="statusFilter" (ngModelChange)="onFilterChange()"
+                        class="w-full p-3 pl-4 pr-10 text-gray-800 bg-white border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm appearance-none cursor-pointer hover:border-blue-400 transition-all duration-200 rtl:pl-10 rtl:pr-4">
+                        <option value="all">{{'allStatus' | translate}}</option>
+                        <option value="active">{{'active' | translate}}</option>
+                        <option value="banned">{{'banned' | translate}}</option>
+                    </select>
+                    <div
+                        class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none rtl:left-0 rtl:right-auto rtl:pl-3 rtl:pr-0">
+                        <i class="fa-solid fa-chevron-down text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visibility Filter -->
+            <div class="w-full md:w-52">
+                <label class="block text-sm font-medium text-gray-700 mb-1 ">
+                    {{'visibility' | translate}}
+                </label>
+                <div class="relative">
+                    <select [(ngModel)]="visibilityFilter" (ngModelChange)="onFilterChange()"
+                        class="w-full p-3 pl-4 pr-10 text-gray-800 bg-white border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm appearance-none cursor-pointer hover:border-blue-400 transition-all duration-200 rtl:pl-10 rtl:pr-4">
+                        <option value="all">{{'allVisibility' | translate}}</option>
+                        <option value="published">{{'published' | translate}}</option>
+                        <option value="hidden">{{'hidden' | translate}}</option>
+                    </select>
+                    <div
+                        class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none rtl:left-0 rtl:right-auto rtl:pl-3 rtl:pr-0">
+                        <i class="fa-solid fa-chevron-down text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Button -->
+            <div class="flex items-end w-full md:w-auto">
+                <button type="button" (click)="onSearch(searchQuery)"
+                    class="w-full md:w-12 h-12 flex items-center justify-center border-2 border-blue-400 rounded-xl bg-white hover:bg-blue-50 transition-all duration-200 focus:ring-2 focus:ring-blue-300 shadow-sm">
+                    <i class="fa-solid fa-search text-xl text-blue-400"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="mb-4 text-sm text-gray-600">
+        {{filteredAccountsList.length}} {{'resultsFound' | translate}}
+    </div>
+
+    <table
+        class="w-full text-sm text-left rounded-t-2xl   rtl:text-right bg-customGray-light  text-customGray-dark dark:text-gray-400 table-auto">
+        <thead class="text-xs text-uppercase dark:bg-gray-700 dark:text-gray-400">
+            <tr class="bg-customBlue-primary">
+                <th scope="col" class="px-6 py-3 text-white  bg-customBlue-primary">
+                    {{'email' | translate}}
+                </th>
+                <th scope="col" class="px-6 py-3 text-white  bg-customBlue-primary">
+                    {{'name' | translate}}
+                </th>
+                <th scope="col" class="px-6 py-3 text-white  bg-customBlue-primary">
+                    {{'permission' | translate}}
+                </th>
+                @if(isAllowedToEdit){
+                <th scope="col" class="px-6 py-3 text-white  bg-customBlue-primary">
+                    {{'status' | translate}}
+                </th>
+
+                }
+                <th scope="col" class="px-6 py-3 text-white bg-customBlue-primary">
+
+                </th>
+                <th scope="col" class="px-6 py-3 text-white bg-customBlue-primary"> </th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (account of filteredAccountsList; track account) {
+            <tr class="hover:bg-gray-50/50 transition-all duration-200 border-b border-gray-100">
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-envelope text-orange-500"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium text-gray-900">{{account.email}}</span>
+
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-building text-blue-500"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium text-gray-900">{{account.companyName}}</span>
+                            <span class="text-xs text-gray-500">ID: #{{account.userId}}</span>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-4">
+                    <div class="flex flex-wrap gap-2">
+                        @for(role of account.roles; track role){
+                        <span
+                            class="px-3 py-1.5 bg-gradient-to-r from-purple-50 to-purple-100 text-purple-700 rounded-full text-xs font-medium border border-purple-100">
+                            {{role}}
+                        </span>
+                        }
+                    </div>
+                </td>
+                <td class="px-6 py-4">
+                    @if(!account.status){
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-green-50 to-green-100 text-green-700 rounded-full text-xs font-medium border border-green-100">
+                        <i class="fa-solid fa-circle-check text-green-500"></i>
+                        {{'Active'|translate}}
+                    </span>
+                    }@else{
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-red-50 to-red-100 text-red-700 rounded-full text-xs font-medium border border-red-100">
+                        <i class="fa-solid fa-circle-xmark text-red-500"></i>
+                        {{'banned'|translate}}
+                    </span>
+                    }
+                </td>
+                <td class="px-6 py-4">
+                    @if(account.isApproved){
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-green-50 to-green-100 text-green-700 rounded-full text-xs font-medium border border-green-100">
+                        <i class="fa-solid fa-eye text-green-500"></i>
+                        {{'published' | translate}}
+                    </span>
+                    }@else{
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-red-50 to-red-100 text-red-700 rounded-full text-xs font-medium border border-red-100">
+                        <i class="fa-solid fa-eye-slash text-red-500"></i>
+                        {{'hidden' | translate}}
+                    </span>
+                    }
+                </td>
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-2">
+                        <button [routerLink]="['/company-profile-management',account.userId]"
+                            class="p-2 hover:bg-yellow-50 rounded-lg transition-all duration-200 group"
+                            [title]="'review' | translate">
+                            <i class="fa-solid fa-eye text-yellow-500 group-hover:text-yellow-600"></i>
+                        </button>
+                        <button (click)="confirm($event,account.userId)"
+                            class="p-2 hover:bg-red-50 rounded-lg transition-all duration-200 group"
+                            [title]="'delete' | translate">
+                            <i class="fa-solid fa-trash text-red-500 group-hover:text-red-600"></i>
+                        </button>
+
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    @if(paginator.total_records){
+    <div class="w-full" dir="rtl">
+        <app-paginator [currentPage]="1" [totalItems]="paginator.total_records" (pageChange)="pageChangeHandler($event)"
+            (pageSizeChange)="pageSizeChangeHandler($event)"></app-paginator>
+    </div>
+    }
+</div>
+<p-confirmpopup #confirmPopupRef>
+    <ng-template pTemplate="headless" let-message let-test>
+        <div class="border-round p-3">
+            <span>{{ message.message }}</span>
+            <div class="flex align-items-center gap-2 mt-3">
+                <p-button label="{{'confirm'|translate}}" (onClick)="accept()" [raised]="true" size="small"
+                    severity="success" />
+                <p-button (onClick)="reject()" label="{{'cancel' | translate}}" [raised]="true" size="small"
+                    severity="danger" />
+            </div>
+        </div>
+    </ng-template>
+</p-confirmpopup>
+
+
+<p-dialog header="{{'change password' | translate}}" [modal]="true" [(visible)]="visible" [position]="position"
+    [style]="{ width: '25rem' }">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+            <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                {{'password' | translate}}
+            </label>
+            <input type="password" id="password" formControlName="password" name="password"
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customOrange-primary"
+                placeholder="{{'password' | translate}}" />
+        </div>
+        <div class="mb-3">
+            <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                {{'confirmPassword' | translate}}
+            </label>
+            <input type="password" id="password" formControlName="confirmPassword"
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customOrange-primary"
+                placeholder="{{'password' | translate}}" />
+        </div>
+
+        <div class="text-red-500 text-sm " *ngIf="form.hasError('passwordMismatch')">
+            {{'passwordMismatch'|translate}}
+        </div>
+        <div class="flex justify-content-end my-3 gap-2">
+            <p-button label="{{'cancel' | translate}}" severity="secondary" (onClick)="visible = false" />
+            <p-button label="{{'change' | translate}}" type="submit"
+                styleClass="bg-customOrange-primary  focus:ring-customOrange-primary  text-white" />
+
+        </div>
+    </form>
+</p-dialog>
+
+<p-confirmpopup #confirmPopupRef>
+    <ng-template pTemplate="headless" let-message let-test>
+        <div class="border-round p-3">
+            <span>{{ message.message }}</span>
+            <div class="flex align-items-center gap-2 mt-3">
+                <p-button label="{{'confirm'|translate}}" (onClick)="accept()" [raised]="true" size="small"
+                    severity="success" />
+                <p-button (onClick)="reject()" label="{{'cancel'|translate}}" [raised]="true" size="small"
+                    severity="danger" />
+            </div>
+        </div>
+    </ng-template>
+</p-confirmpopup>

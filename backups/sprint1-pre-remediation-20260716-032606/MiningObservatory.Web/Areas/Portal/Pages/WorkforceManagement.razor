@@ -1,0 +1,13 @@
+@page "/portal/mining-secto-workforce-management"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+
+<PageTitle>@(IsRtl ? "القوى العاملة" : "Workforce")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "القوى العاملة في قطاع التعدين" : "Mining sector workforce")</h1>
+<NumberSectionEditor StaticId="@PortalStaticIds.MiningSectorWorkforce" IsRtl="IsRtl" />
+
+@code {
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "المرافق" : "Facilities", "/portal/facility-management"), (IsRtl ? "القوى العاملة" : "Workforce", null)!);
+}

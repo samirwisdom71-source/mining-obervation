@@ -1,0 +1,29 @@
+@model PagedListViewModel<CompanyCardViewModel>
+@{
+    var isRtl = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    ViewData["Title"] = isRtl ? "جميع الشركات" : "All companies";
+    ViewData["ProjectsLabel"] = isRtl ? "مشاريع" : "Projects";
+    ViewData["ProductsLabel"] = isRtl ? "منتجات" : "Products";
+}
+<div class="container py-4 fmo-business-page">
+    <h1 class="h3 fw-bold text-primary mb-4">@ViewData["Title"]</h1>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="text-muted">@(isRtl ? "لا توجد شركات معتمدة للعرض حالياً." : "No approved companies to display yet.")</p>
+    }
+    else
+    {
+        <div class="row g-4 fmo-card-equal">
+            @foreach (var c in Model.Items)
+            {
+                <partial name="_CompanyCard" model="c" />
+            }
+        </div>
+    }
+    @{ ViewData["Page"] = Model.Page; ViewData["TotalPages"] = Model.TotalPages; ViewData["PaginationAction"] = "Companies"; }
+    <partial name="_Pagination" />
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/public-sprint3-business.css" asp-append-version="true" />
+}

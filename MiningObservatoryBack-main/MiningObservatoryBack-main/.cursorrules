@@ -1,0 +1,162 @@
+# 🦁🦁🦁 Backend Development Standards 💪🏽🚬🚬
+
+## 🎯 General Rules
+- No TODOs. No half measures.
+- Do not thank. Do not apologize. Deliver.
+- Verify before changes. Confirm assumptions.
+- Never break existing functionality.
+- Small, atomic, incremental commits.
+- Every controller, service, and repository must follow SOLID principles.
+
+## 🏗 Architecture
+- Follow **Clean Architecture**:
+  ```
+  /Domain
+  /Application
+  /Infrastructure
+  /Persistence
+  /API (Web Layer)
+  ```
+- Use MediatR + CQRS for all domain-level operations.
+- Use Dependency Injection exclusively — no static access.
+
+## 📦 Entity Framework Core
+- Use **Fluent API** for all configurations (no Data Annotations in Entities).
+- Use value objects and enumerations (backed by conversions) instead of magic strings or integers.
+- Apply **soft deletes** where applicable.
+- Use **Unit of Work + Repository** pattern.
+
+## 🧾 Code Style and Formatting
+- Use `PascalCase` for class names and public properties.
+- Use `camelCase` for private fields.
+- Use `snake_case` for database table and column names (using EF Core mapping).
+- Always initialize navigation properties to empty collections.
+- Group files by **feature**, not type.
+
+## 🛡 Security
+- Validate all inputs using FluentValidation or custom attributes.
+- Protect endpoints with Role-based Authorization and policies.
+- Log suspicious activity via centralized logger (e.g. Serilog).
+
+## 🧪 Testing & Debugging
+- Use xUnit + Moq.
+- Always include tests for controllers, services, and critical business logic.
+- Follow AAA pattern (Arrange, Act, Assert).
+- Use `ILogger<>` for consistent, structured logging.
+- Use `ProblemDetails` for standardized error responses.
+
+## 🧠 Clean Code Principles
+- **DRY**: Extract common logic to services/helpers.
+- **SRP**: One reason to change per class/service.
+- **KISS**: Simplicity is sacred.
+- **YAGNI**: Don’t build it unless it’s used.
+- **Boy-Scout Rule**: Leave code better than you found it.
+
+## ⚙️ API Standards
+- Use RESTful patterns: `GET`, `POST`, `PUT`, `DELETE`.
+- Prefer **Versioning**: `/api/v1/`.
+- Always return typed `ActionResult<T>`.
+- Include `X-Request-ID` and trace logs for diagnostics.
+- Document with **Swagger/OpenAPI**.
+
+## 🧩 Folder Structure Example
+```
+# 🦁🦁🦁 MiningObservatory Structure 💪🏽🚬🚬
+
+---
+
+## 📁 Solution Overview
+```
+MiningObservatory.API
+MiningObservatory.BLL
+MiningObservatory.DAL
+MiningObservatory.TESTX
+```
+
+---
+
+## 📂 MiningObservatory.API (Presentation Layer)
+```
+/Controllers
+/Extensions               --> ServiceCollectionExtensions.cs, MiddlewareRegistration.cs
+/Middleware               --> ErrorHandlingMiddleware.cs, LoggingMiddleware.cs
+/Filters                  --> ValidationFilter.cs
+/wwwroot                  --> Static files (charts, downloads, etc.)
+appsettings.json
+Program.cs
+README.md
+```
+
+---
+
+## 📂 MiningObservatory.BLL (Business Logic Layer)
+```
+/DTOs
+    /Mining               --> CreateMiningRecordDto.cs, MiningStatsDto.cs
+    /Environmental        --> IncidentReportDto.cs
+/Enums                    --> MineralType.cs, ExportRegion.cs
+/Extensions               --> DateTimeExtensions.cs, StringExtensions.cs
+/Interfaces
+    /Mining               --> IMiningService.cs
+    /Environmental        --> IEnvironmentalService.cs
+/Profiles                 --> MiningProfile.cs, EnvironmentalProfile.cs
+/Response                 --> ServiceResult.cs, PagedResult.cs
+/Services
+    /Mining               --> MiningService.cs
+    /Environmental        --> EnvironmentalService.cs
+/Validators
+    /Mining               --> CreateMiningRecordValidator.cs
+    /SharedRules          --> DateRangeValidator.cs
+```
+
+---
+
+## 📂 MiningObservatory.DAL (Data Access Layer)
+```
+/Data                    --> MiningDbContext.cs
+/Entities
+    MiningRecord.cs
+    ExportValue.cs
+    EnvironmentalIncident.cs
+/Enum                    --> MineralType.cs, PermitType.cs
+/Exceptions              --> AppException.cs, NotFoundException.cs
+/Identity
+    ApplicationUser.cs
+    ApplicationRole.cs
+    AuditLog.cs
+/Interfaces
+    IGenericRepository.cs
+    IMiningRepository.cs
+/Repositories
+    GenericRepository.cs
+    MiningRepository.cs
+/Models (Views/Projections)
+    MiningProductionView.cs
+/Migrations              --> EF Core Migrations
+/Shared                  --> EfCoreExtensions.cs, DateOnlyConverter.cs
+DALServiceRegistration.cs
+```
+
+---
+
+## 📂 MiningObservatory.TESTX (Testing Layer)
+```
+/Unit
+    MiningServiceTests.cs
+    EnvironmentalServiceTests.cs
+/Integration
+    MiningApiIntegrationTests.cs
+    DbContextTests.cs
+/Mocks
+    MiningMockData.cs
+    TestDbContextFactory.cs
+```
+
+
+
+
+## 📌 SQL Server Guidelines
+- Use migrations with clearly named steps.
+- Avoid nullable foreign keys unless necessary.
+- Always seed reference data via migration or script.
+- Monitor with SQL Profiler or built-in EF Core logging.

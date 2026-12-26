@@ -1,0 +1,45 @@
+<div class="container">
+    <button class="c-btn bg-customOrange-primary text-customOrange-primary px-5 my-2" (click)="addMiningArea()">
+        <span>
+            إضافة
+        </span>
+        <i class="fa-solid fa-plus"></i>
+    </button>
+    <div>
+        <table
+            class="w-full text-sm text-left rounded-t-2xl     rtl:text-right bg-customGray-light  text-customGray-dark dark:text-gray-400 table-auto">
+            <thead class="text-xs text-uppercase bg-customGray-light dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                    <th scope="col" class="px-6 py-3 text-center">
+                        اسم المنطقة
+                    </th>
+                    <th scope="col" class="px-6 py-3  text-center">
+                        الصورة
+                    </th>
+                    <th scope="col" class="px-6 py-3  text-center">
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="border">
+                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700" scope="row">
+                    <td scope="col" class="px-6 py-3 text-center">
+
+                    </td>
+                    <td scope="col" class="px-6 py-3 text-center">
+
+                    </td>
+                    <td scope="col" class="px-6 py-3 text-center">
+
+                    </td>
+                    <td scope="col" class="px-6 py-3 text-center">
+                        <button class="c-btn bg-customOrange-light rounded-full text-clight" (click)="ediRow(0)">
+                            <i class="fa-solid fa-pen text-customGreen-dark"></i>
+                        </button>
+                    </td>
+                </tr>
+
+
+            </tbody>
+        </table>
+    </div>
+</div>

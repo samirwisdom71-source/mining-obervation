@@ -1,0 +1,377 @@
+/* Pass 6 — global public shell (Angular app-nav + footer parity) */
+
+:root {
+  --fmo-nav-bar-height: 5.4rem;
+  --fmo-portal-strip-height: 2.75rem;
+}
+
+/* Neutralize legacy fixed navbar rules in public.css */
+.public-site .fmo-navbar {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  box-shadow: none !important;
+}
+
+.public-site .fmo-navbar .navbar-nav.me-auto .nav-link::after {
+  display: none !important;
+}
+
+/* Fixed shell stack */
+.public-site .fmo-shell-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  background: #fff;
+  box-shadow: 0 4px 6px -4px rgba(27, 29, 33, 0.25);
+}
+
+.public-site .fmo-shell-header .fmo-navbar {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  box-shadow: none;
+  padding: 1rem 0;
+}
+
+.public-site .fmo-nav-brand {
+  padding: 0;
+  margin: 0;
+}
+
+.public-site .fmo-nav-brand img {
+  width: 14rem;
+  max-width: 14rem;
+  height: auto;
+  max-height: none;
+}
+
+/* Menu items — Angular .menu-item ::before underline */
+.public-site .fmo-navbar .fmo-menu-item {
+  position: relative;
+}
+
+.public-site .fmo-navbar .fmo-menu-item > .nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--gray-primary-dark) !important;
+  border-bottom: none !important;
+  padding: 0 0 0.35rem;
+  gap: 0.75rem;
+}
+
+.public-site .fmo-navbar .fmo-menu-item > .nav-link::after {
+  display: none !important;
+}
+
+.public-site .fmo-navbar .fmo-menu-item > .nav-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  background: var(--orange-primary);
+  transform: scale3d(0, 1, 1);
+  transform-origin: 0 50%;
+  transition: transform 0.35s ease;
+}
+
+html[dir="rtl"] .public-site .fmo-navbar .fmo-menu-item > .nav-link::before {
+  transform-origin: 100% 50%;
+}
+
+.public-site .fmo-navbar .fmo-menu-item > .nav-link:hover::before,
+.public-site .fmo-navbar .fmo-menu-item > .nav-link.active::before {
+  transform: scale3d(1, 1, 1);
+}
+
+.public-site .fmo-navbar .fmo-menu-item > .nav-link:hover,
+.public-site .fmo-navbar .fmo-menu-item > .nav-link.active {
+  color: var(--orange-primary) !important;
+}
+
+.public-site .fmo-navbar .fmo-menu-item > .nav-link.active .fmo-nav-label,
+.public-site .fmo-navbar .fmo-menu-item > .nav-link:hover .fmo-nav-label {
+  color: var(--orange-primary);
+}
+
+.public-site .fmo-navbar .fmo-menu-item > .nav-link .fa-house {
+  color: var(--gray-primary-dark);
+}
+
+.public-site .fmo-navbar .fmo-menu-item > .nav-link.active .fa-house,
+.public-site .fmo-navbar .fmo-menu-item > .nav-link:hover .fa-house {
+  color: var(--orange-primary);
+}
+
+/* Nav layout — gap-8 like Angular */
+@media (min-width: 992px) {
+  .public-site .fmo-navbar .fmo-nav-menu {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    margin-inline-end: auto;
+    margin-bottom: 0;
+  }
+
+  .public-site .fmo-navbar .navbar-collapse {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .public-site .fmo-nav-top-row {
+    flex: 0 0 auto;
+    width: auto;
+    margin-inline-end: 1.5rem;
+  }
+
+  .public-site .fmo-navbar .container.fmo-nav-main {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Language switcher */
+.public-site .fmo-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--gray-primary-dark);
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+}
+
+.public-site .fmo-lang-switch:hover {
+  color: var(--orange-primary);
+}
+
+/* Login CTA */
+.public-site .fmo-btn-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6rem;
+  padding: 0.25rem 1rem !important;
+  border-radius: 0.5rem !important;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.public-site .fmo-btn-login:hover {
+  box-shadow: 0 0 0 2px var(--blue-primary-light);
+}
+
+.public-site .fmo-nav-actions {
+  gap: 0.75rem;
+}
+
+/* Portal strip — stacked under nav inside shell */
+.public-site .fmo-shell-header .fmo-portal-strip {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: 1;
+  font-size: 0.95rem;
+}
+
+.public-site .fmo-shell-header .fmo-portal-strip .container {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Main offset */
+.public-site main[role="main"] {
+  padding-top: var(--fmo-nav-bar-height);
+}
+
+.public-site.has-portal-strip main[role="main"] {
+  padding-top: calc(var(--fmo-nav-bar-height) + var(--fmo-portal-strip-height));
+}
+
+.public-site.has-portal-strip.public-home main[role="main"] {
+  padding-top: 0;
+}
+
+.public-site.public-home .fmo-hero-fullscreen {
+  margin-top: var(--fmo-nav-bar-height) !important;
+  min-height: calc(100vh - var(--fmo-nav-bar-height)) !important;
+  height: calc(100vh - var(--fmo-nav-bar-height)) !important;
+}
+
+.public-site.has-portal-strip.public-home .fmo-hero-fullscreen {
+  margin-top: calc(var(--fmo-nav-bar-height) + var(--fmo-portal-strip-height)) !important;
+  min-height: calc(100vh - var(--fmo-nav-bar-height) - var(--fmo-portal-strip-height)) !important;
+  height: calc(100vh - var(--fmo-nav-bar-height) - var(--fmo-portal-strip-height)) !important;
+}
+
+.public-site.has-portal-strip:not(.public-home) .fmo-page-header,
+.public-site.has-portal-strip:not(.public-home) .fmo-list-page-header {
+  scroll-margin-top: calc(var(--fmo-nav-bar-height) + var(--fmo-portal-strip-height));
+}
+
+/* Mobile nav — Angular-like drawer */
+@media (max-width: 991.98px) {
+  .public-site .fmo-navbar .fmo-nav-top-row {
+    width: 100%;
+  }
+
+  .public-site .fmo-navbar .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 12px 24px -8px rgba(27, 29, 33, 0.2);
+    padding: 0 1.5rem;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+  }
+
+  .public-site .fmo-navbar .navbar-collapse.show {
+    max-height: calc(100vh - 5rem);
+    opacity: 1;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .public-site .fmo-navbar .fmo-nav-menu {
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .public-site .fmo-nav-actions {
+    flex-direction: column;
+    align-items: stretch !important;
+    width: 100%;
+  }
+
+  .public-site .fmo-btn-login {
+    width: 100%;
+  }
+
+  .public-site .fmo-nav-toggle {
+    border: none;
+    padding: 0.25rem;
+  }
+
+  .public-site .fmo-nav-toggle .navbar-toggler-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    background-image: none !important;
+    position: relative;
+  }
+
+  .public-site .fmo-nav-toggle .navbar-toggler-icon::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f0c9";
+    font-size: 1.875rem;
+    color: var(--gray-primary-dark);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .public-site .fmo-nav-toggle.is-open .navbar-toggler-icon::before {
+    content: "\f00d";
+  }
+}
+
+/* Container padding — Angular container padding 1rem */
+.public-site .fmo-shell-header .container,
+.public-site main .container {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.public-site .fmo-mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.public-site .fmo-mobile-nav-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Footer — Angular footer.component */
+.public-site .fmo-footer {
+  min-height: 50vh;
+  margin-top: 0;
+}
+
+.public-site .fmo-footer-wave {
+  display: block;
+  width: 100%;
+  max-height: none;
+  height: auto;
+  object-fit: cover;
+}
+
+.public-site .fmo-footer .fmo-footer-logo {
+  width: 10rem;
+  max-width: 10rem;
+}
+
+.public-site .fmo-footer .fmo-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.public-site .fmo-footer h5 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.public-site .fmo-footer ul {
+  gap: 0.75rem !important;
+}
+
+.public-site .fmo-footer .fmo-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.public-site .fmo-footer .fmo-footer-social a {
+  color: var(--orange-primary);
+  font-size: 1.1rem;
+}
+
+.public-site .fmo-footer .fmo-footer-social a:hover {
+  color: var(--light);
+}
+
+.public-site .fmo-footer-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+}

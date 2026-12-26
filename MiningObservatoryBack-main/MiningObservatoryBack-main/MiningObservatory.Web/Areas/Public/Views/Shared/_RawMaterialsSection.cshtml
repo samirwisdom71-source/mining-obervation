@@ -1,0 +1,53 @@
+@model MiningObservatory.Web.ViewModels.Public.SectionMetricsViewModel?
+@if (Model != null)
+{
+    var isRtl = ViewData["IsRtl"] as bool? == true;
+    var chartTitle = !string.IsNullOrWhiteSpace(Model.Title)
+        ? Model.Title
+        : (isRtl ? "مؤشرات المواد الخام" : "Raw materials indicators");
+    <section class="fmo-raw-materials-section">
+        <div class="row g-4 align-items-stretch fmo-raw-materials-grid">
+            <div class="col-lg-7 fmo-raw-materials-col-text">
+                @if (!string.IsNullOrWhiteSpace(Model.Title))
+                {
+                    <h2 class="fmo-raw-materials-title">@Model.Title</h2>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <p class="fmo-raw-materials-desc">@Model.Description</p>
+                }
+                @if (Model.HasCards)
+                {
+                    <div class="d-flex flex-wrap gap-3 fmo-raw-materials-cards">
+                        @foreach (var card in Model.Cards)
+                        {
+                            <div class="fmo-number-card text-center p-3 flex-shrink-0">
+                                <div class="small fw-semibold mb-1">@card.MainTitle</div>
+                                <div class="fs-3 fw-bold text-success">@card.Value.ToString("N0")</div>
+                                @if (!string.IsNullOrWhiteSpace(card.Subtitle))
+                                {
+                                    <div class="small fw-semibold mt-1">@card.Subtitle</div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            @* Real CMS-managed chart only: no decorative placeholder bars. The title always
+               reflects the dataset title coming from the CMS section. *@
+            @if (Model.ShowChartPanel && !string.IsNullOrWhiteSpace(Model.ChartOptionsJson))
+            {
+                <div class="col-lg-5 fmo-raw-materials-col-chart">
+                    <div class="fmo-metrics-chart-panel h-100">
+                        <div class="fmo-metrics-chart-title">@chartTitle</div>
+                        <script type="application/json" id="chart-data-@Model.ChartElementId">@Html.Raw(Model.ChartOptionsJson)</script>
+                        @* Title is rendered in HTML above; keep ECharts title off so it does not collide with the chart. *@
+                        <script type="application/json" id="chart-title-@Model.ChartElementId">{"show":false}</script>
+                        <script type="application/json" id="chart-legend-@Model.ChartElementId">@Html.Raw(string.IsNullOrWhiteSpace(Model.ChartLegendConfigJson) ? "{}" : Model.ChartLegendConfigJson)</script>
+                        <div id="chart-@Model.ChartElementId" class="fmo-section-chart" data-chart-id="@Model.ChartElementId" data-chart-type="@(Model.ChartType ?? "pie")"></div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}

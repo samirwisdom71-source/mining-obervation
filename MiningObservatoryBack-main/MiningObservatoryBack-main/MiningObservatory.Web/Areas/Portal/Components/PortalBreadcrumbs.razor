@@ -1,0 +1,29 @@
+@inject IPortalBreadcrumbService Breadcrumbs
+@implements IDisposable
+
+@if (Breadcrumbs.Items.Count > 0)
+{
+    <nav aria-label="breadcrumb" class="portal-breadcrumb-bar px-3 py-2 bg-white border-bottom">
+        <ol class="breadcrumb mb-0 small">
+            @foreach (var item in Breadcrumbs.Items)
+            {
+                if (item.IsActive || string.IsNullOrEmpty(item.Href))
+                {
+                    <li class="breadcrumb-item active">@item.Text</li>
+                }
+                else
+                {
+                    <li class="breadcrumb-item"><a href="@item.Href">@item.Text</a></li>
+                }
+            }
+        </ol>
+    </nav>
+}
+
+@code {
+    [Parameter] public bool IsRtl { get; set; }
+
+    protected override void OnInitialized() => Breadcrumbs.OnChange += OnChanged;
+    public void Dispose() => Breadcrumbs.OnChange -= OnChanged;
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+}

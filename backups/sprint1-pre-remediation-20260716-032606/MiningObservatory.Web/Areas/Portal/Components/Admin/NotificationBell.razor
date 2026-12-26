@@ -1,0 +1,56 @@
+@inject IPortalNotificationService Notifications
+@inject NavigationManager Nav
+@implements IDisposable
+
+<div class="dropdown">
+    <button class="btn btn-sm btn-outline-secondary position-relative" data-bs-toggle="dropdown" aria-label="Notifications">
+        <i class="bi bi-bell"></i>
+        @if (Notifications.UnreadCount > 0)
+        {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                @Notifications.UnreadCount
+            </span>
+        }
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width: 300px; max-height: 400px; overflow-y: auto;">
+        <li class="dropdown-header d-flex justify-content-between align-items-center">
+            <span>@(IsRtl ? "الإشعارات" : "Notifications")</span>
+            <span class="badge bg-secondary">@Notifications.ConnectionState</span>
+        </li>
+        @if (Notifications.Notifications.Count == 0)
+        {
+            <li><span class="dropdown-item-text text-muted small">@(IsRtl ? "لا إشعارات" : "No notifications")</span></li>
+        }
+        else
+        {
+            @foreach (var n in Notifications.Notifications.Take(6))
+            {
+                <li>
+                    <button type="button" class="dropdown-item @(n.IsRead ? "" : "fw-semibold")" @onclick="() => OpenNotification(n)">
+                        <div class="small">@n.Title</div>
+                        <div class="text-muted smaller">@n.Message</div>
+                    </button>
+                </li>
+            }
+        }
+        <li><hr class="dropdown-divider" /></li>
+        <li><a class="dropdown-item small" href="/portal/notifications">@(IsRtl ? "مركز الإشعارات" : "Notification center")</a></li>
+    </ul>
+</div>
+
+@code {
+    [Parameter] public bool IsRtl { get; set; }
+
+    protected override void OnInitialized() => Notifications.OnChange += OnNotificationsChanged;
+    public void Dispose() => Notifications.OnChange -= OnNotificationsChanged;
+
+    private void OnNotificationsChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private async Task OpenNotification(PortalNotificationDto n)
+    {
+        if (!n.IsRead)
+            await Notifications.MarkAsReadAsync(n.Id);
+        if (!string.IsNullOrEmpty(n.LinkUrl))
+            Nav.NavigateTo(n.LinkUrl);
+    }
+}

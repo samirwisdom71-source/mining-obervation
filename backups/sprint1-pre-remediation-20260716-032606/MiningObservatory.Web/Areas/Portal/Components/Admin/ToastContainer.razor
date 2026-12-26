@@ -1,0 +1,25 @@
+@inject IToastService Toasts
+@implements IDisposable
+
+<div class="portal-toast-host">
+    @foreach (var toast in Toasts.Messages)
+    {
+        <div class="alert alert-@LevelClass(toast.Level) alert-dismissible shadow-sm mb-2" role="alert">
+            @toast.Message
+            <button type="button" class="btn-close" @onclick="() => Toasts.Remove(toast.Id)"></button>
+        </div>
+    }
+</div>
+
+@code {
+    protected override void OnInitialized() => Toasts.OnChange += StateHasChanged;
+    public void Dispose() => Toasts.OnChange -= StateHasChanged;
+
+    private static string LevelClass(ToastLevel level) => level switch
+    {
+        ToastLevel.Success => "success",
+        ToastLevel.Warning => "warning",
+        ToastLevel.Danger => "danger",
+        _ => "info"
+    };
+}

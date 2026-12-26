@@ -1,0 +1,214 @@
+<div>
+    <app-page-header [mainTitel]="studyDetails.studyName">
+        <nav class="flex" breadcrumb aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+                <li class="inline-flex items-center">
+                    <a href="/"
+                        class="inline-flex items-center text-xl text-gray-700 hover:text-customOrange-primary dark:text-gray-400 dark:hover:text-white">
+                        <svg class="w-3 h-3 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z" />
+                        </svg>
+                        {{'home' | translate}}
+                    </a>
+                </li>
+                <li class="inline-flex items-center">
+                    <a [routerLink]="['/studies-research']"
+                        class="inline-flex items-center text-xl text-gray-700 hover:text-customOrange-primary dark:text-gray-400 dark:hover:text-white">
+                        <svg class="rtl:rotate-180 w-3 h-3 text-gray-400 mx-1" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="m1 9 4-4-4-4" />
+                        </svg>
+                        {{'studies-research' | translate}}
+                    </a>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <svg class="rtl:rotate-180 w-3 h-3 text-gray-400 mx-1" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="m1 9 4-4-4-4" />
+                        </svg>
+                        <span class="ms-1 text-xl text-gray-500 md:ms-2 dark:text-gray-400">
+                            {{studyDetails.studyName}}
+                        </span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+    </app-page-header>
+</div>
+
+
+
+<div class="py-10 container">
+    <div class="rounded-2xl  h-[50vh] overflow-hidden">
+        <img class="w-full object-cover" [src]="apiUrl + 'Static/studies?imageName=' + studyDetails.coverImagePath"
+            [alt]="studyDetails.title || 'Study Cover Image'" loading="eager" fetchpriority="high" />
+    </div>
+</div>
+
+<!-- Main Content Container (starts after the cover image) -->
+<div class="container mx-auto px-4 py-10">
+    <!-- Your content here, e.g. title, description, etc. -->
+    <h1 class="text-2xl md:text-3xl font-bold text-center mb-6">
+        {{ studyDetails.title }}
+    </h1>
+    <div class="prose prose-lg max-w-none text-center md:text-right mx-auto">
+        <p>{{ studyDetails.description }}</p>
+        <!-- Add more content as needed -->
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- ==============header================ -->
+    <div class="flex flex-col gap-5">
+        <div class="flex gap-3 items-center">
+            <span>
+                <i class="fa-solid fa-calendar-days text-customGray-primary"></i>
+            </span>
+            <span class="font-semibold text-customGray-primary">
+                {{studyDetails.publishDate|date}}
+            </span>
+        </div>
+        <div class="flex gap-3 items-center cursor-pointer group p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-all duration-300 shadow-sm hover:shadow-md border border-gray-100 dark:border-gray-700 backdrop-blur-sm bg-white/50 dark:bg-gray-900/50 relative overflow-hidden"
+            (click)="openCategorySideBar()" role="button" tabindex="0" (keydown.enter)="openCategorySideBar()"
+            aria-label="View category details">
+            <!-- Animated border gradient -->
+            <div
+                class="absolute inset-0 rounded-xl bg-gradient-to-r from-customOrange-primary/20 via-customBlue-primary/20 to-customOrange-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            </div>
+            <div
+                class="absolute inset-0 rounded-xl bg-gradient-to-r from-customOrange-primary/10 via-customBlue-primary/10 to-customOrange-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-gradient-x">
+            </div>
+
+            <!-- Border glow effect -->
+            <div
+                class="absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-customOrange-primary/30 transition-all duration-300">
+            </div>
+            <div
+                class="absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-customBlue-primary/30 transition-all duration-300 delay-75">
+            </div>
+
+            <!-- Content wrapper with relative positioning -->
+            <div class="relative z-10 flex gap-3 items-center w-full">
+                <span class="relative">
+                    <img class="w-14 h-14 rounded-xl object-cover ring-2 ring-customOrange-primary/20 group-hover:ring-customOrange-primary/40 transition-all duration-300 transform group-hover:scale-105"
+                        [src]="apiUrl+'Static/studies?imageName='+studyDetails.category.image"
+                        [alt]="studyDetails.category.name + ' category image'" loading="lazy" />
+                    <div
+                        class="absolute inset-0 rounded-xl bg-gradient-to-br from-customOrange-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="absolute -inset-1 rounded-xl bg-gradient-to-r from-customOrange-primary/20 to-customBlue-primary/20 opacity-0 group-hover:opacity-100 blur-sm transition-all duration-300 -z-10">
+                    </div>
+                    <div
+                        class="absolute inset-0 rounded-xl bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                </span>
+                <span
+                    class="font-semibold text-lg text-customGray-primary group-hover:text-customOrange-primary transition-colors duration-300 relative">
+                    {{studyDetails.category.name}}
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-customOrange-primary group-hover:w-full transition-all duration-300"></span>
+                    <span
+                        class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-customOrange-primary to-customBlue-primary group-hover:w-full transition-all duration-300 delay-75"></span>
+                </span>
+                <i
+                    class="fa-solid fa-chevron-left text-customGray-primary group-hover:text-customOrange-primary transition-colors duration-300 ml-auto transform group-hover:translate-x-1"></i>
+            </div>
+        </div>
+    </div>
+    <!-- ============body================= -->
+    <div>
+        <div class="mb-16">
+            <h2 class="font-bold text-xl my-5">
+                {{studyDetails.studyName}}
+            </h2>
+            <div dir="ltr">
+                <quill-view [content]="htmlContent" [sanitize]="true" format="html"></quill-view>
+            </div>
+        </div>
+        @if(studyDetails.attachments.length > 0)
+        {
+        <div class="mt-8 w-24">
+            <h3 class="text-lg font-semibold text-gray-700 dark:text-white mb-4">
+                {{ 'attachments' | translate }}
+            </h3>
+            <div>
+
+                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                    <thead class="bg-customOrange-primary dark:bg-gray-800">
+                        <tr>
+                            <th
+                                class="px-6 py-4  bg-customBlue-primary text-start text-sm font-semibold text-white tracking-wide uppercase">
+                                {{ 'file_name' | translate }}
+                            </th>
+                            <th
+                                class="px-6 py-4   bg-customBlue-primary text-start text-sm font-semibold text-white tracking-wide uppercase">
+                                {{ 'description' | translate }}
+                            </th>
+                            <th
+                                class="px-6 py-4  bg-customBlue-primary  text-center text-sm font-semibold text-white tracking-wide uppercase">
+                                {{ 'download' | translate }}
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+                        <tr *ngFor="let attachment of studyDetails.attachments"
+                            class="hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                            <td class="px-6 py-4 text-sm text-gray-900 dark:text-white font-medium whitespace-nowrap">
+                                {{ attachment.fileName }}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
+                                {{ attachment.description }}
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <a (click)="downloadAttachment(attachment.filePath)" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex  cursor-pointer items-center gap-2 px-4 py-2 bg-customOrange-primary hover:bg-customOrange-dark text-white text-sm font-semibold rounded-full transition duration-200 shadow-sm">
+                                    <i class="fa-solid fa-download"></i>
+                                    {{ 'download' | translate }}
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        }
+
+    </div>
+
+
+    <a class="c-btn group mt-5 mb-10 bg-customOrange-primary flex items-center gap-5 rounded-full text-clight"
+        [routerLink]="['/studies-research']">
+
+        <span class="hidden group-hover:block">
+            {{ 'back_to_studies_and_research' | translate }}
+        </span>
+        <i class="fa-solid fa-angles-left"></i>
+    </a>
+
+</div>
+
+
+
+<p-drawer [(visible)]="isSideBarOpen" position="right" [style]="{ width: '700px' }">
+    <div class="flex flex-col gap-5 p-5">
+        <div class="rounded-lg overflow-hidden">
+            <img class="w-full" [src]="apiUrl+'Static/studies?imageName='+studyDetails.category.image" />
+        </div>
+        <div class="quill-container">
+            <div class="ql-editor">
+                {{studyDetails.category.description}}
+            </div>
+        </div>
+
+    </div>
+
+</p-drawer>

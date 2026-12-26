@@ -1,0 +1,62 @@
+@using MiningObservatory.DAL.Entities
+@page "/portal/studies-details"
+@page "/portal/studies-details/{Id:int}"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@inject IPortalStudiesAdminService StudiesAdmin
+@inject NavigationManager Nav
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "تفاصيل الدراسة" : "Study details")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<h1 class="h4 mb-3">@(_editId > 0 ? (IsRtl ? "تعديل دراسة" : "Edit study") : (IsRtl ? "دراسة جديدة" : "New study"))</h1>
+
+@if (!_loading)
+{
+    <StudyEditor Model="_model" Categories="_categories" IsRtl="IsRtl" IsSaving="_saving" ApiBaseUrl="@_apiBase"
+                 CancelHref="/portal/studies-list" OnSave="SaveAsync" />
+}
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private PortalStudyEditModel _model = new();
+    private IEnumerable<StudyCategory> _categories = [];
+    private bool _loading = true;
+    private bool _saving;
+    private int _editId;
+    private string _apiBase = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _apiBase = AppSettings.Value.ApiUrl ?? "";
+        _editId = Id ?? 0;
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"),
+            (IsRtl ? "الدراسات" : "Studies", "/portal/studies-list"),
+            (_editId > 0 ? (IsRtl ? "تعديل" : "Edit") : (IsRtl ? "إضافة" : "Add"), null)!);
+
+        try
+        {
+            _categories = (await StudiesAdmin.GetCategoriesAsync()).ToList();
+            if (_editId > 0)
+                _model = await StudiesAdmin.LoadStudyEditModelAsync(_editId);
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        _loading = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        try
+        {
+            var id = await StudiesAdmin.SaveStudyAsync(_model);
+            Toasts.Success(IsRtl ? "تم الحفظ" : "Saved");
+            Nav.NavigateTo($"/portal/studies-details/{id}", replace: true);
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _saving = false; }
+    }
+}

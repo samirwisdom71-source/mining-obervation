@@ -1,0 +1,180 @@
+<svg class="absolute w-0 h-0">
+  <defs>
+    <clipPath id="wave" clipPathUnits="objectBoundingBox">
+      <path d="M0,0 H1 V0.9 C0.85,0.85, 0.6,0.98, 0.5,0.9 C0.4,0.82, 0.2,0.88, 0,0.95 V0 Z"></path>
+    </clipPath>
+  </defs>
+</svg>
+<div class="h-screen relative hero-wavy-bottom">
+    <!-- Floating Side Button + Recommendation Form -->
+    <div class="group">
+        <div class="fixed top-[50%] z-50 hidden -translate-y-1/2 md:flex" [ngClass]="direction === 'rtl' ? 'right-0' : 'left-0'">
+            <div class="w-fit p-9 hidden bg-white group-hover:flex cursor-pointer border-2">
+                <form (submit)="submit()" class="flex flex-col gap-5" [formGroup]="recommendForm">
+                    <!-- Title -->
+                    <div>
+                        <label class="block text-sm mb-2 text-customGray-primary">{{ 'InquiryTitle' | translate
+                            }}</label>
+                        <div class="relative">
+                            <input type="text" formControlName="title" required
+                                class="py-3 ps-4 pe-10 block w-full border-gray-200 rounded-lg text-sm focus:ring-customOrange-primary disabled:opacity-50 disabled:pointer-events-none"
+                                placeholder="{{ 'InquiryTitle' | translate }}" />
+                            @if((recommendForm.get('title').touched && recommendForm.get('title').hasError('required'))
+                            || (isSubmitted && recommendForm.get('title').hasError('required'))) {
+                            <span class="text-sm font-semibold text-red-500">{{ 'fieldRequired' | translate }}</span> }
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-sm mb-2 text-customGray-primary">{{ 'Description' | translate
+                            }}</label>
+                        <textarea required formControlName="desc" rows="4"
+                            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-customOrange-primary focus:ring-customOrange-primary"
+                            placeholder="{{ 'Description' | translate }}"></textarea>
+                        @if((recommendForm.get('desc').touched && recommendForm.get('desc').hasError('required')) ||
+                        (isSubmitted && recommendForm.get('desc').hasError('required'))) {
+                        <span class="text-sm font-semibold text-red-500">{{ 'fieldRequired' | translate }}</span> }
+                    </div>
+
+                    <!-- Email -->
+                    <div class="w-full">
+                        <label class="block text-sm mb-2 text-customGray-primary">{{ 'email' | translate }}</label>
+                        <div class="relative">
+                            <input type="email" required formControlName="email"
+                                class="py-3 ps-4 pe-10 block w-full border-gray-200 rounded-lg text-sm focus:ring-customOrange-primary disabled:opacity-50 disabled:pointer-events-none"
+                                placeholder="{{ 'email' | translate }}" />
+                        </div>
+                        @if((recommendForm.get('email').touched && recommendForm.get('email').hasError('email')) ||
+                        (isSubmitted && recommendForm.get('email').hasError('email'))) {
+                        <span class="text-sm font-semibold text-red-500">{{ 'ValidEmail' | translate }}</span> }
+                        @if((recommendForm.get('email').touched && recommendForm.get('email').hasError('required')) ||
+                        (isSubmitted && recommendForm.get('email').hasError('required'))) {
+                        <span class="text-sm font-semibold text-red-500">{{ 'fieldRequired' | translate }}</span> }
+                    </div>
+
+                    <button class="w-full rounded-lg bg-customOrange-primary p-3 text-clight">
+                        {{ 'send' | translate }}
+                    </button>
+                </form>
+            </div>
+
+            <!-- Side Tab -->
+            @if(direction=='rtl'){
+            <div class="h-28 w-12 cursor-pointer rounded-l-lg bg-customOrange-primary vertical-text">
+                <div class="flex items-center justify-center py-5 pr-8 text-xl font-bold text-white">
+                    {{ 'Inquiries' | translate }}
+                </div>
+            </div>
+            }@else{
+            <div class="h-28 w-12 cursor-pointer rounded-r-lg bg-customOrange-primary vertical-text">
+                <div class="flex items-center justify-center py-5 pr-8 text-xl font-bold text-white">
+                    {{ 'Inquiries' | translate }}
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Background Video with Parallax Effect -->
+    <div class="absolute inset-0 overflow-hidden">
+        <video autoplay loop muted playsinline (loadeddata)="onVideoLoaded()" (error)="onVideoError()"
+            class="absolute w-full h-full object-cover transform scale-110 transition-transform duration-1000"
+            [style.transform]="'scale(' + (1 + scrollParallax * 0.1) + ')'">
+            <source [src]="apiurl + 'Static/DownloadHeroSectionVid'" type="video/webm" />
+            Your browser does not support the video tag.
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30"></div>
+    </div>
+
+    <!-- Hero Content with Animations -->
+    <div class="absolute inset-0 flex items-center justify-center z-10" @staggerFadeIn>
+        <div class="w-full max-w-4xl flex flex-col items-center justify-center gap-8 px-4">
+            <!-- Main Title -->
+            <h1 class="font-bold text-6xl md:text-7xl text-center text-customOrange-primary select-none stagger-item drop-shadow-lg py-8 md:py-12"
+                [ngClass]="{'animate-text-shimmer': true}">
+                {{ 'heroTitle' | translate }}
+            </h1>
+
+            <!-- Search Bar -->
+            <div class="relative w-full max-w-lg mx-auto stagger-item">
+                <div class="flex w-full justify-center">
+                    <input type="text" placeholder="{{ 'search' | translate }}..." [ngClass]="{
+                            'rounded-r-lg': direction == 'rtl',
+                            'rounded-l-lg': direction == 'ltr'
+                        }" class="w-full px-4 py-3 border-none focus:ring-2 focus:ring-customOrange-primary focus:outline-none
+                               backdrop-blur-sm bg-white/20 text-white placeholder-white/80 text-lg shadow-lg"
+                        (input)="search($event)" (focus)="onFocus()" [value]="query || ''" />
+                    @if(direction=='rtl'){
+                    <span class="bg-customOrange-primary w-14 rounded-l-lg flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass text-clight text-xl"></i>
+                    </span>
+                    }
+                    @if(direction=='ltr'){
+                    <span class="bg-customOrange-primary w-14 rounded-r-lg flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass text-clight text-xl"></i>
+                    </span>
+                    }
+                </div>
+
+                <!-- Enhanced Search Results -->
+                <div *ngIf="isFocused && hits.length > 0" class="absolute z-10 w-full mt-1 bg-white/95 backdrop-blur-md border rounded-md shadow-lg
+                            transform transition-all duration-300 ease-in-out" [@fadeInUp]>
+                    <ul>
+                        @for (hit of hits; track hit; let i = $index) {
+                        <li (click)="goto(hit['route'])" class="px-4 my-5 py-2 cursor-pointer hover:bg-gray-200">
+                            <div class="flex gap-2 items-center">
+                                <i class="fa-solid text-blue-500 fa-arrow-up-right-from-square"></i>
+                                <div class="flex flex-col">
+                                    <h2 class="text-customBlue-primary font-bold">
+                                        {{ direction === 'rtl' ? (hit['title'] | substring: 0:40) : (hit['titleEn'] |
+                                        substring: 0:40) }}
+                                    </h2>
+                                    <small *ngIf="hit['tertiaryText'] === 'مادة'"
+                                        class="text-sm w-fit text-clight bg-customOrange-primary p-1 rounded-lg">
+                                        {{ direction === 'rtl' ? hit['tertiaryText'] : hit['tertiaryTextEn'] }}
+                                    </small>
+                                    <small *ngIf="hit['tertiaryText'] === 'دراسة'"
+                                        class="text-sm w-fit text-clight bg-customBlue-primary p-1 rounded-lg">
+                                        {{ direction === 'rtl' ? hit['tertiaryText'] : hit['tertiaryTextEn'] }}
+                                    </small>
+                                    <p class="text-sm">
+                                        {{ direction === 'rtl' ? (hit['content'] | substring: 0:80) : (hit['contentEn']
+                                        | substring: 0:80) }}
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- 🟡 Search History -->
+                <div *ngIf="isFocused && query.trim() === '' && searchHistory.length > 0"
+                    class="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg">
+                    <ul>
+                        <li *ngFor="let historyItem of searchHistory" (click)="selectHistoryItem(historyItem)"
+                            class="px-4 py-2 cursor-pointer hover:bg-gray-100 flex items-center">
+                            <i class="fa fa-clock mr-2 text-gray-400"></i> {{ historyItem }}
+                        </li>
+                    </ul>
+                    <div class="text-right px-4 py-2">
+                        <button class="text-xs text-red-500" (click)="clearSearchHistory()">
+                            {{ 'Clear history' | translate }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtitle / Typing Demo -->
+            <p
+                class="text-white flex flex-wrap items-center justify-center text-center text-xl sm:text-3xl md:text-4xl font-bold stagger-item drop-shadow-lg">
+                <span class="text-3xl sm:text-5xl md:text-7xl animate-bounce">[</span>
+                <span class="mx-2">{{ 'OurResources' | translate }}</span>
+                <span class="mx-2">{{ 'webuild' | translate }}</span>
+                <span class="mx-2">{{ 'ourfuture' | translate }}</span>
+                <span class="text-3xl sm:text-5xl md:text-7xl animate-bounce">]</span>
+            </p>
+        </div>
+    </div>
+</div>

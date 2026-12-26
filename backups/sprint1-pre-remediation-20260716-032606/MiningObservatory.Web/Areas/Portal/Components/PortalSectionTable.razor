@@ -1,0 +1,22 @@
+@* Angular-style portal hub table (dashboard / facility-management layout) *@
+
+<div class="portal-page-shell">
+    <div class="portal-page-title">@Title</div>
+    <table class="portal-section-table">
+        <thead>
+            <tr>
+                <th scope="col">@(IsRtl ? "القسم" : "Section")</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @ChildContent
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public bool IsRtl { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

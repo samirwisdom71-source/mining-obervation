@@ -1,0 +1,38 @@
+<div class="d-flex gap-2 mt-4 pt-3 border-top">
+    <button type="submit" class="btn btn-primary" disabled="@IsSaving">
+        @if (IsSaving)
+        {
+            <span class="spinner-border spinner-border-sm me-1"></span>
+        }
+        @EffectiveSaveText
+    </button>
+    @if (ShowCancel)
+    {
+        @if (!string.IsNullOrEmpty(CancelHref))
+        {
+            <a class="btn btn-outline-secondary" href="@CancelHref">@EffectiveCancelText</a>
+        }
+        else
+        {
+            <button type="button" class="btn btn-outline-secondary" @onclick="OnCancel">@EffectiveCancelText</button>
+        }
+    }
+    @if (ExtraActions is not null)
+    {
+        @ExtraActions
+    }
+</div>
+
+@code {
+    [Parameter] public bool IsRtl { get; set; }
+    [Parameter] public bool IsSaving { get; set; }
+    [Parameter] public string? SaveText { get; set; }
+    [Parameter] public string? CancelText { get; set; }
+    [Parameter] public string? CancelHref { get; set; }
+    [Parameter] public bool ShowCancel { get; set; } = true;
+    [Parameter] public EventCallback OnCancel { get; set; }
+    [Parameter] public RenderFragment? ExtraActions { get; set; }
+
+    private string EffectiveSaveText => SaveText ?? (IsRtl ? "حفظ" : "Save");
+    private string EffectiveCancelText => CancelText ?? (IsRtl ? "إلغاء" : "Cancel");
+}

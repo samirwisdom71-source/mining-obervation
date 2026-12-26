@@ -1,0 +1,97 @@
+@using MiningObservatory.Web.Areas.Portal.Models.Cms
+
+<div class="portal-card p-3 mb-3">
+    <h3 class="h6 mb-3">@(IsRtl ? "المرفقات" : "Attachments")</h3>
+
+    @if (Existing.Count > 0)
+    {
+        <p class="small text-muted">@(IsRtl ? "مرفقات موجودة" : "Existing files")</p>
+        <div class="table-responsive mb-3">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>@(IsRtl ? "الملف" : "File")</th>
+                        <th>@(IsRtl ? "الوصف" : "Description")</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var att in Existing.Where(a => !DeletedIds.Contains(a.Id)))
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(att.FilePath))
+                                {
+                                    <a href="@PublicMediaUrls.AttachmentDownload(ApiBaseUrl, att.FilePath)" target="_blank" rel="noopener">@att.FileName</a>
+                                }
+                                else
+                                {
+                                    @att.FileName
+                                }
+                            </td>
+                            <td>
+                                <input class="form-control form-control-sm" @bind="att.Description" />
+                            </td>
+                            <td class="text-end">
+                                <div class="portal-row-actions">
+                                    <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")" OnClick="@(() => MarkDeleted(att.Id))" />
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <p class="small text-muted mb-2">@(IsRtl ? "إضافة مرفقات جديدة" : "Add new attachments")</p>
+    @foreach (var (item, index) in NewItems.Select((x, i) => (x, i)))
+    {
+        <div class="border rounded p-2 mb-2">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label small">@(IsRtl ? "ملف" : "File")</label>
+                    <InputFile OnChange="e => OnNewFile(index, e)" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small">@(IsRtl ? "الوصف" : "Description")</label>
+                    <input class="form-control form-control-sm" @bind="item.Description" />
+                </div>
+                <div class="col-md-2 text-end">
+                    <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                    Icon="fa-solid fa-xmark"
+                                    OnClick="@(() => RemoveNew(index))" />
+                </div>
+            </div>
+        </div>
+    }
+    <button type="button" class="btn btn-sm btn-outline-primary" @onclick="AddNew">@(IsRtl ? "إضافة مرفق" : "Add attachment")</button>
+</div>
+
+@code {
+    [Parameter] public List<PortalExistingAttachmentModel> Existing { get; set; } = [];
+    [Parameter] public List<PortalNewAttachmentModel> NewItems { get; set; } = [];
+    [Parameter] public List<int> DeletedIds { get; set; } = [];
+    [Parameter] public string ApiBaseUrl { get; set; } = "";
+    [Parameter] public bool IsRtl { get; set; } = true;
+
+    private void MarkDeleted(int id)
+    {
+        if (!DeletedIds.Contains(id))
+            DeletedIds.Add(id);
+    }
+
+    private void AddNew() => NewItems.Add(new PortalNewAttachmentModel());
+
+    private void RemoveNew(int index)
+    {
+        if (index >= 0 && index < NewItems.Count)
+            NewItems.RemoveAt(index);
+    }
+
+    private void OnNewFile(int index, InputFileChangeEventArgs e)
+    {
+        if (index < NewItems.Count)
+            NewItems[index].File = e.File;
+    }
+}

@@ -1,0 +1,6 @@
+@MiningObservatory.API_HostAddress = http://localhost:5143
+
+GET {{MiningObservatory.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

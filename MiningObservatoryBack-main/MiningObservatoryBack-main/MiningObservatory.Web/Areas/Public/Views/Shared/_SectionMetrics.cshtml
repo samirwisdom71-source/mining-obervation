@@ -1,0 +1,201 @@
+@model MiningObservatory.Web.ViewModels.Public.SectionMetricsViewModel
+@if (Model != null && (Model.HasCards || !string.IsNullOrWhiteSpace(Model.Title) || !string.IsNullOrWhiteSpace(Model.Description)))
+{
+    var isRtl = ViewData["IsRtl"] as bool? ?? false;
+    var yearGroups = Model.Cards
+        .GroupBy(c => c.ReportingYear)
+        .OrderByDescending(g => g.Key ?? 0)
+        .ToList();
+    var multiYear = yearGroups.Count > 1;
+    <section class="fmo-metrics py-4" data-fmo-metrics>
+        <div class="container">
+            @if (!string.IsNullOrWhiteSpace(Model.Title) && ViewData["SectionTitle"] == null)
+            {
+                <h2 class="h4 fw-bold text-primary mb-2">@Model.Title</h2>
+            }
+            @if (!multiYear && Model.ReportingYear.HasValue)
+            {
+                <p class="small text-muted mb-2">@(isRtl ? "سنة التقرير:" : "Reporting year:") @Model.ReportingYear</p>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p class="text-muted mb-4">@Model.Description</p>
+            }
+            @if (Model.HasCards)
+            {
+                @if (multiYear)
+                {
+                    <ul class="nav nav-pills fmo-year-tabs mb-3 flex-wrap gap-1" role="tablist">
+                        @for (var y = 0; y < yearGroups.Count; y++)
+                        {
+                            var year = yearGroups[y].Key;
+                            var yearLabel = year.HasValue
+                                ? year.Value.ToString()
+                                : (isRtl ? "بدون سنة" : "No year");
+                            var yearTabId = $"year-tab-{Model.ChartElementId}-{y}";
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link @(y == 0 ? "active" : null)"
+                                        id="@yearTabId"
+                                        type="button"
+                                        role="tab"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#year-pane-@Model.ChartElementId-@y"
+                                        aria-controls="year-pane-@Model.ChartElementId-@y"
+                                        aria-selected="@(y == 0 ? "true" : "false")">
+                                    @(isRtl ? "سنة" : "Year") @yearLabel
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                    <div class="tab-content">
+                        @for (var y = 0; y < yearGroups.Count; y++)
+                        {
+                            var groupCards = yearGroups[y].ToList();
+                            <div class="tab-pane fade @(y == 0 ? "show active" : null)"
+                                 id="year-pane-@Model.ChartElementId-@y"
+                                 role="tabpanel"
+                                 aria-labelledby="year-tab-@Model.ChartElementId-@y"
+                                 tabindex="0">
+                                @{
+                                    var yearTotal = groupCards.Sum(c => c.Value);
+                                }
+                                @if (groupCards.Count > 1)
+                                {
+                                    <p class="fw-semibold mb-3">
+                                        @(isRtl ? "الإجمالي:" : "Total:")
+                                        @yearTotal.ToString("N0")
+                                    </p>
+                                }
+                                <ul class="nav nav-tabs fmo-metric-tabs mb-3" role="tablist">
+                                    @for (var i = 0; i < groupCards.Count; i++)
+                                    {
+                                        var card = groupCards[i];
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link @(i == 0 ? "active" : null)"
+                                                    id="metric-tab-@Model.ChartElementId-@y-@i"
+                                                    type="button"
+                                                    role="tab"
+                                                    data-bs-toggle="tab"
+                                                    data-bs-target="#metric-pane-@Model.ChartElementId-@y-@i"
+                                                    aria-controls="metric-pane-@Model.ChartElementId-@y-@i"
+                                                    aria-selected="@(i == 0 ? "true" : "false")">
+                                                @card.MainTitle
+                                            </button>
+                                        </li>
+                                    }
+                                </ul>
+                                <div class="tab-content">
+                                    @for (var i = 0; i < groupCards.Count; i++)
+                                    {
+                                        var card = groupCards[i];
+                                        <div class="tab-pane fade @(i == 0 ? "show active" : null)"
+                                             id="metric-pane-@Model.ChartElementId-@y-@i"
+                                             role="tabpanel"
+                                             tabindex="0">
+                                            <div class="row g-3">
+                                                <div class="col-md-4">
+                                                    <div class="card h-100 border-0 shadow-sm fmo-metric-summary-card">
+                                                        <div class="card-body text-center">
+                                                            <div class="fs-3 fw-bold text-warning">@card.Value.ToString("N0")</div>
+                                                            <div class="fw-semibold mt-1">@card.MainTitle</div>
+                                                            @if (!string.IsNullOrWhiteSpace(card.Subtitle))
+                                                            {
+                                                                <div class="small text-muted">@card.Subtitle</div>
+                                                            }
+                                                            @if (card.ReportingYear.HasValue)
+                                                            {
+                                                                <div class="small text-muted mt-1">@card.ReportingYear</div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    @if (!string.IsNullOrWhiteSpace(card.Purpose))
+                                                    {
+                                                        <p class="mb-2"><strong>@(isRtl ? "الغرض:" : "Purpose:")</strong> @card.Purpose</p>
+                                                    }
+                                                    @if (!string.IsNullOrWhiteSpace(card.CategoryCode))
+                                                    {
+                                                        <p class="small text-muted mb-0">@(isRtl ? "رمز الفئة:" : "Category code:") @card.CategoryCode</p>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    @if (Model.AggregateTotal.HasValue && Model.Cards.Count > 1)
+                    {
+                        <p class="fw-semibold mb-3">
+                            @(isRtl ? "الإجمالي (مجموع الفئات المعروضة):" : "Total (sum of displayed categories):")
+                            @Model.AggregateTotal.Value.ToString("N0")
+                        </p>
+                    }
+                    <ul class="nav nav-tabs fmo-metric-tabs mb-3" role="tablist">
+                        @for (var i = 0; i < Model.Cards.Count; i++)
+                        {
+                            var card = Model.Cards[i];
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link @(i == 0 ? "active" : null)"
+                                        id="metric-tab-@Model.ChartElementId-@i"
+                                        type="button"
+                                        role="tab"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#metric-pane-@Model.ChartElementId-@i"
+                                        aria-controls="metric-pane-@Model.ChartElementId-@i"
+                                        aria-selected="@(i == 0 ? "true" : "false")">
+                                    @card.MainTitle
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                    <div class="tab-content">
+                        @for (var i = 0; i < Model.Cards.Count; i++)
+                        {
+                            var card = Model.Cards[i];
+                            <div class="tab-pane fade @(i == 0 ? "show active" : null)"
+                                 id="metric-pane-@Model.ChartElementId-@i"
+                                 role="tabpanel"
+                                 aria-labelledby="metric-tab-@Model.ChartElementId-@i"
+                                 tabindex="0">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="card h-100 border-0 shadow-sm fmo-metric-summary-card">
+                                            <div class="card-body text-center">
+                                                <div class="fs-3 fw-bold text-warning">@card.Value.ToString("N0")</div>
+                                                <div class="fw-semibold mt-1">@card.MainTitle</div>
+                                                @if (!string.IsNullOrWhiteSpace(card.Subtitle))
+                                                {
+                                                    <div class="small text-muted">@card.Subtitle</div>
+                                                }
+                                                @if (card.ReportingYear.HasValue)
+                                                {
+                                                    <div class="small text-muted mt-1">@card.ReportingYear</div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        @if (!string.IsNullOrWhiteSpace(card.Purpose))
+                                        {
+                                            <p class="mb-2"><strong>@(isRtl ? "الغرض:" : "Purpose:")</strong> @card.Purpose</p>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(card.CategoryCode))
+                                        {
+                                            <p class="small text-muted mb-0">@(isRtl ? "رمز الفئة:" : "Category code:") @card.CategoryCode</p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+        </div>
+    </section>
+}

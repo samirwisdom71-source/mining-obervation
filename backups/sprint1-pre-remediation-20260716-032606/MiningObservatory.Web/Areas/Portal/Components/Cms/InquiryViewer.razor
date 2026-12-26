@@ -1,0 +1,22 @@
+@using MiningObservatory.DAL.Entities
+
+<div class="portal-card p-3">
+    <h3 class="h6 mb-3">@(IsRtl ? "تفاصيل الاستفسار" : "Inquiry details")</h3>
+    <dl class="row mb-0">
+        <dt class="col-sm-3">@(IsRtl ? "العنوان" : "Title")</dt>
+        <dd class="col-sm-9">@Item.Title</dd>
+        <dt class="col-sm-3">@(IsRtl ? "البريد" : "Email")</dt>
+        <dd class="col-sm-9"><a href="mailto:@Item.Email">@Item.Email</a></dd>
+        <dt class="col-sm-3">@(IsRtl ? "التاريخ" : "Date")</dt>
+        <dd class="col-sm-9">@Item.CreatedDate.ToString("g")</dd>
+        <dt class="col-sm-3">@(IsRtl ? "مقروء" : "Read")</dt>
+        <dd class="col-sm-9">@(Item.IsRead ? (IsRtl ? "نعم" : "Yes") : (IsRtl ? "لا" : "No"))</dd>
+        <dt class="col-sm-3">@(IsRtl ? "الوصف" : "Description")</dt>
+        <dd class="col-sm-9"><div class="border rounded p-2 bg-light">@Item.Description</div></dd>
+    </dl>
+</div>
+
+@code {
+    [Parameter] public Recommendation Item { get; set; } = default!;
+    [Parameter] public bool IsRtl { get; set; } = true;
+}

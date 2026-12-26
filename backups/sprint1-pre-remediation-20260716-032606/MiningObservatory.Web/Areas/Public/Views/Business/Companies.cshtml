@@ -1,0 +1,16 @@
+@model PagedListViewModel<CompanyCardViewModel>
+@{
+    var isRtl = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    ViewData["Title"] = isRtl ? "جميع الشركات" : "All companies";
+}
+<div class="container py-4">
+    <h1 class="h3 fw-bold text-primary mb-4">@ViewData["Title"]</h1>
+    <div class="row g-4">
+        @foreach (var c in Model.Items)
+        {
+            <partial name="_CompanyCard" model="c" />
+        }
+    </div>
+    @{ ViewData["Page"] = Model.Page; ViewData["TotalPages"] = Model.TotalPages; ViewData["PaginationAction"] = "Companies"; }
+    <partial name="_Pagination" />
+</div>

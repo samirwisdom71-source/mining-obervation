@@ -1,0 +1,70 @@
+@page "/portal/studies-category"
+@page "/portal/studies-category/{Id:int}"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@inject IPortalStudiesAdminService StudiesAdmin
+@inject NavigationManager Nav
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "فئة دراسة" : "Study category")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<h1 class="h4 mb-3">@(_editId > 0 ? (IsRtl ? "تعديل فئة" : "Edit category") : (IsRtl ? "فئة جديدة" : "New category"))</h1>
+
+@if (!_loading)
+{
+    <CategoryEditor Model="_model" IsRtl="IsRtl" IsSaving="_saving" ApiBaseUrl="@_apiBase"
+                    CancelHref="/portal/category-list" OnSave="SaveAsync" />
+}
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private PortalCategoryEditModel _model = new();
+    private bool _loading = true;
+    private bool _saving;
+    private int _editId;
+    private string _apiBase = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _apiBase = AppSettings.Value.ApiUrl ?? "";
+        _editId = Id ?? 0;
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"),
+            (IsRtl ? "الفئات" : "Categories", "/portal/category-list"),
+            (_editId > 0 ? (IsRtl ? "تعديل" : "Edit") : (IsRtl ? "إضافة" : "Add"), null)!);
+
+        if (_editId > 0)
+        {
+            try
+            {
+                var cat = await StudiesAdmin.GetCategoryAsync(_editId);
+                _model = new PortalCategoryEditModel
+                {
+                    Id = cat.Id,
+                    Name = cat.Name,
+                    NameEn = cat.NameEn,
+                    Description = cat.Description,
+                    DescriptionEn = cat.DescriptionEn,
+                    ImagePath = cat.Image
+                };
+            }
+            catch (Exception ex) { NotifyError(ex); }
+        }
+        _loading = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        try
+        {
+            var id = await StudiesAdmin.SaveCategoryAsync(_model);
+            Toasts.Success(IsRtl ? "تم الحفظ" : "Saved");
+            Nav.NavigateTo($"/portal/studies-category/{id}", replace: true);
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _saving = false; }
+    }
+}

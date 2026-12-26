@@ -1,0 +1,49 @@
+<p-dialog [(visible)]="isOpen" [modal]="true" [style]="{width: '50vw'}"
+    [header]="'STUDIES_CATEGORY.ADD_CATEGORY' | translate" [draggable]="false" [resizable]="false" (onHide)="onClose()">
+    <form #categoryForm="ngForm" (ngSubmit)="submitCategory()" class="space-y-4">
+        <div class="form-group space-y-2">
+            <label class="block text-sm font-medium text-gray-700">{{ 'STUDIES_CATEGORY.NAME_AR' | translate }}</label>
+            <input type="text" [(ngModel)]="category.name" name="name" required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+        <div class="form-group space-y-2">
+            <label class="block text-sm font-medium text-gray-700">{{ 'STUDIES_CATEGORY.NAME_EN' | translate }}</label>
+            <input type="text" [(ngModel)]="category.nameEn" name="nameEn" required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+        <div class="form-group space-y-2">
+            <label class="block text-sm font-medium text-gray-700">{{ 'STUDIES_CATEGORY.DESCRIPTION_AR' | translate
+                }}</label>
+            <textarea [(ngModel)]="category.description" name="description" required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 h-24"></textarea>
+        </div>
+        <div class="form-group space-y-2">
+            <label class="block text-sm font-medium text-gray-700">{{ 'STUDIES_CATEGORY.DESCRIPTION_EN' | translate
+                }}</label>
+            <textarea [(ngModel)]="category.descriptionEn" name="descriptionEn" required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 h-24"></textarea>
+        </div>
+        <div class="form-group space-y-2">
+            <label class="block text-sm font-medium text-gray-700">{{ 'STUDIES_CATEGORY.IMAGE' | translate }}</label>
+            <app-image-uploader (fileUploaded)="onFileChange($event)"
+                [resetImage]="isFileUploaded"></app-image-uploader>
+        </div>
+        <div class="flex justify-end space-x-2">
+            <button type="button" pButton [label]="'COMMON.CANCEL' | translate" (click)="onClose()"
+                class="p-button-text"></button>
+            <button type="submit" pButton [label]="'COMMON.SAVE' | translate"></button>
+        </div>
+    </form>
+</p-dialog>
+
+<!-- Add the unsaved changes notification -->
+@if(hasUnsavedChanges){
+<div class="fixed bottom-0 left-0 right-0 bg-yellow-100 border-t-4 border-yellow-500 text-yellow-700 p-4 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+        <p class="mb-0">{{'unsaved_changes_message'|translate}}</p>
+        <button (click)="submitCategory()" class="c-btn bg-customOrange-primary text-white px-5" type="button">
+            <span>{{'save'|translate}}</span>
+        </button>
+    </div>
+</div>
+}

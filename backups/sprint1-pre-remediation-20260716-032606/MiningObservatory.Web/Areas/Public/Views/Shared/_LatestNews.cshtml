@@ -1,0 +1,32 @@
+@model MiningObservatory.Web.ViewModels.Public.LatestNewsSectionViewModel
+@if (Model?.HasItems == true)
+{
+    <section class="fmo-latest-news py-5 bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 fw-bold text-primary mb-0">@Model.SectionTitle</h2>
+                <span class="text-muted small">@Model.ShowMoreLabel</span>
+            </div>
+            <div class="row g-4">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="col-md-4">
+                        <a asp-area="Public" asp-controller="News" asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none text-reset">
+                        <article class="card h-100 shadow-sm border-0 fmo-news-card">
+                            @if (!string.IsNullOrWhiteSpace(item.ImageSrc))
+                            {
+                                <img src="@item.ImageSrc" class="card-img-top fmo-news-img" alt="@item.Title" loading="lazy" />
+                            }
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="h6 fw-bold text-primary">@item.Title</h3>
+                                <time class="small text-muted mb-2">@item.PublishedDate.ToString("d")</time>
+                                <p class="small text-secondary flex-grow-1">@(item.Summary.Length > 200 ? item.Summary[..200] + "…" : item.Summary)</p>
+                            </div>
+                        </article>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

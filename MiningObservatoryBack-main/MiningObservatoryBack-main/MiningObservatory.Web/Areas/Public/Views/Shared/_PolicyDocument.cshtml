@@ -1,0 +1,37 @@
+@{
+    var isRtl = ViewData["IsRtl"] as bool? ?? true;
+    var title = ViewData["PolicyTitle"] as string ?? "";
+    var subtitle = ViewData["PolicySubtitle"] as string ?? "";
+    var intro = ViewData["PolicyIntro"] as string ?? "";
+    var sections = ViewData["PolicySections"] as IReadOnlyList<(string Heading, IReadOnlyList<string> Items)> ?? Array.Empty<(string, IReadOnlyList<string>)>();
+}
+<div class="container fmo-policy-wrap">
+    <div class="fmo-policy-card g-shadow">
+        <div class="fmo-policy-banner">
+            <img src="@Url.Content("~/images/EEEEE.png")" alt="" />
+        </div>
+        <div class="fmo-policy-body" dir="@(isRtl ? "rtl" : "ltr")">
+            <header>
+                <h1>@title</h1>
+            </header>
+            @if (!string.IsNullOrWhiteSpace(subtitle))
+            {
+                <h2>@subtitle</h2>
+            }
+            @if (!string.IsNullOrWhiteSpace(intro))
+            {
+                <p>@intro</p>
+            }
+            @foreach (var policySection in sections)
+            {
+                <h3>@policySection.Heading</h3>
+                <ul>
+                    @foreach (var item in policySection.Items)
+                    {
+                        <li>@item</li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>

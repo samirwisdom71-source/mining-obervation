@@ -1,0 +1,14 @@
+<div class="container">
+    @if(isAllowedToEdit){
+    <div class="flex justify-between container">
+        <div>
+        </div>
+        <button class="c-btn bg-customOrange-light rounded-full text-clight"
+            [routerLink]="['/portal','mining-facilities-byActivity']">
+            <i class="fa-solid fa-pen text-customGreen-dark"></i>
+        </button>
+    </div>
+    }
+
+    <app-metric-general-ui [sectionData]="sectionData" [staticId]="staticId"></app-metric-general-ui>
+</div>

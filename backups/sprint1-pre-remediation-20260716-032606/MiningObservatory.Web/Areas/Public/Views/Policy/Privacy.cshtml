@@ -1,0 +1,27 @@
+@using System.Globalization
+@{
+    var isRtl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    ViewData["Title"] = isRtl ? "سياسة الخصوصية" : "Privacy Policy";
+    ViewData["IsRtl"] = isRtl;
+    ViewData["PolicyTitle"] = isRtl ? "سياسة الخصوصية" : "Privacy Policy";
+    ViewData["PolicySubtitle"] = isRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory";
+    ViewData["PolicyIntro"] = isRtl
+        ? "يلتزم مرصد الفجيرة التعديني، المملوك لمؤسسة الفجيرة للموارد الطبيعية، بحماية خصوصية مستخدمي الموقع وضمان سرية المعلومات التي يتم جمعها."
+        : "The Fujairah Mining Observatory, under the Fujairah Natural Resources Corporation, is committed to protecting the privacy of its website users and ensuring the confidentiality of collected information.";
+    ViewData["PolicySections"] = isRtl
+        ? new List<(string, IReadOnlyList<string>)>
+        {
+            ("البيانات التي يتم جمعها:", new[] { "بيانات غير شخصية مثل عنوان IP، نوع المتصفح، والجهاز المستخدم.", "بيانات يتم إدخالها طواعية من قبل المستخدم عند التواصل أو طلب معلومات." }),
+            ("استخدام البيانات:", new[] { "تحسين تجربة المستخدم وتحليل تفاعله مع الموقع.", "تطوير المحتوى والخدمات بناءً على سلوك التصفح.", "الرد على الاستفسارات والمراسلات الرسمية." }),
+            ("حماية البيانات:", new[] { "نستخدم أنظمة حماية إلكترونية وتشفير لتأمين البيانات.", "لا يتم مشاركة أو بيع البيانات لأي طرف ثالث إلا بموجب قانوني واضح أو بأمر من الجهات المختصة." }),
+            ("حقوق المستخدم:", new[] { "يحق للمستخدم طلب حذف أو تصحيح بياناته.", "يحق للمستخدم معرفة الغرض من جمع أي معلومات تخصه." })
+        }
+        : new List<(string, IReadOnlyList<string>)>
+        {
+            ("Information Collected:", new[] { "Non-personal information such as IP address, browser type, and device used.", "Information voluntarily submitted by the user through forms or inquiries." }),
+            ("Use of Information:", new[] { "To enhance user experience and analyze website interaction.", "To improve content and services based on user behavior.", "To respond to inquiries and official communications." }),
+            ("Data Protection:", new[] { "We use secure systems and encryption protocols to protect user data.", "Data is not shared or sold to third parties unless legally required." }),
+            ("User Rights:", new[] { "Users have the right to request deletion or correction of their personal information.", "Users have the right to know the purpose of data collection." })
+        };
+}
+<partial name="_PolicyDocument" />

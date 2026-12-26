@@ -1,0 +1,155 @@
+@using MiningObservatory.Web.Areas.Portal.Models.Cms
+@using MiningObservatory.DAL.Entities
+@using MiningObservatory.Web.Infrastructure.Upload
+@using Microsoft.Extensions.Options
+
+<div class="portal-card p-3 mb-3">
+    <h3 class="h6 mb-3">@(IsRtl ? "المرفقات" : "Attachments")</h3>
+
+    @if (Existing.Count > 0)
+    {
+        <p class="small text-muted">@(IsRtl ? "مرفقات موجودة" : "Existing files")</p>
+        <div class="table-responsive mb-3">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>@(IsRtl ? "الملف" : "File")</th>
+                        <th>@(IsRtl ? "الوصف" : "Description")</th>
+                        <th>@(IsRtl ? "الحالة" : "Status")</th>
+                        <th>@(IsRtl ? "النشر" : "Publication")</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var att in Existing.Where(a => !DeletedIds.Contains(a.Id)))
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(att.FilePath))
+                                {
+                                    <a href="@PublicMediaUrls.AttachmentDownload(ApiBaseUrl, att.FilePath)" target="_blank" rel="noopener">@att.FileName</a>
+                                }
+                                else
+                                {
+                                    @att.FileName
+                                }
+                            </td>
+                            <td>
+                                <input class="form-control form-control-sm" @bind="att.Description" />
+                            </td>
+                            <td>
+                                @if (att.RequiresPdfConversion)
+                                {
+                                    <span class="badge bg-warning text-dark">@(IsRtl ? "بانتظار PDF" : "Awaiting PDF")</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-light text-dark">@att.ContentType</span>
+                                }
+                            </td>
+                            <td>
+                                <select class="form-select form-select-sm" @bind="att.PublicationStatus">
+                                    <option value="@StudyAttachmentPublicationStatus.Draft">@(IsRtl ? "مسودة" : "Draft")</option>
+                                    <option value="@StudyAttachmentPublicationStatus.AwaitingPdf">@(IsRtl ? "بانتظار PDF" : "Awaiting PDF")</option>
+                                    <option value="@StudyAttachmentPublicationStatus.ReadyForPublication">@(IsRtl ? "جاهز للنشر" : "Ready")</option>
+                                    <option value="@StudyAttachmentPublicationStatus.Published">@(IsRtl ? "منشور" : "Published")</option>
+                                </select>
+                                <label class="form-check-label small mt-1">
+                                    <input type="checkbox" class="form-check-input me-1" @bind="att.Visible" />@(IsRtl ? "ظاهر" : "Visible")
+                                </label>
+                            </td>
+                            <td class="text-end">
+                                <div class="portal-row-actions">
+                                    <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")" OnClick="@(() => MarkDeleted(att.Id))" />
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <p class="small text-muted mb-2">@(IsRtl ? "إضافة مرفقات جديدة" : "Add new attachments")</p>
+    @foreach (var (item, index) in NewItems.Select((x, i) => (x, i)))
+    {
+        <div class="border rounded p-2 mb-2">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label small">@(IsRtl ? "ملف" : "File")</label>
+                    <InputFile @key="item.ClientKey" OnChange="e => OnNewFile(index, e)" class="form-control form-control-sm"
+                               accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.zip,.doc,.docx,.ppt,.pptx,application/pdf,image/*,application/zip,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" />
+                    @if (!string.IsNullOrEmpty(item.UploadError))
+                    {
+                        <div class="small text-danger mt-1">@item.UploadError</div>
+                    }
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">@(IsRtl ? "الوصف" : "Description")</label>
+                    <input class="form-control form-control-sm" @bind="item.Description" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small">@(IsRtl ? "الحالة" : "Status")</label>
+                    <select class="form-select form-select-sm" @bind="item.PublicationStatus">
+                        <option value="@StudyAttachmentPublicationStatus.Draft">@(IsRtl ? "مسودة" : "Draft")</option>
+                        <option value="@StudyAttachmentPublicationStatus.ReadyForPublication">@(IsRtl ? "جاهز" : "Ready")</option>
+                        <option value="@StudyAttachmentPublicationStatus.Published">@(IsRtl ? "منشور" : "Published")</option>
+                    </select>
+                    <label class="form-check-label small mt-1">
+                        <input type="checkbox" class="form-check-input me-1" @bind="item.Visible" />@(IsRtl ? "ظاهر" : "Visible")
+                    </label>
+                </div>
+                <div class="col-md-2 text-end">
+                    <GridIconButton Title="@(IsRtl ? "حذف" : "Remove")"
+                                    Icon="fa-solid fa-xmark"
+                                    OnClick="@(() => RemoveNew(index))" />
+                </div>
+            </div>
+        </div>
+    }
+    <button type="button" class="btn btn-sm btn-outline-primary" @onclick="AddNew">@(IsRtl ? "إضافة مرفق" : "Add attachment")</button>
+</div>
+
+@code {
+    [Parameter] public List<PortalExistingAttachmentModel> Existing { get; set; } = [];
+    [Parameter] public List<PortalNewAttachmentModel> NewItems { get; set; } = [];
+    [Parameter] public List<int> DeletedIds { get; set; } = [];
+    [Parameter] public string ApiBaseUrl { get; set; } = "";
+    [Parameter] public bool IsRtl { get; set; } = true;
+    [Inject] private IOptions<PortalUploadOptions> UploadOptions { get; set; } = default!;
+
+    private void MarkDeleted(int id)
+    {
+        if (!DeletedIds.Contains(id))
+            DeletedIds.Add(id);
+    }
+
+    private void AddNew() => NewItems.Add(new PortalNewAttachmentModel());
+
+    private void RemoveNew(int index)
+    {
+        if (index >= 0 && index < NewItems.Count)
+            NewItems.RemoveAt(index);
+    }
+
+    private void OnNewFile(int index, InputFileChangeEventArgs e)
+    {
+        if (index >= NewItems.Count)
+            return;
+
+        var file = InputFileChange.FirstOrDefault(e);
+        if (file is null)
+            return;
+
+        var (ok, error) = PortalUploadGuard.ValidateDocument(file, UploadOptions.Value);
+        if (!ok)
+        {
+            NewItems[index].File = null;
+            NewItems[index].UploadError = error;
+            return;
+        }
+
+        NewItems[index].File = file;
+        NewItems[index].UploadError = null;
+    }
+}

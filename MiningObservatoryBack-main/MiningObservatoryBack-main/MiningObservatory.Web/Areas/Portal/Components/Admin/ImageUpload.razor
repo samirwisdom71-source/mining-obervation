@@ -1,0 +1,62 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.Extensions.Options
+@using MiningObservatory.Web.Infrastructure.Monitoring
+@using MiningObservatory.Web.Infrastructure.Upload
+@inject IOperationalDiagnostics Diagnostics
+
+<div class="mb-3">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="form-label">@Label</label>
+    }
+    <InputFile OnChange="OnFileSelected" accept="@Accept" class="form-control" />
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <div class="text-danger small mt-1">@ErrorMessage</div>
+    }
+    @if (!string.IsNullOrEmpty(PreviewUrl))
+    {
+        <ImagePreview ImageUrl="@PreviewUrl" Alt="@Label" />
+    }
+</div>
+
+@code {
+    [Inject] private IOptions<PortalUploadOptions> UploadOptions { get; set; } = default!;
+
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string Accept { get; set; } = "image/*";
+    [Parameter] public bool ValidateAsDocument { get; set; }
+    [Parameter] public EventCallback<IBrowserFile> FileChanged { get; set; }
+    [Parameter] public string? PreviewUrl { get; set; }
+
+    private string? ErrorMessage;
+
+    private async Task OnFileSelected(InputFileChangeEventArgs e)
+    {
+        ErrorMessage = null;
+        var file = InputFileChange.FirstOrDefault(e);
+        if (file is null)
+            return;
+
+        try
+        {
+            var (ok, err) = ValidateAsDocument
+                ? PortalUploadGuard.ValidateDocument(file, UploadOptions.Value)
+                : PortalUploadGuard.ValidateImage(file, UploadOptions.Value);
+
+            if (!ok)
+            {
+                ErrorMessage = err;
+                Diagnostics.LogUploadFailure("portal", file.Name, err ?? "validation failed");
+                return;
+            }
+
+            await FileChanged.InvokeAsync(file);
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+            Diagnostics.LogUploadFailure("portal", file.Name, ex.Message);
+        }
+    }
+}

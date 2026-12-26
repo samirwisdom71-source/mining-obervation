@@ -1,0 +1,33 @@
+@{
+    var isRtl = ViewData["IsRtl"] as bool? ?? false;
+}
+<section class="fmo-why-observatory fmo-section-gap animate-on-scroll" aria-labelledby="why-observatory-heading">
+    <div class="container pt-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h2 id="why-observatory-heading" class="fmo-why-title">@(isRtl ? " عن المرصد " : "About the Observatory")</h2>
+
+                <div class="fmo-why-block mt-4">
+                    <span class="fmo-green-pill fmo-why-pill">@(isRtl ? "قطاع التعدين" : "Mining Sector")</span>
+                    <p class="fmo-why-text mt-3 mb-0">
+                        @(isRtl
+                            ? "تعتبر صناعة التعدين بإمارة الفجيرة أحد أهم قاطرات التنمية الاقتصادية للإمارة. وبالتعريف المستمر حول الفرص الواعدة والبيانات المفتوحة المحددة والمصنفة التي يمتلكها القطاع، يمكن مضاعفة العوائد الاستثمارية والفرص المستقبلية لهذا القطاع بشكل إيجابي."
+                            : "The mining industry in the Emirate of Fujairah is one of the most important drivers of economic development in the emirate. By continuously identifying promising opportunities and utilizing the classified and defined open data that the sector possesses, the investment returns and future opportunities for this sector can be positively multiplied.")
+                    </p>
+                </div>
+
+                <div class="fmo-why-block mt-5">
+                    <span class="fmo-green-pill fmo-why-pill fmo-why-pill--rounded">@(isRtl ? "مؤسسة الفجيرة للموارد الطبيعية" : "Fujairah Natural Resources Corporation")</span>
+                    <p class="fmo-why-text mt-3 mb-0">
+                        @(isRtl
+                            ? "تقود المؤسسة قطاع التعدين نحو بناء صناعات تحويلية تضاعف من قيمة هذا القطاع الاقتصادية. وبمشاركة مجموعة من البيانات المحددة والمصنفة، يمكن لتلك البيانات جذب المزيد من الصناعات المبتكرة والتي تعزز من تحقيق استراتيجيات المؤسسة أو استشراف مستقبل الصناعات التعدينية."
+                            : "The corporation leads the mining sector towards building transformative industries that multiply the economic value of this sector. By sharing a set of defined and classified data, this data can attract more innovative industries that enhance the achievement of the corporation's strategies or envision the future of the mining industries.")
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-md-block text-center">
+                <img src="~/images/home-why-1.jpeg" alt="" class="fmo-why-illustration img-fluid" loading="lazy" />
+            </div>
+        </div>
+    </div>
+</section>

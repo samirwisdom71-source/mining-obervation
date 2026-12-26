@@ -1,0 +1,61 @@
+<div class="container">
+    <div class="border-2 border-gray-200 rounded-lg my-32">
+        <div>
+            <img src="images/EEEEE.png" class="w-full" />
+        </div>
+
+        <!-- 👇 ADD dir="rtl" for full RTL layout -->
+        <div [dir]="dir" class="flex flex-col gap-8 p-5 ">
+            <header class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-customBlue-primary">
+                    {{ 'privacyPolicy.title' | translate }}
+                </h1>
+            </header>
+
+            <h2 class="text-xl font-bold text-customBlue-primary">
+                {{ 'privacyPolicy.arabicTitle' | translate }}
+            </h2>
+
+            <p class="leading-8">
+                <!-- {{ 'privacyPolicy.lastUpdated' | translate }}<br><br> -->
+                {{ 'privacyPolicy.intro' | translate }}
+            </p>
+
+            <h3 class="text-lg font-bold text-customBlue-primary">
+                {{ 'privacyPolicy.dataCollectedTitle' | translate }}
+            </h3>
+            <!-- 👇 changed to pr-6 for RTL -->
+            <ul class="list-disc flex flex-col gap-2 pr-6">
+                <li>{{ 'privacyPolicy.data1' | translate }}</li>
+                <li>{{ 'privacyPolicy.data2' | translate }}</li>
+            </ul>
+
+            <h3 class="text-lg font-bold text-customBlue-primary">
+                {{ 'privacyPolicy.dataUsageTitle' | translate }}
+            </h3>
+            <ul class="list-disc flex flex-col gap-2 pr-6">
+                <li>{{ 'privacyPolicy.usage1' | translate }}</li>
+                <li>{{ 'privacyPolicy.usage2' | translate }}</li>
+                <li>{{ 'privacyPolicy.usage3' | translate }}</li>
+            </ul>
+
+            <h3 class="text-lg font-bold text-customBlue-primary">
+                {{ 'privacyPolicy.protectionTitle' | translate }}
+            </h3>
+            <ul class="list-disc flex flex-col gap-2 pr-6">
+                <li>{{ 'privacyPolicy.protection1' | translate }}</li>
+                <li>{{ 'privacyPolicy.protection2' | translate }}</li>
+            </ul>
+
+            <h3 class="text-lg font-bold text-customBlue-primary">
+                {{ 'privacyPolicy.userRightsTitle' | translate }}
+            </h3>
+            <ul class="list-disc flex flex-col gap-2 pr-6">
+                <li>{{ 'privacyPolicy.rights1' | translate }}</li>
+                <li>{{ 'privacyPolicy.rights2' | translate }}</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,19 @@
+@model MiningObservatory.Web.ViewModels.Public.PageHeaderViewModel
+@if (Model?.HasContent == true)
+{
+    <section class="fmo-page-header">
+        <div class="container">
+            <h1 class="fmo-page-header-title">@Model.Title</h1>
+            @if (!string.IsNullOrWhiteSpace(Model.Content))
+            {
+                <div class="lead text-secondary page-header-content">
+                    @Html.Raw(Model.Content.Replace("\n", "<br />"))
+                </div>
+            }
+            @if (ViewData["PageHeaderExtra"] != null)
+            {
+                <div class="mt-3">@ViewData["PageHeaderExtra"]</div>
+            }
+        </div>
+    </section>
+}

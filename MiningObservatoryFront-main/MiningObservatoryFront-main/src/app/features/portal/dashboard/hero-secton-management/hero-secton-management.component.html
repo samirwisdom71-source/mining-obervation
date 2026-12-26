@@ -1,0 +1,171 @@
+<div class="container">
+    <nav class="flex" aria-label="Breadcrumb">
+        <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+            <li class="inline-flex items-center">
+                <a [routerLink]="['/portal','dashboard']" routerLinkActive="router-link-active"
+                    class="inline-flex items-center text-xl text-gray-700 hover:text-customOrange-primary dark:text-gray-400 dark:hover:text-white">
+                    <svg class="w-3 h-3 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                        fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z" />
+                    </svg>
+                    <span class="text-sm">
+                        {{'home' | translate}}
+                    </span>
+                </a>
+            </li>
+            <li aria-current="page">
+                <div class="flex items-center">
+                    <svg class="rtl:rotate-180 w-3 h-3 text-gray-400 mx-1" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m1 9 4-4-4-4" />
+                    </svg>
+                    <span class="text-sm">
+                        {{'hero section' | translate}}
+                    </span>
+                </div>
+            </li>
+        </ol>
+    </nav>
+
+</div>
+
+<div class="container py-16">
+    <div
+        class="relative isolate overflow-hidden rounded-2xl border border-yellow-300 bg-yellow-50 p-6 shadow-sm transition-all duration-300 hover:shadow-md group">
+        <div class="flex items-start gap-4">
+            <!-- Icon -->
+            <div class="shrink-0">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-yellow-100 text-yellow-500">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M8.257 3.099c.765-1.36 2.72-1.36 3.485 0l6.518 11.591c.75 1.335-.213 2.99-1.742 2.99H3.48c-1.529 0-2.492-1.655-1.742-2.99L8.257 3.1zM11 14a1 1 0 10-2 0 1 1 0 002 0zm-1-2a.75.75 0 01-.75-.75V9a.75.75 0 011.5 0v2.25A.75.75 0 0110 12z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Message -->
+            <div class="flex-1 min-w-0">
+                <h3 class="text-base font-semibold text-yellow-800 mb-1 tracking-tight">
+                    تعليمات مهمة قبل رفع الفيديو
+                </h3>
+                <ul class="list-disc ps-5 text-sm text-yellow-800 space-y-1 leading-relaxed">
+                    <li><span class="font-medium">الحجم الأقصى:</span> لا يتجاوز <strong>20 ميغابايت</strong> لضمان سرعة
+                        التحميل.</li>
+                    <li><span class="font-medium">الأبعاد المثلى:</span> بدقة <strong>1920x1080</strong> أو أقل لتوافق
+                        العرض.</li>
+                    <li><span class="font-medium">الصيغة المطلوبة:</span> يجب أن يكون الفيديو بصيغة
+                        <strong>.webm</strong>
+                        أو <strong>.mp4</strong>.
+                    </li>
+                    <li><span class="font-medium">تشغيل تلقائي:</span> يُفضل أن يكون بدون صوت ويعمل بشكل تلقائي
+                        .</li>
+                    <li><span class="font-medium">الجودة:</span> اختر فيديو عالي الجودة وخفيف في نفس الوقت.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Optional hover badge -->
+        <span
+            class="absolute top-2 end-2 inline-flex items-center rounded-full bg-yellow-200 px-2 py-0.5 text-[10px] font-medium text-yellow-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            ⚠️ حجم الفيديو مهم!
+        </span>
+    </div>
+
+
+
+    <div class="flex flex-col py-5">
+        <div class="bg-customGray-light  text-customGray-dark p-3 rounded-t-xl">
+            {{'editSection'|translate}}
+        </div>
+        <div class="border p-5">
+            <!-- <div *ngIf="uploadProgress !== null">
+
+                <progress class="w-full" value="{{ uploadProgress }}" max="100">
+                    {{uploadProgress}}%
+                </progress>
+
+            </div> -->
+            <!-- Add this where you want to show the progress bar -->
+            <div *ngIf="uploadProgress" class="w-full">
+                <div class="mb-2 flex justify-between">
+                    <span>{{fileName}}</span>
+                    <span class="text-customBlue-primary">{{uploadProgress}}%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div class="bg-orange-500 h-2.5 rounded-full" [style.width]="uploadProgress + '%'"></div>
+                </div>
+                <button *ngIf="uploadProgress" (click)="cancelUpload()" class="mt-2 text-red-500 hover:text-red-700">
+                    {{ dir === 'rtl' ? 'إلغاء' : 'Cancel' }}
+                </button>
+            </div>
+            <!-- Add loading state message -->
+            <div *ngIf="isUploading && !uploadProgress" class="text-center my-4">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500 mx-auto"></div>
+                <p class="mt-2">{{ dir === 'rtl' ? 'جاري التحميل...' : 'Uploading...' }}</p>
+            </div>
+            @if(fileError){
+            <div class="text-red-500">
+                {{fileError}}
+            </div>
+
+            }
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-3 p-3 mt-16 ">
+                    <p>
+                        {{'heroSectionVideo'|translate}}
+                    </p>
+                    <div class="c-btn bg-customOrange-primary flex gap-5" (click)="triggerFileInput()">
+                        <span>
+                            {{'upload'|translate}}
+                        </span>
+                        <span>
+                            <i class="fa-solid fa-upload"></i>
+                        </span>
+
+                    </div>
+                    <input type="file" hidden #fileInput id="file" ngModel name="file" (change)="onFileChange($event)"
+                        required>
+                </div>
+
+                <div class="overflow-hidden rounded-lg gap-4">
+                    <video autoplay loop muted class="hero-video">
+                        <source [src]="videoUrl" type="video/webm">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="overlay-content">
+                        <!-- Hero content goes here -->
+                    </div>
+                </div>
+                <!-- 
+                <button class="c-btn bg-customOrange-primary text-clight" (click)="cancelUpload()">
+                    إلغاء
+                </button> -->
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+</div>
+
+<p-dialog [(visible)]="displayDialog" [style]="{width: '50vw'}" [modal]="true" [draggable]="false" [resizable]="false">
+    <ng-template pTemplate="header">
+        <h3>{{ dir === 'rtl' ? 'تأكيد الإلغاء' : 'Confirm Cancel' }}</h3>
+    </ng-template>
+    <div class="p-4">
+        <p>{{ dir === 'rtl' ? 'هل أنت متأكد من إلغاء التحميل؟' : 'Are you sure you want to cancel the upload?' }}</p>
+    </div>
+    <ng-template pTemplate="footer">
+        <button class="c-btn bg-red-500 me-2" (click)="confirmCancel()">
+            {{ dir === 'rtl' ? 'نعم' : 'Yes' }}
+        </button>
+        <button class="c-btn bg-gray-500" (click)="displayDialog = false">
+            {{ dir === 'rtl' ? 'لا' : 'No' }}
+        </button>
+    </ng-template>
+</p-dialog>

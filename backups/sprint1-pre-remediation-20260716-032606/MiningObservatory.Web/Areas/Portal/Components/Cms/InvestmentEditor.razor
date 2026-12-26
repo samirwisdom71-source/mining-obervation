@@ -1,0 +1,66 @@
+@using MiningObservatory.Web.Areas.Portal.Models.Cms
+
+<EditForm Model="Model" OnValidSubmit="HandleSave">
+    <AdminValidationSummary />
+
+    <div class="portal-card p-3 mb-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "العنوان (عربي)" : "Title (AR)")</label>
+                <input class="form-control" dir="rtl" @bind="Model.Title" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "العنوان (إنجليزي)" : "Title (EN)")</label>
+                <input class="form-control" dir="ltr" @bind="Model.TitleEn" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "تفاصيل إضافية (عربي)" : "Extra details (AR)")</label>
+                <textarea class="form-control" dir="rtl" rows="2" @bind="Model.ExtraDetails"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "تفاصيل إضافية (إنجليزي)" : "Extra details (EN)")</label>
+                <textarea class="form-control" dir="ltr" rows="2" @bind="Model.ExtraDetailsEn"></textarea>
+            </div>
+            <div class="col-md-6">
+                <ImageUpload Label="@(IsRtl ? "صورة" : "Image")"
+                             PreviewUrl="@PublicMediaUrls.InvestmentImage(ApiBaseUrl, Model.ImagePath)"
+                             FileChanged="f => Model.Image = f" />
+            </div>
+            <div class="col-md-6">
+                <ImageUpload Label="@(IsRtl ? "غلاف" : "Cover")"
+                             PreviewUrl="@PublicMediaUrls.InvestmentImage(ApiBaseUrl, Model.CoverImagePath)"
+                             FileChanged="f => Model.CoverImage = f" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <RichTextEditor @ref="_bodyAr" Label="@(IsRtl ? "المحتوى (عربي)" : "Body (AR)")" Html="@Model.Body" IsRtl="true" />
+        </div>
+        <div class="col-md-6">
+            <RichTextEditor @ref="_bodyEn" Label="@(IsRtl ? "المحتوى (إنجليزي)" : "Body (EN)")" Html="@Model.BodyEn" IsRtl="false" />
+        </div>
+    </div>
+
+    <AdminFormActions IsRtl="IsRtl" IsSaving="IsSaving" CancelHref="@CancelHref" />
+</EditForm>
+
+@code {
+    [Parameter] public PortalInvestmentEditModel Model { get; set; } = new();
+    [Parameter] public bool IsRtl { get; set; } = true;
+    [Parameter] public bool IsSaving { get; set; }
+    [Parameter] public string ApiBaseUrl { get; set; } = "";
+    [Parameter] public string CancelHref { get; set; } = "/portal/investment-opportunities-list";
+    [Parameter] public EventCallback OnSave { get; set; }
+
+    private RichTextEditor? _bodyAr;
+    private RichTextEditor? _bodyEn;
+
+    private async Task HandleSave()
+    {
+        if (_bodyAr is not null) Model.Body = await _bodyAr.GetHtmlAsync() ?? Model.Body;
+        if (_bodyEn is not null) Model.BodyEn = await _bodyEn.GetHtmlAsync() ?? Model.BodyEn;
+        await OnSave.InvokeAsync();
+    }
+}

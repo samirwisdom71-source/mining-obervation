@@ -1,0 +1,108 @@
+@model CompanyProfilePageViewModel
+@{
+    var isRtl = Model.IsRtl;
+}
+<partial name="_PageHeader" model="new PageHeaderViewModel { Title = Model.Hero.Title, Content = Model.Hero.Subtitle }" />
+
+<div class="container fmo-company-hero-panel">
+    <div class="row align-items-center g-4 @(isRtl ? "flex-row-reverse" : "")">
+        <div class="col-lg-8 text-center text-lg-start">
+            <h2 class="display-6 fw-bold text-dark mb-2">@Model.Hero.Title</h2>
+            <div class="mx-auto mx-lg-0 mb-3" style="height:4px;width:6rem;background:linear-gradient(90deg,var(--orange-primary),var(--orange-primary-dark));border-radius:2px;"></div>
+            <ul class="fmo-company-stats list-unstyled justify-content-center justify-content-lg-start">
+                @if (!string.IsNullOrWhiteSpace(Model.NoProject))
+                {
+                    <li class="fmo-stat-card">
+                        <span class="fmo-stat-value">@Model.NoProject</span>
+                        <span class="fmo-stat-label">@(isRtl ? "مشاريع" : "Projects")</span>
+                    </li>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.NoProduct))
+                {
+                    <li class="fmo-stat-card">
+                        <span class="fmo-stat-value">@Model.NoProduct</span>
+                        <span class="fmo-stat-label">@(isRtl ? "منتجات" : "Products")</span>
+                    </li>
+                }
+                <li class="fmo-stat-card">
+                    <span class="fmo-stat-value">@Model.Views</span>
+                    <span class="fmo-stat-label">@(isRtl ? "مشاهدات" : "Views")</span>
+                </li>
+            </ul>
+        </div>
+        <div class="col-lg-4 d-flex justify-content-center">
+            @if (!string.IsNullOrWhiteSpace(Model.Hero.ImageSrc))
+            {
+                <div class="fmo-company-logo-wrap">
+                    <img src="@Model.Hero.ImageSrc" alt="@Model.Hero.Title" />
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="fmo-section-pill-green">
+        <i class="fa-solid fa-building-columns"></i>
+        @(isRtl ? "عن الشركة" : "About the company")
+    </div>
+    <div class="g-shadow rounded p-4 mb-4 study-body">
+        @Html.Raw((Model.Description ?? "").Replace("\n", "<br />"))
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ProjectProductDescription))
+    {
+        <h2 class="h5 fw-bold fmo-blue-heading">@(isRtl ? "المشاريع والمنتجات" : "Projects & products")</h2>
+        <p class="study-body mb-4">@Model.ProjectProductDescription</p>
+    }
+
+    @if (Model.Products.Count > 0)
+    {
+        <h2 class="h5 fw-bold fmo-blue-heading mt-4">@(isRtl ? "المنتجات" : "Products")</h2>
+        <div class="row g-3 fmo-media-grid mb-4">
+            @foreach (var p in Model.Products)
+            {
+                <div class="col-md-4">
+                    <div class="card g-shadow border-0 h-100">
+                        @if (!string.IsNullOrWhiteSpace(p.ImageSrc))
+                        {
+                            <img src="@p.ImageSrc" class="card-img-top fmo-card-img" alt="@p.Title" />
+                        }
+                        <div class="card-body"><h3 class="h6 fw-bold fmo-blue-heading mb-0">@p.Title</h3></div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.ProjectImages.Count > 0)
+    {
+        <h2 class="h5 fw-bold fmo-blue-heading">@(isRtl ? "معرض المشاريع" : "Project gallery")</h2>
+        <div class="row g-2 fmo-media-grid mb-4">
+            @foreach (var img in Model.ProjectImages)
+            {
+                <div class="col-6 col-md-3">
+                    <img src="@img" class="img-fluid rounded g-shadow" alt="" loading="lazy" />
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.HasMapCoordinates)
+    {
+        <h2 class="h5 fw-bold fmo-blue-heading">@(isRtl ? "الموقع الجغرافي" : "Geographic location")</h2>
+        <div class="fmo-company-map mb-4" id="company-map"
+             data-lat="@Model.Latitude" data-lng="@Model.Longitude" data-title="@Model.Hero.Title">
+            <div class="d-flex align-items-center justify-content-center h-100 text-muted p-4">
+                <div class="text-center">
+                    <i class="fa-solid fa-map-location-dot fa-2x text-fmo-accent mb-2"></i>
+                    <p class="mb-0 small">@Model.Latitude, @Model.Longitude</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<p class="container pb-4">
+    <a asp-action="Index" class="c-btn">@(isRtl ? "← قطاع الأعمال" : "← Business sector")</a>
+</p>

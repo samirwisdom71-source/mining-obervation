@@ -1,0 +1,57 @@
+@page "/portal/investment-opportunities"
+@page "/portal/investment-opportunities/{Id:int}"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@inject IPortalInvestmentsAdminService InvestmentsAdmin
+@inject NavigationManager Nav
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "فرصة استثمار" : "Investment opportunity")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<h1 class="h4 mb-3">@(_editId > 0 ? (IsRtl ? "تعديل فرصة" : "Edit opportunity") : (IsRtl ? "فرصة جديدة" : "New opportunity"))</h1>
+
+@if (!_loading)
+{
+    <InvestmentEditor Model="_model" IsRtl="IsRtl" IsSaving="_saving" ApiBaseUrl="@_apiBase"
+                      CancelHref="/portal/investment-opportunities-list" OnSave="SaveAsync" />
+}
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private PortalInvestmentEditModel _model = new();
+    private bool _loading = true;
+    private bool _saving;
+    private int _editId;
+    private string _apiBase = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _apiBase = AppSettings.Value.ApiUrl ?? "";
+        _editId = Id ?? 0;
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"),
+            (IsRtl ? "الاستثمار" : "Investments", "/portal/investment-opportunities-list"),
+            (_editId > 0 ? (IsRtl ? "تعديل" : "Edit") : (IsRtl ? "إضافة" : "Add"), null)!);
+        if (_editId > 0)
+        {
+            try { _model = await InvestmentsAdmin.LoadEditModelAsync(_editId); }
+            catch (Exception ex) { NotifyError(ex); }
+        }
+        _loading = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        try
+        {
+            var id = await InvestmentsAdmin.SaveAsync(_model);
+            Toasts.Success(IsRtl ? "تم الحفظ" : "Saved");
+            Nav.NavigateTo($"/portal/investment-opportunities/{id}", replace: true);
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _saving = false; }
+    }
+}

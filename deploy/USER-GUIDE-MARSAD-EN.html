@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>USER GUIDE MARSAD EN</title>
+<style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+  color: #1a2332;
+  font-size: 11pt;
+  line-height: 1.45;
+}
+h1 { font-size: 20pt; margin: 0 0 10px; color: #0b3d2e; }
+h2 { font-size: 14pt; margin: 22px 0 8px; color: #0b3d2e; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 16px 0 6px; color: #1f4d3a; page-break-after: avoid; }
+p { margin: 0 0 8px; }
+hr { border: 0; border-top: 1px solid #c9d4cc; margin: 14px 0; }
+ul, ol { margin: 0 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9.5pt;
+  background: #eef3ef;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 14px;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #b7c4bb;
+  padding: 6px 8px;
+  vertical-align: top;
+  text-align: left;
+}
+th { background: #0b3d2e; color: #fff; }
+tr:nth-child(even) td { background: #f4f7f5; }
+</style>
+</head>
+<body>
+<h1>Fujairah Mining Observatory (MARSAD) — User Guide</h1>
+<p>Last matched to code: 1 September 2026<br>Public site: <code>/</code><br>Sign in: <code>/Account/Auth/Login</code><br>Portal: <code>/portal</code></p>
+<p>Arabic guide: <code>deploy/دليل-مستخدم-مرصاد.md</code></p>
+<hr>
+<h2>1) Sign in and language</h2>
+<ol>
+<li>Open the login page.</li>
+<li>Enter email and password.</li>
+<li>After success:</li>
+</ol>
+<ul>
+<li><strong>Admin / DataEntry / University / CRU</strong> → <code>/portal</code></li>
+<li><strong>AccountManager</strong> → account management</li>
+<li><strong>Company</strong> → company profile <code>/Company/Profile/Edit</code></li>
+</ul>
+<p>Switch language from any public page or the portal header: <strong>عربي</strong> or <strong>EN</strong>.<br>English text appears only when the EN field is filled and the item is <strong>Active</strong> or <strong>Published</strong>.</p>
+<hr>
+<h2>2) Roles and permissions</h2>
+<table>
+<thead><tr><th>Role</th><th>How they sign in</th><th>What they see</th><th>What they can do</th></tr></thead><tbody>
+<tr><td><strong>Admin</strong></td><td>Internal account</td><td>Entire portal</td><td>All content, accounts, inquiries, company publish, UNI/CRU approval</td></tr>
+<tr><td><strong>DataEntry</strong></td><td>Internal account</td><td>CMS + inquiries</td><td>Create, edit, and publish content. <strong>Does not</strong> manage accounts</td></tr>
+<tr><td><strong>AccountManager</strong></td><td>Internal account</td><td>Accounts</td><td>Ban / unban / reset password / soft delete. <strong>Does not</strong> edit content</td></tr>
+<tr><td><strong>University (UNI)</strong></td><td>Public register, then approval</td><td>Almost the same CMS menus</td><td>Enter data after unban</td></tr>
+<tr><td><strong>CRU</strong></td><td>Public register, then approval</td><td>Same as UNI</td><td>Same as UNI</td></tr>
+<tr><td><strong>Company</strong></td><td>Company account</td><td>Own profile only</td><td>Edit their data. Public visibility after admin <strong>Publish</strong></td></tr>
+<tr><td><strong>Visitor</strong></td><td>No account</td><td>Public site</td><td>Browse, search, send an inquiry, request a UNI/CRU account</td></tr>
+</tbody></table>
+<p>A new UNI/CRU account is created <strong>banned</strong>. They cannot enter the portal until <strong>Accounts → Unban</strong>.</p>
+<hr>
+<h2>3) Public site — what a visitor does</h2>
+<table>
+<thead><tr><th>Task</th><th>Where</th><th>Steps</th></tr></thead><tbody>
+<tr><td>Read data</td><td>Home, facilities, materials, studies, business</td><td>Top navigation</td></tr>
+<tr><td>Change language</td><td>Page header</td><td>عربي / English</td></tr>
+<tr><td>Send an inquiry</td><td>Home — Inquiry / recommendation</td><td>Fill the form and submit</td></tr>
+<tr><td>Request UNI/CRU access</td><td>Login → Create account</td><td>Choose University or CRU, wait for approval</td></tr>
+<tr><td>Company edits its profile</td><td>After sign-in</td><td><code>/Company/Profile/Edit</code>, then wait for admin publish</td></tr>
+</tbody></table>
+<hr>
+<h2>4) What must be true before content appears publicly</h2>
+<ul>
+<li>Number / percentage cards: <strong>Active</strong> must be on.</li>
+<li>News / study / investment opportunity: <strong>Published</strong> must be on.</li>
+<li>Company: <strong>Publish</strong> (eye icon) on Registered companies.</li>
+<li>Translation: English fields must be filled.</li>
+<li>After save, refresh the public page. Old content for one or two minutes is a short cache.</li>
+</ul>
+<hr>
+<h2>5) Every admin screen — step by step</h2>
+<p>Default access for the screens below: <strong>Admin, DataEntry, University, CRU</strong> unless stated otherwise.</p>
+<h3>5.1 Home hero video</h3>
+<p><strong>Menu:</strong> Home → Landing page<br><strong>URL:</strong> <code>/portal/heroSection</code></p>
+<ol>
+<li>Open the screen.</li>
+<li>Upload an MP4 (about 20MB max).</li>
+<li>Wait for upload. The video appears on the home hero.</li>
+</ol>
+<p>The brackets around the hero text are <strong>not</strong> an admin screen.</p>
+<h3>5.2 About the Observatory / Mining Sector / FNRC</h3>
+<p><strong>Menu:</strong> Home → About the observatory<br><strong>URL:</strong> <code>/portal/about-observatory</code></p>
+<ol>
+<li>Edit the section heading.</li>
+<li>Edit the <strong>Mining Sector</strong> title and body (AR/EN).</li>
+<li>Edit the <strong>FNRC</strong> title and body (AR/EN).</li>
+<li>Click <strong>Save copy</strong>.</li>
+<li>Image settings are on the same page: file name + alt text → <strong>Save image settings</strong>.</li>
+</ol>
+<h3>5.3 Research and studies on Home</h3>
+<p><strong>Menu:</strong> Home → Research and studies (home)<br><strong>URL:</strong> <code>/portal/research-studies</code></p>
+<ol>
+<li>Edit heading and body AR/EN.</li>
+<li><strong>Save copy</strong>.</li>
+<li>Section metrics (if used) are on the same page below the copy.</li>
+</ol>
+<p>Content for the <strong>Studies page itself</strong> is under Studies &amp; research (section 5.13).</p>
+<h3>5.4 Latest news</h3>
+<p><strong>Menu:</strong> Home → Latest news<br><strong>URL:</strong> <code>/portal/news-management</code></p>
+<ol>
+<li><strong>Add news</strong>.</li>
+<li>Fill title and body AR/EN and the date.</li>
+<li>Turn on <strong>Published</strong>.</li>
+<li>Save, or use the publish icon in the grid.</li>
+</ol>
+<h3>5.5 Mining sector numbers (home)</h3>
+<p><strong>Menu:</strong> Home → Mining sector figures and data<br><strong>URL:</strong> <code>/portal/mining-sector-numbers</code></p>
+<p>Edit numbers and cards, turn on <strong>Active</strong>, save.</p>
+<h3>5.6 Licensed facilities by year</h3>
+<p><strong>Menu:</strong> Home or Facilities Data → Licensed mining facilities by sector over the years<br><strong>URL:</strong> <code>/portal/licensed-mining-facilities-Years</code></p>
+<ol>
+<li>Section title and description AR/EN.</li>
+<li>Add a card: category, value, year, order.</li>
+<li>Turn on <strong>Active</strong>.</li>
+<li>Save. It appears on Home and <code>/Public/Facilities</code>.</li>
+</ol>
+<h3>5.7 Mining transport companies</h3>
+<p><strong>Menu:</strong> Home → Mining transport companies data<br><strong>URL:</strong> <code>/portal/logistics-management</code></p>
+<p>Same card workflow as 5.6.</p>
+<h3>5.8 Facilities page header</h3>
+<p><strong>Menu:</strong> Facilities Data → Page introduction<br><strong>URL:</strong> <code>/portal/facility-header-management</code></p>
+<p>Title, description, and header image for <code>/Public/Facilities</code>.</p>
+<h3>5.9 Percentages by activity</h3>
+<p><strong>Menu:</strong> Facilities Data → Mining facilities classification by activity<br><strong>URL:</strong> <code>/portal/mining-facilities-byActivity</code></p>
+<p>Edit percentage cards. Moving the chart on the public page (<strong>Side Change</strong>) is <strong>not</strong> an admin option.</p>
+<h3>5.10 Workforce</h3>
+<p><strong>Menu:</strong> Facilities Data → Mining sector workforce<br><strong>URL:</strong> <code>/portal/mining-secto-workforce-management</code></p>
+<p>Workforce figures on the facilities page.</p>
+<h3>5.11 Maps and M3 areas</h3>
+<p><strong>Menu:</strong> Maps<br><strong>URL:</strong> <code>/portal/maps-management-list</code></p>
+<ol>
+<li><strong>Add</strong>.</li>
+<li>Title and subtitle AR/EN plus image.</li>
+<li>Save. Area cards appear on Home.</li>
+</ol>
+<p>The interactive point map uses coordinates from <strong>published companies</strong> only.</p>
+<h3>5.12 Materials</h3>
+<table>
+<thead><tr><th>Task</th><th>Menu</th><th>URL</th></tr></thead><tbody>
+<tr><td>Materials page header</td><td>Materials Data → Page introduction</td><td><code>/portal/minerals-header-management</code></td></tr>
+<tr><td>Emirate raw materials</td><td>Materials Data → Fujairah emirate raw materials</td><td><code>/portal/raw-materials</code></td></tr>
+<tr><td>Metallic / rock list</td><td>Materials Data → Metallic, rock and industrial materials</td><td><code>/portal/mineral-list-management</code></td></tr>
+</tbody></table>
+<p>New material: Add → AR/EN data and image → Save.</p>
+<h3>5.13 Studies</h3>
+<table>
+<thead><tr><th>Task</th><th>Menu</th><th>URL</th></tr></thead><tbody>
+<tr><td>Studies page header</td><td>Studies &amp; research → Page introduction</td><td><code>/portal/page-header-management/StudiesAndResearch</code></td></tr>
+<tr><td>Studies list</td><td>Studies &amp; research → Studies</td><td><code>/portal/studies-list</code></td></tr>
+<tr><td>Study types</td><td>Studies &amp; research → Study types</td><td><code>/portal/category-list</code></td></tr>
+</tbody></table>
+<p>New study: Add → data + category → turn on <strong>Published</strong>.</p>
+<h3>5.14 Business sector</h3>
+<table>
+<thead><tr><th>Task</th><th>Menu</th><th>URL</th></tr></thead><tbody>
+<tr><td>Page header</td><td>Business sector → Page introduction</td><td><code>/portal/page-header-management/BusinessSectorPageHeaderId</code></td></tr>
+<tr><td>Why invest</td><td>Business sector → Why-invest content</td><td><code>/portal/business-content</code></td></tr>
+<tr><td>Companies</td><td>Business sector → Registered companies</td><td><code>/portal/company-profiles-list</code></td></tr>
+<tr><td>Opportunities</td><td>Business sector → Promising investment opportunities</td><td><code>/portal/investment-opportunities-list</code></td></tr>
+</tbody></table>
+<p><strong>Publish a company:</strong> Registered companies → eye icon. Unpublished companies do not appear publicly.</p>
+<h3>5.15 Inquiries</h3>
+<p><strong>Menu:</strong> Inquiries<br><strong>URL:</strong> <code>/portal/inquiriesList</code><br><strong>Visible in the menu for:</strong> Admin and DataEntry</p>
+<ol>
+<li>Open the inquiry (eye).</li>
+<li><strong>Reply by email</strong> opens the mail client.</li>
+<li>There is no in-app reply box.</li>
+</ol>
+<h3>5.16 Accounts and UNI/CRU approval</h3>
+<p><strong>Menu:</strong> Accounts<br><strong>URL:</strong> <code>/portal/account-management</code><br><strong>Who can:</strong> Admin and AccountManager only</p>
+<table>
+<thead><tr><th>Action</th><th>Where</th></tr></thead><tbody>
+<tr><td>Approve UNI/CRU</td><td>Account is Banned → Unban</td></tr>
+<tr><td>Suspend an account</td><td>Ban</td></tr>
+<tr><td>New password</td><td>Key icon</td></tr>
+<tr><td>Delete</td><td>Trash (soft delete)</td></tr>
+</tbody></table>
+<p>External user path:</p>
+<ol>
+<li><code>/Account/Auth/Register</code> → University or CRU.</li>
+<li>Message: request received, waiting for approval.</li>
+<li>Admin unbans the account.</li>
+<li>User signs in at <code>/portal</code> and starts entering data.</li>
+</ol>
+<hr>
+<h2>6) Quick search in the portal</h2>
+<p>Header: <strong>Quick search (Ctrl+K)</strong> or <code>/portal/command-search</code>.<br>Type the screen name or part of the URL.</p>
+<hr>
+<h2>7) FNRC comments — where each item is done</h2>
+<p>Full mapping:</p>
+<ul>
+<li>Arabic Excel: <code>deploy/FNRC-MARSAD-Admin-Map-AR.xlsx</code></li>
+<li>English Excel: <code>deploy/FNRC-MARSAD-Admin-Map-EN.xlsx</code></li>
+</ul>
+<p>Items that are not admin screens, or still TBD:</p>
+<ul>
+<li>Hero video brackets: design.</li>
+<li>Side Change for the percentages chart: not a screen.</li>
+<li>Geographical distribution / mining areas map: awaiting FNRC clarification. Approved company and map data still display.</li>
+</ul>
+<hr>
+<h2>8) Development accounts only</h2>
+<p>Shown under the login page in Development. Shared password: <code>Admin@123#</code></p>
+<table>
+<thead><tr><th>Role</th><th>Email</th></tr></thead><tbody>
+<tr><td>Admin</td><td>admin@fnrc.com</td></tr>
+<tr><td>DataEntry</td><td>dataentry@fnrc.com</td></tr>
+<tr><td>AccountManager</td><td>accountmanager@fnrc.com</td></tr>
+<tr><td>Company</td><td>company@fnrc.com</td></tr>
+<tr><td>University</td><td>university@fnrc.com</td></tr>
+<tr><td>CRU</td><td>cru@fnrc.com</td></tr>
+</tbody></table>
+<p>Do not use these on production.</p>
+</body>
+</html>

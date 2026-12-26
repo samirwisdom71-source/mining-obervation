@@ -1,0 +1,44 @@
+@page "/portal/command-search"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@inject IPortalNavigationService Nav
+
+<PageTitle>@(IsRtl ? "بحث سريع" : "Command search")</PageTitle>
+
+<h1 class="h4 mb-3">@(IsRtl ? "بحث سريع (Ctrl+K)" : "Quick search (Ctrl+K)")</h1>
+<p class="text-muted">@(IsRtl ? "انتقل بسرعة إلى صفحات البوابة." : "Jump quickly to portal pages.")</p>
+
+<input class="form-control form-control-lg mb-3" placeholder="@(IsRtl ? "ابحث عن صفحة..." : "Search pages...")"
+       @bind="_filter" @bind:event="oninput" autofocus />
+
+<div class="list-group">
+    @foreach (var item in FilteredItems)
+    {
+        <a href="@item.Href" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <i class="bi @item.Icon"></i>
+            <span>@(IsRtl ? item.LabelAr : item.LabelEn)</span>
+            <span class="ms-auto small text-muted">@item.Href</span>
+        </a>
+    }
+</div>
+
+@code {
+    private string _filter = "";
+
+    private IEnumerable<PortalNavItem> FilteredItems
+    {
+        get
+        {
+            var items = Nav.GetFlatMenuItems(IsRtl).Where(i => i.IsEnabled);
+            if (string.IsNullOrWhiteSpace(_filter)) return items;
+            return items.Where(i =>
+                i.LabelAr.Contains(_filter, StringComparison.OrdinalIgnoreCase) ||
+                i.LabelEn.Contains(_filter, StringComparison.OrdinalIgnoreCase) ||
+                i.Href.Contains(_filter, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "بحث سريع" : "Command search", null));
+}

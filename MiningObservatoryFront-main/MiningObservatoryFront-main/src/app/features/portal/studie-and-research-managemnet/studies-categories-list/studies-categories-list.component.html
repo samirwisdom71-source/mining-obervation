@@ -1,0 +1,83 @@
+<div class="container relative overflow-x-auto">
+    <div class="flex justify-between items-center">
+        <div class="text-xl font-bold  text-customGray-dark">
+            {{'studyTypes'|translate}}
+        </div>
+        <button class="c-btn bg-customOrange-primary text-customOrange-primary px-5 my-2" (click)="addCategory()">
+            <span>
+                {{'add'|translate}}
+            </span>
+            <i class="fa-solid fa-plus"></i>
+        </button>
+    </div>
+    <table
+        class="w-full text-sm text-left rounded-t-2xl   rtl:text-right bg-customGray-light  text-customGray-dark dark:text-gray-400 table-auto">
+        <thead class="text-xs text-uppercase bg-customGray-light dark:bg-gray-700 dark:text-gray-400">
+            <tr>
+                <th scope="col" class="px-6 py-3">
+                    {{'name'|translate}}
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    {{'image'|translate}}
+                </th>
+                <th scope="col" class="px-6 py-3">
+
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (category of categoryList; track category) {
+            <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                <td class="px-6 py-4">
+                    {{category.name}}
+                </td>
+                <td class="px-6 py-4">
+                    <img class="w-20 rounded-lg" [src]="apiUrl+'Static/studies?imageName='+category.image" />
+                </td>
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-2r">
+                        <div class="cursor-pointer" (click)="confirm($event,category.id)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M10 6H14C14 5.46957 13.7893 4.96086 13.4142 4.58579C13.0391 4.21071 12.5304 4 12 4C11.4696 4 10.9609 4.21071 10.5858 4.58579C10.2107 4.96086 10 5.46957 10 6ZM8 6C8 4.93913 8.42143 3.92172 9.17157 3.17157C9.92172 2.42143 10.9391 2 12 2C13.0609 2 14.0783 2.42143 14.8284 3.17157C15.5786 3.92172 16 4.93913 16 6H21C21.2652 6 21.5196 6.10536 21.7071 6.29289C21.8946 6.48043 22 6.73478 22 7C22 7.26522 21.8946 7.51957 21.7071 7.70711C21.5196 7.89464 21.2652 8 21 8H20.118L19.232 18.34C19.1468 19.3385 18.69 20.2686 17.9519 20.9463C17.2137 21.6241 16.2481 22.0001 15.246 22H8.754C7.75191 22.0001 6.78628 21.6241 6.04815 20.9463C5.31002 20.2686 4.85318 19.3385 4.768 18.34L3.882 8H3C2.73478 8 2.48043 7.89464 2.29289 7.70711C2.10536 7.51957 2 7.26522 2 7C2 6.73478 2.10536 6.48043 2.29289 6.29289C2.48043 6.10536 2.73478 6 3 6H8ZM15 12C15 11.7348 14.8946 11.4804 14.7071 11.2929C14.5196 11.1054 14.2652 11 14 11C13.7348 11 13.4804 11.1054 13.2929 11.2929C13.1054 11.4804 13 11.7348 13 12V16C13 16.2652 13.1054 16.5196 13.2929 16.7071C13.4804 16.8946 13.7348 17 14 17C14.2652 17 14.5196 16.8946 14.7071 16.7071C14.8946 16.5196 15 16.2652 15 16V12ZM10 11C9.73478 11 9.48043 11.1054 9.29289 11.2929C9.10536 11.4804 9 11.7348 9 12V16C9 16.2652 9.10536 16.5196 9.29289 16.7071C9.48043 16.8946 9.73478 17 10 17C10.2652 17 10.5196 16.8946 10.7071 16.7071C10.8946 16.5196 11 16.2652 11 16V12C11 11.7348 10.8946 11.4804 10.7071 11.2929C10.5196 11.1054 10.2652 11 10 11Z"
+                                    fill="#EA4F49" />
+                            </svg>
+                        </div>
+                        <div class="cursor-pointer" (click)="updateCategory(category.id)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M16.4771 3.00412C16.6441 3.01912 16.7171 3.22312 16.5971 3.34212L8.27712 11.6621C8.18313 11.7562 8.11583 11.8735 8.08212 12.0021L7.08212 15.8321C7.04911 15.9587 7.04977 16.0917 7.08405 16.2179C7.11833 16.3442 7.18502 16.4592 7.27751 16.5517C7.37 16.6442 7.48508 16.7109 7.61131 16.7452C7.73755 16.7795 7.87055 16.7801 7.99712 16.7471L11.8261 15.7471C11.9548 15.7131 12.0722 15.6455 12.1661 15.5511L20.6041 7.11312C20.6305 7.08602 20.6641 7.06705 20.701 7.05846C20.7378 7.04986 20.7764 7.052 20.812 7.06463C20.8477 7.07725 20.879 7.09983 20.9022 7.12969C20.9255 7.15956 20.9396 7.19545 20.9431 7.23312C21.2944 10.5827 21.2742 13.9609 20.8831 17.3061C20.6601 19.2111 19.1291 20.7061 17.2311 20.9191C13.7548 21.3043 10.2465 21.3043 6.77012 20.9191C4.87112 20.7061 3.34012 19.2111 3.11712 17.3061C2.7051 13.7811 2.7051 10.2201 3.11712 6.69512C3.34012 4.78912 4.87112 3.29412 6.77012 3.08212C9.99463 2.7247 13.2473 2.69856 16.4771 3.00412Z"
+                                    fill="#79953F" />
+                                <path
+                                    d="M17.8231 4.23702C17.8463 4.21374 17.8739 4.19527 17.9043 4.18266C17.9347 4.17006 17.9672 4.16357 18.0001 4.16357C18.033 4.16357 18.0656 4.17006 18.0959 4.18266C18.1263 4.19527 18.1539 4.21374 18.1771 4.23702L19.5911 5.65202C19.6378 5.69888 19.6641 5.76235 19.6641 5.82852C19.6641 5.89469 19.6378 5.95816 19.5911 6.00502L11.2981 14.3C11.2666 14.3315 11.2272 14.3539 11.1841 14.365L9.27012 14.865C9.22793 14.876 9.1836 14.8758 9.14152 14.8644C9.09944 14.853 9.06109 14.8307 9.03025 14.7999C8.99942 14.7691 8.97719 14.7307 8.96577 14.6886C8.95434 14.6465 8.95412 14.6022 8.96512 14.56L9.46512 12.646C9.47625 12.6029 9.49869 12.5636 9.53012 12.532L17.8231 4.23702Z"
+                                    fill="#79953F" />
+                            </svg>
+
+                        </div>
+                    </div>
+
+
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+<p-confirmpopup #confirmPopupRef>
+    <ng-template pTemplate="headless" let-message let-test>
+        <div class="border-round p-3">
+            <span>{{ message.message }}</span>
+            <div class="flex align-items-center gap-2 mt-3">
+                <p-button label="{{'confirm'|translate}}" (onClick)="accept()" [raised]="true" size="small"
+                    severity="success" />
+                <p-button (onClick)="reject()" label="{{'cancel'|translate}}" [raised]="true" size="small"
+                    severity="danger" />
+            </div>
+        </div>
+    </ng-template>
+</p-confirmpopup>

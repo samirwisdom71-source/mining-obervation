@@ -1,0 +1,249 @@
+<app-page-header>
+
+</app-page-header>
+
+<div class="container relative">
+    @if(dir=='ltr'){
+    <div class="absolute left-0 flex-row-reverse translate-y-[-50%]">
+        <div class="flex gap-12 items-center">
+            <div class="flex items-center flex-col gap-10">
+                <div class="text-center relative">
+                    <h2 class="font-bold text-4xl text-customGray-dark mb-3 tracking-tight">
+                        {{companyProfile.companyName}}
+                    </h2>
+                    <div
+                        class="h-1.5 w-24 bg-gradient-to-r from-customOrange-primary to-customOrange-dark mx-auto rounded-full">
+                    </div>
+                    <div
+                        class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-customOrange-primary/20 blur-sm">
+                    </div>
+                </div>
+                <ul class="flex gap-10 mt-8">
+                    <li
+                        class="group flex flex-col p-5 text-customGray-dark gap-2 items-center hover:bg-customOrange-primary/5 rounded-xl transition-all duration-300 border border-transparent hover:border-customOrange-primary/20">
+                        <div
+                            class="text-3xl font-bold bg-gradient-to-r from-customOrange-primary to-customOrange-dark bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">
+                            {{companyProfile.noProject}}
+                        </div>
+                        <div class="text-sm font-medium text-customGray-dark/80">
+                            {{'project'|translate}}
+                        </div>
+                    </li>
+
+                    <li
+                        class="group flex flex-col p-5 text-customGray-dark gap-2 items-center hover:bg-customOrange-primary/5 rounded-xl transition-all duration-300 border border-transparent hover:border-customOrange-primary/20">
+                        <div
+                            class="text-3xl font-bold bg-gradient-to-r from-customOrange-primary to-customOrange-dark bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">
+                            {{companyProfile.noProduct}}
+                        </div>
+                        <div class="text-sm font-medium text-customGray-dark/80">
+                            {{'product'|translate}}
+                        </div>
+                    </li>
+                    <li
+                        class="group flex flex-col p-5 text-customGray-dark gap-2 items-center hover:bg-customOrange-primary/5 rounded-xl transition-all duration-300 border border-transparent hover:border-customOrange-primary/20">
+                        <div
+                            class="text-3xl font-bold bg-gradient-to-r from-customOrange-primary to-customOrange-dark bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">
+                            {{companyProfile.views}}
+                        </div>
+                        <div class="text-sm font-medium text-customGray-dark/80">
+                            {{'views'|translate}}
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="relative group">
+                <div
+                    class="w-52 h-52 bg-white border-2 border-customOrange-primary rounded-2xl flex items-center justify-center overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-customOrange-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        [src]="apiUrl+'Static/company?imageName='+companyProfile.profileImage"
+                        [alt]="companyProfile.companyName" />
+                </div>
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-customOrange-primary to-customOrange-dark rounded-2xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-300 -z-10">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    }@else{
+    <div class="absolute right-0 translate-y-[-50%]">
+        <div class="flex flex-row-reverse gap-12 items-center">
+            <div class="flex items-center flex-col gap-10">
+                <div class="text-center relative">
+                    <h2 class="font-bold text-4xl text-customGray-dark mb-3 tracking-tight">
+                        {{companyProfile.companyName}}
+                    </h2>
+                    <div
+                        class="h-1.5 w-24 bg-gradient-to-r from-customOrange-primary to-customOrange-dark mx-auto rounded-full">
+                    </div>
+                    <div
+                        class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-customOrange-primary/20 blur-sm">
+                    </div>
+                </div>
+                <ul class="flex gap-10 mt-8">
+                    <li
+                        class="group flex flex-col p-5 text-customGray-dark gap-2 items-center hover:bg-customOrange-primary/5 rounded-xl transition-all duration-300 border border-transparent hover:border-customOrange-primary/20">
+                        <div
+                            class="text-3xl font-bold bg-gradient-to-r from-customOrange-primary to-customOrange-dark bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">
+                            {{companyProfile.noProject}}
+                        </div>
+                        <div class="text-sm font-medium text-customOrange-primary/80">
+                            {{'project'|translate}}
+                        </div>
+                    </li>
+
+                    <li
+                        class="group flex flex-col p-5 text-customGray-dark gap-2 items-center hover:bg-customOrange-primary/5 rounded-xl transition-all duration-300 border border-transparent hover:border-customOrange-primary/20">
+                        <div
+                            class="text-3xl font-bold bg-gradient-to-r from-customOrange-primary to-customOrange-dark bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">
+                            {{companyProfile.noProduct}}
+                        </div>
+                        <div class="text-sm font-medium text-customOrange-primary/80">
+                            {{'product'|translate}}
+                        </div>
+                    </li>
+                    <li
+                        class="group flex flex-col p-5 text-customGray-dark gap-2 items-center hover:bg-customOrange-primary/5 rounded-xl transition-all duration-300 border border-transparent hover:border-customOrange-primary/20">
+                        <div
+                            class="text-3xl font-bold bg-gradient-to-r from-customOrange-primary to-customOrange-dark bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">
+                            {{companyProfile.views}}
+                        </div>
+                        <div class="text-sm font-medium text-customOrange-primary/80">
+                            {{'views'|translate}}
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="relative group">
+                <div
+                    class="w-52 h-52 bg-white border-2 border-customOrange-primary rounded-2xl flex items-center justify-center overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-customOrange-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        [src]="apiUrl+'Static/company?imageName='+companyProfile.profileImage"
+                        [alt]="companyProfile.companyName" />
+                </div>
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-customOrange-primary to-customOrange-dark rounded-2xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-300 -z-10">
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+    <div class="pt-28">
+        <div class="flex flex-col gap-10">
+            <!-- Section Header -->
+            <div [ngClass]="{'rounded-l-2xl': dir=='rtl', 'rounded-r-2xl': dir=='ltr'}"
+                class="bg-gradient-to-r mt-16 from-customGreen-primary to-customGreen-dark w-fit px-10 py-4 text-clight text-2xl font-extrabold shadow-sm relative group font-cairo tracking-tight border-4 border-customGreen-primary/30">
+                <div
+                    class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-inherit">
+                </div>
+                <span class="relative z-10 flex items-center gap-3">
+                    <i class="fa-solid fa-building-columns text-white text-2xl"></i>
+                    {{'AboutTheCompany'|translate}}
+                </span>
+            </div>
+
+            <!-- Main Description Card -->
+            <div
+                class="bg-white rounded-2xl p-10 shadow-sm border-2 border-customGreen-primary/10 hover:border-customGreen-primary/40 transition-all duration-300 font-cairo relative overflow-hidden">
+                <!-- Decorative gradient bar -->
+                <div
+                    class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-customGreen-primary to-customGreen-dark rounded-t-2xl">
+                </div>
+                <div class="prose prose-lg max-w-none text-customGray-dark leading-relaxed font-cairo">
+                    <p
+                        class="text-justify text-lg font-medium first-letter:font-bold first-letter:text-customGreen-primary first-letter:mr-3 first-letter:float-right">
+                        {{companyProfile.companyDescription}}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="my-10 font-cairo">
+        <!-- Section Header with Icon and Blue Underline -->
+        <div class="mb-2 flex items-center gap-3">
+
+            <h2
+                class="font-extrabold text-2xl text-customBlue-primary tracking-tight border-b-4 border-customBlue-primary pb-1 w-fit">
+                {{'CompanyProducts'|translate}}
+            </h2>
+        </div>
+        <!-- Removed gradient bar, replaced with solid underline on h2 -->
+
+        <div class="py-8">
+            <p-carousel dir="ltr" [value]="companyProfile.products" [numVisible]="3" [numScroll]="3" [circular]="true"
+                [responsiveOptions]="responsiveOptions" [autoplayInterval]="3000">
+                <ng-template let-company pTemplate="item">
+                    <div
+                        class="flex w-96 overflow-hidden flex-col gap-0 m-5 rounded-xl border-2 border-customBlue-primary/10 hover:border-customOrange-primary/40 transition-all duration-300 bg-white group/card relative font-cairo hover:-translate-y-2">
+                        <!-- Product Image with overlay -->
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-110"
+                                [src]="apiUrl+'Static/company?imageName='+company.projectImage" [alt]="company.title" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-customOrange-primary/20 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+                            </div>
+                        </div>
+                        <div
+                            class="p-4 bg-gradient-to-b from-white to-gray-50 group-hover/card:bg-gradient-to-b group-hover/card:from-customOrange-primary/10 group-hover/card:to-customOrange-primary/5 transition-colors duration-300">
+                            <h3
+                                class="text-lg font-bold text-customGray-dark group-hover/card:text-customOrange-primary text-center mb-1 transition-colors duration-300">
+                                {{company.title}}
+                            </h3>
+                            <div *ngIf="company.type || company.shortDescription"
+                                class="text-xs text-customBlue-primary text-center mb-2">
+                                {{ company.type || company.shortDescription }}
+                            </div>
+
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-customOrange-primary to-customBlue-primary rounded-b-xl">
+                        </div>
+                    </div>
+                </ng-template>
+            </p-carousel>
+        </div>
+    </div>
+    <div class="my-10">
+        <h2
+            class="font-extrabold text-2xl text-customBlue-primary tracking-tight border-b-4 border-customBlue-primary pb-1 w-fit">
+            {{'CompanyProjects'|translate}}
+        </h2>
+        <!-- <div class="py-8 leading" [innerHtml]="companyProfile.projectProducDescription">
+
+        </div> -->
+        <div>
+            <quill-view class="font-cairo" [content]="htmlContent" [sanitize]="true" format="html"
+                theme="snow"></quill-view>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2
+        class="font-extrabold text-2xl text-customBlue-primary tracking-tight border-b-4 border-customBlue-primary pb-1 w-fit">
+        {{'company_images'|translate}}
+    </h2>
+    <div class="py-8">
+        <p-carousel dir="ltr" [value]="companyProfile.companyProjects" [numVisible]="3" [numScroll]="3"
+            [circular]="true" [responsiveOptions]="responsiveOptions" [autoplayInterval]="3000">
+            <ng-template let-image pTemplate="item">
+                <div class="flex flex-col max-w-96 h-60 overflow-hidden gap-5 m-5 rounded-lg  g-shadow">
+
+                    <div class="w-full h-64 overflow-hidden rounded-lg">
+
+                        <img class="w-full h-full object-cover" [src]="apiUrl+'Static/company?imageName='+image" />
+                    </div>
+                </div>
+
+            </ng-template>
+
+        </p-carousel>
+    </div>
+</div>

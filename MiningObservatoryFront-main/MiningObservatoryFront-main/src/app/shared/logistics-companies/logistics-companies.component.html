@@ -1,0 +1,14 @@
+@if(isAllowedToEdit){
+<div class="flex container justify-between">
+    <div>
+    </div>
+    <button class="c-btn bg-customOrange-light rounded-full text-clight"
+        [routerLink]="['portal','logistics-management']">
+        <i class="fa-solid fa-pen text-customGreen-dark"></i>
+    </button>
+</div>
+}
+<div>
+    <app-metric-general-ui [showDetailsBtn]="showDetailsBtn" [mainPageLink]="'/facilities'"
+        [staticId]="'LogisticsCompaniesSectionId'"></app-metric-general-ui>
+</div>

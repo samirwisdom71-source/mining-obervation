@@ -1,0 +1,59 @@
+@model IReadOnlyList<MiningObservatory.Web.ViewModels.Public.AttachmentViewModel>
+@if (Model?.Count > 0)
+{
+    <section class="py-3">
+        <div class="container">
+            <h2 class="h5 fw-bold text-primary mb-3">@(ViewData["AttachmentsTitle"] ?? "المرفقات")</h2>
+            <ul class="list-group">
+                @foreach (var file in Model)
+                {
+                    <li class="list-group-item">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                        <div class="flex-grow-1">
+                            <strong>@file.FileName</strong>
+                            @if (!string.IsNullOrWhiteSpace(file.Description))
+                            {
+                                <div class="small text-muted">@file.Description</div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(file.StatusLabel))
+                            {
+                                <div class="small text-warning">@file.StatusLabel</div>
+                            }
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            @if (file.IsPdf && !string.IsNullOrWhiteSpace(file.ViewerUrl))
+                            {
+                                <a href="@file.ViewerUrl" class="btn btn-sm btn-primary" target="_blank" rel="noopener">
+                                    @(ViewData["ViewPdfLabel"] ?? "View PDF")
+                                </a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(file.OpenUrl))
+                            {
+                                <a href="@file.OpenUrl" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener">
+                                    @(ViewData["OpenLabel"] ?? "Open")
+                                </a>
+                            }
+                        @if (!string.IsNullOrWhiteSpace(file.DownloadUrl))
+                        {
+                            <a href="@file.DownloadUrl" class="btn btn-sm btn-outline-primary" download>
+                                @(ViewData["DownloadLabel"] ?? "تحميل")
+                            </a>
+                        }
+                        </div>
+                        </div>
+                        @if (file.IsPdf && !string.IsNullOrWhiteSpace(file.ViewerUrl))
+                        {
+                            <div class="ratio ratio-16x9 mt-3 fmo-pdf-viewer">
+                                <iframe src="@file.ViewerUrl" title="@file.FileName" loading="lazy"></iframe>
+                            </div>
+                        }
+                        else if (file.IsImage && !string.IsNullOrWhiteSpace(file.OpenUrl))
+                        {
+                            <img src="@file.OpenUrl" alt="@file.FileName" class="img-fluid rounded mt-3" loading="lazy" />
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}

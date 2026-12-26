@@ -1,0 +1,8 @@
+@page "/portal/minerals-management"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inject NavigationManager Nav
+
+@code {
+    protected override void OnInitialized() =>
+        Nav.NavigateTo("/portal/minerals-header-management", replace: true);
+}

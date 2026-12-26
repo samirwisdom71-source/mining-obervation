@@ -1,0 +1,18 @@
+<button type="button" class="portal-action-icon @VariantClass" title="@Title" aria-label="@Title" @onclick="OnClick">
+    <i class="@Icon" aria-hidden="true"></i>
+</button>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = null!;
+    [Parameter, EditorRequired] public EventCallback OnClick { get; set; }
+    [Parameter] public string Icon { get; set; } = "fa-solid fa-trash";
+    [Parameter] public GridActionVariant Variant { get; set; } = GridActionVariant.Danger;
+
+    private string VariantClass => Variant switch
+    {
+        GridActionVariant.Primary => "portal-action-icon-primary",
+        GridActionVariant.Warning => "portal-action-icon-warning",
+        GridActionVariant.Success => "portal-action-icon-success",
+        _ => "portal-action-icon-danger"
+    };
+}

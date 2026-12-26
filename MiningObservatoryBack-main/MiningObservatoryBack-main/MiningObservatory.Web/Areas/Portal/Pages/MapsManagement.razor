@@ -1,0 +1,56 @@
+@page "/portal/maps-management"
+@page "/portal/maps-management/{Id:int}"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@inject IPortalMapsAdminService MapsAdmin
+@inject NavigationManager Nav
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "خريطة منطقة" : "Area map")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<h1 class="h4 mb-3">@(_editId > 0 ? (IsRtl ? "تعديل خريطة" : "Edit map") : (IsRtl ? "خريطة جديدة" : "New map"))</h1>
+
+@if (!_loading)
+{
+    <MapEditor Model="_model" IsRtl="IsRtl" IsSaving="_saving" ApiBaseUrl="@_apiBase"
+               CancelHref="/portal/maps-management-list" OnSave="SaveAsync" />
+}
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private PortalMapEditModel _model = new();
+    private bool _loading = true;
+    private bool _saving;
+    private int _editId;
+    private string _apiBase = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _apiBase = AppSettings.Value.ApiUrl ?? "";
+        _editId = Id ?? 0;
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"),
+            (IsRtl ? "الخرائط" : "Maps", "/portal/maps-management-list"),
+            (_editId > 0 ? (IsRtl ? "تعديل" : "Edit") : (IsRtl ? "إضافة" : "Add"), null)!);
+        if (_editId > 0)
+        {
+            try { _model = await MapsAdmin.LoadEditModelAsync(_editId); }
+            catch (Exception ex) { NotifyError(ex); }
+        }
+        _loading = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        try
+        {
+            var id = await MapsAdmin.SaveAsync(_model);
+            Toasts.Success(IsRtl ? "تم الحفظ" : "Saved");
+            Nav.NavigateTo($"/portal/maps-management/{id}", replace: true);
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _saving = false; }
+    }
+}

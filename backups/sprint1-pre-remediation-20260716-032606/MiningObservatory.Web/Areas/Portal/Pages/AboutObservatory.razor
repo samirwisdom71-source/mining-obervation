@@ -1,0 +1,14 @@
+@page "/portal/about-observatory"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+
+<PageTitle>@(IsRtl ? "عن المرصد" : "About observatory")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "عن المرصد" : "About the observatory")</h1>
+<p class="text-muted small mb-3">@(IsRtl ? "محتوى نصي للقسم — يُخزَّن كبيانات قسم Metric." : "Section content stored via section metric API.")</p>
+<SectionMetricEditor StaticId="@PortalStaticIds.AboutObservatory" IsRtl="IsRtl" />
+
+@code {
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "عن المرصد" : "About", null)!);
+}

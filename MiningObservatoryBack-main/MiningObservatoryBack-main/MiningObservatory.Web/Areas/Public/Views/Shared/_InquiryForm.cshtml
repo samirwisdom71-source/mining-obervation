@@ -1,0 +1,34 @@
+@model MiningObservatory.Web.ViewModels.Public.RecommendationFormViewModel
+@{
+    var isRtl = ViewData["IsRtl"] as bool? ?? true;
+}
+<section class="fmo-inquiry py-5 bg-light" id="inquiry">
+    <div class="container" style="max-width: 560px;">
+        <h2 class="h4 fw-bold text-primary mb-3">@(isRtl ? "استفسار / توصية" : "Inquiry / recommendation")</h2>
+        @if (TempData["InquirySuccess"] as bool? == true)
+        {
+            <div class="alert alert-success">@(isRtl ? "تم إرسال رسالتك بنجاح." : "Your message was sent successfully.")</div>
+        }
+        <form asp-area="Public" asp-controller="Inquiry" asp-action="Submit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">@(isRtl ? "العنوان" : "Title")</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">@(isRtl ? "البريد الإلكتروني" : "Email")</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">@(isRtl ? "الوصف" : "Description")</label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <button type="submit" class="c-btn w-100">@(isRtl ? "إرسال" : "Send")</button>
+        </form>
+    </div>
+</section>

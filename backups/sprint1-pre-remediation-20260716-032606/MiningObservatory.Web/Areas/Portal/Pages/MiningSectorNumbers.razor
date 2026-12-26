@@ -1,0 +1,13 @@
+@page "/portal/mining-sector-numbers"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+
+<PageTitle>@(IsRtl ? "أرقام قطاع التعدين" : "Mining sector numbers")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "أرقام قطاع التعدين (الرئيسية)" : "Mining sector numbers (home)")</h1>
+<NumberSectionEditor StaticId="@PortalStaticIds.MiningSectorWorkforceHome" IsRtl="IsRtl" />
+
+@code {
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "أرقام القطاع" : "Sector numbers", null)!);
+}

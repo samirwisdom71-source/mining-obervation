@@ -1,0 +1,28 @@
+@model StudyDetailsViewModel
+<partial name="_DetailHero" model="Model.Hero" />
+<article class="container py-4 fmo-study-detail">
+    @if (!string.IsNullOrWhiteSpace(Model.CategoryName))
+    {
+        <p class="text-muted small mb-2">@(Model.IsRtl ? "التصنيف:" : "Category:") @Model.CategoryName</p>
+    }
+    @if (Model.Hero.PublishedDate.HasValue)
+    {
+        <p class="text-muted small mb-3">@(Model.IsRtl ? "تاريخ النشر:" : "Publish date:") @Model.Hero.PublishedDate.Value.ToString("yyyy-MM-dd")</p>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.Body))
+    {
+        <section class="mb-4">
+            <h2 class="h4 fmo-blue-heading mb-3">@(Model.IsRtl ? "نظرة عامة على الدراسة" : "Study overview")</h2>
+            <div class="study-body" dir="@(Model.IsRtl ? "rtl" : "ltr")">@Html.Raw(Model.Body)</div>
+        </section>
+    }
+</article>
+@{
+    ViewData["AttachmentsTitle"] = Model.IsRtl ? "مرفقات الدراسة" : "Study attachments";
+    ViewData["DownloadLabel"] = Model.IsRtl ? "تحميل" : "Download";
+    ViewData["OpenLabel"] = Model.IsRtl ? "فتح" : "Open";
+    ViewData["ViewPdfLabel"] = Model.IsRtl ? "عرض PDF" : "View PDF";
+}
+<partial name="_Attachments" model="Model.Attachments" />
+<p class="container pb-4"><a asp-action="Index" class="btn btn-link">@(Model.IsRtl ? "← العودة للدراسات" : "← Back to studies")</a></p>

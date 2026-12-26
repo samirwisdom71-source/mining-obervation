@@ -1,0 +1,167 @@
+<div class="p-4">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-bold text-gray-800">{{ accountId ? ('editAccountDashboard' | translate) :
+            ('createAccountDashboard' | translate) }}</h2>
+        <button (click)="closeDialog()" class="p-2 hover:bg-gray-100 rounded-full">
+            <i class="fa-solid fa-times"></i>
+        </button>
+    </div>
+
+    @if(isError && errorMessage?.length){
+    <div class="mb-4 space-y-2">
+        @for (msg of errorMessage; track msg.detail) {
+        <p-message [severity]="msg.severity" [text]="msg.detail" />
+        }
+    </div>
+    }
+
+    <form [formGroup]="signUpForm" (submit)="onSubmit()">
+        <div class="space-y-4">
+            <!-- Name Field -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    {{'name' | translate}}
+                </label>
+                <input type="text" autocomplete="off" formControlName="name"
+                    class="w-full px-3 py-2 border rounded-lg focus:ring-customOrange-primary focus:border-customOrange-primary"
+                    placeholder="{{'name' | translate}}" />
+                @if((signUpForm.get('name').touched &&
+                signUpForm.get('name').invalid)||(isSubmitted&&signUpForm.get('name').invalid)){
+                <span class="text-sm text-red-500">
+                    {{'nameRequired' | translate}}
+                </span>
+                }
+            </div>
+
+            <!-- Email Field -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    {{'email' | translate}}
+                </label>
+                <input type="email" autocomplete="off" formControlName="email"
+                    class="w-full px-3 py-2 border rounded-lg focus:ring-customOrange-primary focus:border-customOrange-primary"
+                    placeholder="{{'email' | translate}}" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" />
+                @if(signUpForm.get('email')?.errors?.['email'] && (signUpForm.get('email')?.touched || isSubmitted)){
+                <span class="text-sm text-red-500">
+                    {{'invalidEmail' | translate}}
+                </span>
+                }
+            </div>
+
+            <!-- Password Field -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    {{'password' | translate}}
+                </label>
+                <div class="relative">
+                    <input autocomplete="off" [type]="isPassword ? 'password' : 'text'" formControlName="password"
+                        class="w-full px-3 py-2 border rounded-lg focus:ring-customOrange-primary focus:border-customOrange-primary pl-10" />
+                    <button type="button" (click)="toggolePassword()"
+                        class="absolute inset-y-0 left-0 pl-3 flex items-center">
+                        <i class="fa-regular" [class]="isPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                <ul class="list-disc list-inside">
+                    <li [class.text-green-500]="hasMinLength" [class.text-red-500]="!hasMinLength">
+                        يجب أن تحتوي على ٨ أحرف على الأقل
+                    </li>
+                    <li [class.text-green-500]="hasUpperCase" [class.text-red-500]="!hasUpperCase">
+                        يجب أن تحتوي على حرف كبير واحد على الأقل
+                    </li>
+                    <li [class.text-green-500]="hasLowerCase" [class.text-red-500]="!hasLowerCase">
+                        يجب أن تحتوي على حرف صغير واحد على الأقل
+                    </li>
+                    <li [class.text-green-500]="hasNumber" [class.text-red-500]="!hasNumber">
+                        يجب أن تحتوي على رقم واحد على الأقل
+                    </li>
+                    <li [class.text-green-500]="hasSpecialChar" [class.text-red-500]="!hasSpecialChar">
+                        يجب أن تحتوي على رمز خاص واحد على الأقل (!#$%^&amp;*)
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    {{'confirmPassword' | translate}}
+                </label>
+                <div class="relative">
+                    <input autocomplete="off" [type]="isConfirmPassword ? 'password' : 'text'"
+                        formControlName="confirmPassword"
+                        class="w-full px-3 py-2 border rounded-lg focus:ring-customOrange-primary focus:border-customOrange-primary pl-10" />
+                    <button type="button" (click)="toggoleConfirmPassword()"
+                        class="absolute inset-y-0 left-0 pl-3 flex items-center">
+                        <i class="fa-regular" [class]="isConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                    </button>
+                </div>
+            </div>
+            @if(signUpForm.errors?.['mismatch'] && isSubmitted){
+            <span class="text-sm text-red-500">
+                كلمتا المرور غير متطابقتين
+            </span>
+            }
+
+
+            <!-- Role Selection -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    {{'accountType' | translate}}
+                </label>
+                <select formControlName="role"
+                    class="w-full px-3 py-2 border rounded-lg focus:ring-customOrange-primary focus:border-customOrange-primary">
+                    <option value="">{{'select' | translate}}</option>
+                    <option value="Company">شركة</option>
+                    <option value="DataEntry">مدخل بيانات</option>
+                    <option value="AccountManager">مدير حسابات</option>
+                </select>
+                @if((signUpForm.get('role').touched &&
+                signUpForm.get('role').invalid)||(isSubmitted&&signUpForm.get('role').invalid)){
+                <span class="text-sm text-red-500">
+                    يرجي إختيار صلاحية
+                </span>
+                }
+            </div>
+
+            <!-- Company Logo Upload (only if role is Company) -->
+            @if(signUpForm.get('role')?.value === 'Company'){
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">
+                    شعار الشركة
+                    <span class="text-red-500">*</span>
+                </label>
+
+                <!-- Image Preview with Remove Button -->
+                <div *ngIf="previewImage" class="mb-4 relative group">
+                    <img [src]="previewImage" alt="Company Logo Preview"
+                        class="max-h-40 w-auto rounded-lg border border-gray-200">
+                    <button type="button" (click)="removeImage()"
+                        class="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                        <i class="fa-solid fa-times"></i>
+                    </button>
+                </div>
+
+                <p-fileUpload #fileUpload mode="basic" name="CompanyLogo" accept="image/*" maxFileSize="10000000"
+                    (onSelect)="onSelectedFiles($event)" (onClear)="onClear(fileUpload)" chooseLabel="اختر ملف">
+                </p-fileUpload>
+
+                @if(isSubmitted && !files.length){
+                <span class="text-sm text-red-500 mt-1 block">
+                    يرجى تحميل شعار الشركة
+                </span>
+                }
+            </div>
+            }
+
+            <!-- Submit Button -->
+            <div class="flex justify-end gap-2 mt-6">
+                <p-button label="{{'cancel'|translate}}" severity="secondary" (onClick)="closeDialog()" />
+                <p-button type="submit" label="{{'signUp' | translate}}"
+                    styleClass="bg-customOrange-primary text-white" />
+            </div>
+        </div>
+    </form>
+</div>

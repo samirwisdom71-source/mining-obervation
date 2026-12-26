@@ -1,0 +1,24 @@
+<tr class="portal-section-row">
+    <th scope="row">
+        @if (!string.IsNullOrEmpty(Href))
+        {
+            <a href="@Href" class="portal-section-link">
+                <PortalLinkArrow />
+                <span>@Label</span>
+            </a>
+        }
+        else
+        {
+            <div class="portal-section-link">
+                <PortalLinkArrow />
+                <span>@Label</span>
+            </div>
+        }
+    </th>
+    <td></td>
+</tr>
+
+@code {
+    [Parameter] public string Label { get; set; } = string.Empty;
+    [Parameter] public string? Href { get; set; }
+}

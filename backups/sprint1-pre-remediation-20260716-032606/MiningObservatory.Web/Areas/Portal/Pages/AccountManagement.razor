@@ -1,0 +1,331 @@
+@page "/portal/account-management"
+@attribute [Authorize(Policy = AuthPolicies.AccountManagement)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@implements IAsyncDisposable
+@using MiningObservatory.BLL.DTOs.Auth
+@using MiningObservatory.DAL.Identity.Models
+@using MiningObservatory.DAL.Identity.Services
+@inject IAuthService Auth
+@inject IModalService Modal
+
+<PageTitle>@(IsRtl ? "إدارة الحسابات" : "Account management")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<div class="portal-page-shell portal-accounts-page">
+    <div class="portal-page-title mb-4">@(IsRtl ? "إدارة الحسابات" : "Account management")</div>
+
+    @if (_roleCards.Count > 0)
+    {
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-3 mb-4">
+            @foreach (var role in _roleCards)
+            {
+                <div class="col">
+                    <div class="portal-account-role-card h-100">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <div class="portal-account-role-card__label">@(IsRtl ? role.NameAr : role.NameEn)</div>
+                                <div class="portal-account-role-card__count">@role.Count</div>
+                            </div>
+                            <span class="portal-account-role-card__icon" aria-hidden="true">
+                                <i class="bi @GetRoleIcon(role.NameEn)"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <SearchFilterToolbar @bind-SearchText="_search" SearchLabel="@(IsRtl ? "بحث" : "Search")" OnSearchRequested="ApplyClientFilter" />
+
+    <div class="portal-card overflow-hidden mt-3">
+        @if (_loading)
+        {
+            <div class="p-4 text-center text-muted"><span class="spinner-border spinner-border-sm"></span></div>
+        }
+        else if (_filteredRows.Count == 0)
+        {
+            <EmptyState Title="@(IsRtl ? "لا توجد حسابات" : "No accounts")" />
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover portal-datagrid portal-accounts-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>@(IsRtl ? "البريد" : "Email")</th>
+                            <th>@(IsRtl ? "الأدوار" : "Roles")</th>
+                            <th>@(IsRtl ? "تاريخ الانضمام" : "Date joined")</th>
+                            <th>@(IsRtl ? "البريد مؤكد" : "Email confirmed")</th>
+                            <th>@(IsRtl ? "الحالة" : "Status")</th>
+                            <th class="text-end">@(IsRtl ? "الإجراءات" : "Actions")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in _filteredRows)
+                        {
+                            <tr>
+                                <td class="portal-accounts-table__email">@row.Email</td>
+                                <td>
+                                    <div class="portal-accounts-role-badges">
+                                        @foreach (var role in row.RoleList)
+                                        {
+                                            <span class="badge rounded-pill portal-accounts-role-badge">@role</span>
+                                        }
+                                    </div>
+                                </td>
+                                <td>@(row.Created?.ToString("dd/MM/yyyy") ?? "—")</td>
+                                <td>
+                                    <span class="badge rounded-pill @(row.EmailConfirmed ? "portal-badge-success" : "portal-badge-danger")">
+                                        @(row.EmailConfirmed ? (IsRtl ? "نعم" : "Yes") : (IsRtl ? "لا" : "No"))
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill @(row.Banned ? "portal-badge-danger" : "portal-badge-success")">
+                                        @(row.Banned ? (IsRtl ? "محظور" : "Banned") : (IsRtl ? "فعال" : "Active"))
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <div class="portal-row-actions">
+                                        <GridIconButton Title="@(row.Banned ? (IsRtl ? "إلغاء الحظر" : "Unban account") : (IsRtl ? "حظر الحساب" : "Ban account"))"
+                                                        Icon="@(row.Banned ? "fa-solid fa-play" : "fa-solid fa-ban")"
+                                                        Variant="@(row.Banned ? GridActionVariant.Success : GridActionVariant.Warning)"
+                                                        OnClick="@(() => ConfirmBanAsync(row))" />
+                                        <GridIconButton Title="@(IsRtl ? "تغيير كلمة المرور" : "Reset password")"
+                                                        Icon="fa-solid fa-key"
+                                                        Variant="@GridActionVariant.Primary"
+                                                        OnClick="@(() => OpenResetDialog(row.UserId))" />
+                                        <GridIconButton Title="@(IsRtl ? "حذف الحساب" : "Delete account")"
+                                                        OnClick="@(() => DeleteAsync(row.UserId))" />
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (_total > 0)
+            {
+                <div class="p-3 border-top">
+                    <AdminDataPager Page="_page" PageSize="_pageSize" TotalCount="_total" OnPageChanged="OnPageChanged" IsRtl="IsRtl" />
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@if (_resetUserId is not null)
+{
+    <div class="modal show d-block" tabindex="-1" style="background: rgba(0,0,0,.45);">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@(IsRtl ? "إعادة تعيين كلمة المرور" : "Reset password")</h5>
+                    <button type="button" class="btn-close" @onclick="CloseResetDialog"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">@(IsRtl ? "كلمة المرور الجديدة" : "New password")</label>
+                        <div class="input-group">
+                            <input type="@(_showNewPassword ? "text" : "password")" class="form-control" @bind="_newPassword" autocomplete="new-password" />
+                            <button type="button" class="btn btn-outline-secondary"
+                                    aria-label="@(IsRtl ? "إظهار كلمة المرور" : "Show password")"
+                                    aria-pressed="@(_showNewPassword ? "true" : "false")"
+                                    @onclick="() => _showNewPassword = !_showNewPassword">
+                                <i class="fa-regular @(_showNewPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">@(IsRtl ? "تأكيد كلمة المرور" : "Confirm password")</label>
+                        <div class="input-group">
+                            <input type="@(_showConfirmPassword ? "text" : "password")" class="form-control" @bind="_confirmPassword" autocomplete="new-password" />
+                            <button type="button" class="btn btn-outline-secondary"
+                                    aria-label="@(IsRtl ? "إظهار تأكيد كلمة المرور" : "Show confirm password")"
+                                    aria-pressed="@(_showConfirmPassword ? "true" : "false")"
+                                    @onclick="() => _showConfirmPassword = !_showConfirmPassword">
+                                <i class="fa-regular @(_showConfirmPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                            </button>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(_resetError))
+                    {
+                        <div class="alert alert-danger py-2">@_resetError</div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseResetDialog">@(IsRtl ? "إلغاء" : "Cancel")</button>
+                    <button type="button" class="btn btn-primary" @onclick="SubmitResetAsync">@(IsRtl ? "حفظ" : "Save")</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private sealed record AccountRow(string UserId, string Email, string Roles, IReadOnlyList<string> RoleList, bool Banned, bool EmailConfirmed, DateTime? Created);
+
+    private bool _loading = true;
+    private int _page = 1;
+    private const int _pageSize = 10;
+    private int _total;
+    private string _search = "";
+    private List<AccountRow> _rows = [];
+    private List<AccountRow> _filteredRows = [];
+    private List<RoleCountDto> _roleCards = [];
+
+    private string? _resetUserId;
+    private string _newPassword = "";
+    private string _confirmPassword = "";
+    private bool _showNewPassword;
+    private bool _showConfirmPassword;
+    private string? _resetError;
+    private readonly SemaphoreSlim _loadGate = new(1, 1);
+
+    protected override async Task OnInitializedAsync()
+    {
+        SetBreadcrumbs((IsRtl ? "الحسابات" : "Accounts", null)!);
+        await LoadAsync();
+    }
+
+    private static string GetRoleIcon(string? roleNameEn) => roleNameEn?.ToLowerInvariant() switch
+    {
+        "admin" => "bi-shield-lock",
+        "dataentry" or "data entry" => "bi-pencil-square",
+        "accountmanager" or "account manager" => "bi-person-gear",
+        "company" => "bi-building",
+        _ => "bi-person-badge"
+    };
+
+    private async Task LoadAsync()
+    {
+        await _loadGate.WaitAsync();
+        _loading = true;
+        try
+        {
+            var roleCards = await Auth.GetUserCountsByRoleAsync();
+            var paged = await Auth.GetUsersWithRolesPagedAsync(_page, _pageSize);
+            _roleCards = roleCards.ToList();
+            _total = paged.TotalRecords;
+            _rows = paged.data.Select(u =>
+            {
+                var roles = u.Roles ?? [];
+                return new AccountRow(
+                    u.UserId,
+                    u.Email ?? "—",
+                    string.Join(", ", roles),
+                    roles.ToList(),
+                    u.Status,
+                    u.IsEmailConfirmed,
+                    u.CreateAt);
+            }).ToList();
+            ApplyClientFilter();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally
+        {
+            _loading = false;
+            _loadGate.Release();
+        }
+    }
+
+    private void ApplyClientFilter()
+    {
+        if (string.IsNullOrWhiteSpace(_search))
+        {
+            _filteredRows = _rows;
+            return;
+        }
+        var q = _search.Trim();
+        _filteredRows = _rows.Where(r =>
+            r.Email.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+            r.Roles.Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
+
+    private async Task OnPageChanged(int page) { _page = page; await LoadAsync(); }
+
+    private async Task ConfirmBanAsync(AccountRow row)
+    {
+        var ok = await Modal.ConfirmAsync(new ConfirmDialogOptions
+        {
+            Title = IsRtl ? "تأكيد" : "Confirm",
+            Message = row.Banned
+                ? (IsRtl ? "إلغاء حظر هذا الحساب؟" : "Unban this account?")
+                : (IsRtl ? "حظر هذا الحساب؟" : "Ban this account?"),
+            ConfirmText = IsRtl ? "نعم" : "Yes",
+            CancelText = IsRtl ? "إلغاء" : "Cancel"
+        });
+        if (!ok) return;
+        try
+        {
+            await Auth.BanUser(row.UserId, !row.Banned);
+            Toasts.Success(IsRtl ? "تم التحديث" : "Updated");
+            await LoadAsync();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+    }
+
+    private void OpenResetDialog(string userId)
+    {
+        _resetUserId = userId;
+        _newPassword = "";
+        _confirmPassword = "";
+        _showNewPassword = false;
+        _showConfirmPassword = false;
+        _resetError = null;
+    }
+
+    private void CloseResetDialog() => _resetUserId = null;
+
+    private async Task SubmitResetAsync()
+    {
+        _resetError = null;
+        if (string.IsNullOrWhiteSpace(_newPassword) || _newPassword.Length < 6)
+        {
+            _resetError = IsRtl ? "كلمة المرور قصيرة جداً" : "Password is too short";
+            return;
+        }
+        if (_newPassword != _confirmPassword)
+        {
+            _resetError = IsRtl ? "كلمتا المرور غير متطابقتين" : "Passwords do not match";
+            return;
+        }
+        try
+        {
+            await Auth.AdminResetPassword(new AdminResetPasswordModel
+            {
+                AccountId = _resetUserId!,
+                Password = _newPassword
+            });
+            Toasts.Success(IsRtl ? "تم تغيير كلمة المرور" : "Password updated");
+            CloseResetDialog();
+        }
+        catch (Exception ex) { _resetError = ex.Message; }
+    }
+
+    private async Task DeleteAsync(string userId)
+    {
+        var ok = await Modal.ConfirmAsync(new ConfirmDialogOptions
+        {
+            Title = IsRtl ? "تأكيد الحذف" : "Confirm delete",
+            Message = IsRtl ? "حذف الحساب نهائياً؟" : "Delete this account?",
+            ConfirmText = IsRtl ? "حذف" : "Delete",
+            CancelText = IsRtl ? "إلغاء" : "Cancel"
+        });
+        if (!ok) return;
+        try
+        {
+            await Auth.SoftDeleteUserAsync(userId);
+            Toasts.Success(IsRtl ? "تم الحذف" : "Deleted");
+            await LoadAsync();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        _loadGate.Dispose();
+        return ValueTask.CompletedTask;
+    }
+}

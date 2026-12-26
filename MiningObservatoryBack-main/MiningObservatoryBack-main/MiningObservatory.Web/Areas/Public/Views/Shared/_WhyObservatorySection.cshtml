@@ -1,0 +1,44 @@
+@model MiningObservatory.Web.ViewModels.Public.AboutObservatoryViewModel
+@{
+    var isRtl = ViewData["IsRtl"] as bool? ?? false;
+    var alt = string.IsNullOrWhiteSpace(Model?.AltText)
+        ? (isRtl ? "عن مرصد الفجيرة التعديني" : "About Fujairah Mining Observatory")
+        : Model!.AltText;
+}
+<section class="fmo-why-observatory fmo-section-gap animate-on-scroll" aria-labelledby="why-observatory-heading">
+    <div class="container pt-4">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6">
+                <h2 id="why-observatory-heading" class="fmo-why-title">@(Model?.Heading)</h2>
+
+                <div class="fmo-why-block mt-4">
+                    <span class="fmo-green-pill fmo-why-pill">@(Model?.MiningSectorTitle)</span>
+                    <p class="fmo-why-text mt-3 mb-0">@(Model?.MiningSectorText)</p>
+                </div>
+
+                <div class="fmo-why-block mt-4 mt-lg-5">
+                    <span class="fmo-green-pill fmo-why-pill fmo-why-pill--rounded">@(Model?.FnrcTitle)</span>
+                    <p class="fmo-why-text mt-3 mb-0">@(Model?.FnrcText)</p>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-md-block text-center">
+                @if (!string.IsNullOrWhiteSpace(Model?.ImageSrc))
+                {
+                    <img src="@Model.ImageSrc"
+                         alt="@alt"
+                         class="fmo-why-illustration img-fluid"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='/images/home-research-illustration.svg';" />
+                    @if (Model.RequiresOfficialAsset)
+                    {
+                        <p class="small text-muted mt-2 mb-0" role="note">
+                            @(isRtl
+                                ? "تنبيه محتوى: بانتظار صورة معتمدة من مؤسسة الفجيرة للموارد الطبيعية."
+                                : "Content notice: pending an FNRC-approved Fujairah photograph.")
+                        </p>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>

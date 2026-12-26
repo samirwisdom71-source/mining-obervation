@@ -1,0 +1,98 @@
+@page "/portal/business-content"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@using MiningObservatory.DAL.Entities
+@inject ISiteContentService SiteContent
+
+<PageTitle>@(IsRtl ? "محتوى قطاع الأعمال" : "Business content")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "محتوى قطاع الأعمال العام" : "Public business sector content")</h1>
+<p class="text-muted small mb-3">
+    @(IsRtl
+        ? "أدخل فقط نصوصاً معتمدة من دائرة التعدين. اترك الحقول فارغة لإخفاء القسم عن الجمهور."
+        : "Enter only Mining Department–approved text. Leave fields empty to hide the section publicly.")
+</p>
+
+@if (_loading)
+{
+    <div class="spinner-border spinner-border-sm"></div>
+}
+else
+{
+    <div class="portal-card p-3 mb-3">
+        <h2 class="h6">@(IsRtl ? "عنوان «لماذا الاستثمار»" : "Why-invest title")</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">AR</label>
+                <input class="form-control" @bind="_title.LabelAr" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">EN</label>
+                <input class="form-control" dir="ltr" @bind="_title.LabelEn" />
+            </div>
+        </div>
+    </div>
+
+    @for (var i = 0; i < _bullets.Count; i++)
+    {
+        var b = _bullets[i];
+        <div class="portal-card p-3 mb-2">
+            <h2 class="h6">@(IsRtl ? $"نقطة {i + 1}" : $"Bullet {i + 1}")</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">AR</label>
+                    <input class="form-control" @bind="b.LabelAr" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">EN</label>
+                    <input class="form-control" dir="ltr" @bind="b.LabelEn" />
+                </div>
+            </div>
+        </div>
+    }
+
+    <button type="button" class="btn btn-primary" disabled="@_saving" @onclick="SaveAsync">
+        @(IsRtl ? "حفظ" : "Save")
+    </button>
+}
+
+@code {
+    private UiLabelSetting _title = new() { Key = "business-why-invest-title" };
+    private List<UiLabelSetting> _bullets = [];
+    private bool _loading = true;
+    private bool _saving;
+
+    protected override async Task OnInitializedAsync()
+    {
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "قطاع الأعمال" : "Business content", null)!);
+        _title = await SiteContent.GetUiLabelEntityAsync("business-why-invest-title") ?? _title;
+        _bullets = [];
+        for (var i = 1; i <= 5; i++)
+        {
+            var key = $"business-why-invest-{i}";
+            _bullets.Add(await SiteContent.GetUiLabelEntityAsync(key) ?? new UiLabelSetting { Key = key });
+        }
+        _loading = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        Loading.Show();
+        try
+        {
+            await SiteContent.SaveUiLabelAsync(_title);
+            foreach (var b in _bullets)
+                await SiteContent.SaveUiLabelAsync(b);
+            Toasts.Success(IsRtl ? "تم الحفظ" : "Saved");
+        }
+        catch (Exception ex)
+        {
+            Toasts.Error(ex.Message);
+        }
+        finally
+        {
+            _saving = false;
+            Loading.Hide();
+        }
+    }
+}

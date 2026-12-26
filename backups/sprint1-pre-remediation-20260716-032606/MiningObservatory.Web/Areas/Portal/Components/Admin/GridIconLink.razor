@@ -1,0 +1,18 @@
+<a class="portal-action-icon @VariantClass" href="@Href" title="@Title" aria-label="@Title">
+    <i class="@Icon" aria-hidden="true"></i>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public string Href { get; set; } = null!;
+    [Parameter, EditorRequired] public string Title { get; set; } = null!;
+    [Parameter] public string Icon { get; set; } = "fa-solid fa-pen-to-square";
+    [Parameter] public GridActionVariant Variant { get; set; } = GridActionVariant.Primary;
+
+    private string VariantClass => Variant switch
+    {
+        GridActionVariant.Danger => "portal-action-icon-danger",
+        GridActionVariant.Warning => "portal-action-icon-warning",
+        GridActionVariant.Success => "portal-action-icon-success",
+        _ => "portal-action-icon-primary"
+    };
+}

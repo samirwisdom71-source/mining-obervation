@@ -1,0 +1,22 @@
+@using Microsoft.AspNetCore.Components.Routing
+
+<NavLink href="@Href" class="@CssClass" ActiveClass="active" Match="@_match" title="@Title" data-portal-nav="true">
+    @ChildContent
+</NavLink>
+
+@code {
+    [Parameter, EditorRequired] public string Href { get; set; } = "";
+    [Parameter] public string CssClass { get; set; } = "portal-nav-link";
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private NavLinkMatch _match;
+
+    protected override void OnParametersSet()
+    {
+        _match = Href.Equals("/portal/dashboard", StringComparison.OrdinalIgnoreCase)
+            || Href.Equals("/portal", StringComparison.OrdinalIgnoreCase)
+            ? NavLinkMatch.All
+            : NavLinkMatch.Prefix;
+    }
+}

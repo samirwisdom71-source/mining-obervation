@@ -1,0 +1,24 @@
+@model IReadOnlyList<MiningObservatory.Web.ViewModels.Public.FacilityMapMarkerViewModel>
+@using System.Text.Json
+@{
+    var isRtl = ViewData["IsRtl"] as bool? ?? false;
+    var markersJson = JsonSerializer.Serialize(
+        Model ?? Array.Empty<MiningObservatory.Web.ViewModels.Public.FacilityMapMarkerViewModel>(),
+        new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+}
+<section class="fmo-facilities-geo py-5" aria-labelledby="facilities-geo-heading">
+    <div class="container">
+        <div class="d-flex flex-column gap-4 mb-4">
+            <h2 id="facilities-geo-heading" class="fmo-section-title mb-0">
+                @(isRtl ? "التوزيع الجغرافي للمنشآت التعدينية" : "Geographical distribution of mining facilities")
+            </h2>
+            <p class="fmo-section-lead mb-0">
+                @(isRtl
+                    ? "تدعم مؤسسة الفجيرة للموارد الطبيعية الاستثمارات في القطاع من خلال توجيه عمليات التعدين بطرق مستدامة بيئيًا واستخدام نظم المعلومات الجغرافية (GIS) لمتابعة وتخطيط العمليات الجغرافية الدقيقة، بما يساعد على تحديد المواقع والتضاريس بدقة عالية، مما يزيد من فعالية وشفافية المشاريع التعدينية في المنطقة."
+                    : "Fujairah Natural Resources Corporation supports sector investments through sustainable mining practices and GIS to plan and monitor geographic operations with high precision.")
+            </p>
+        </div>
+        <div id="facilities-leaflet-map" class="fmo-facilities-map rounded-3" role="region" aria-label="@(isRtl ? "خريطة المنشآت" : "Facilities map")"></div>
+        <script type="application/json" id="facilities-map-markers-data">@Html.Raw(markersJson)</script>
+    </div>
+</section>

@@ -1,0 +1,40 @@
+
+# Playwright browsers
+.pw-browsers/
+**/.pw-browsers/
+playwright-report/
+test-results/
+
+# Build files
+bin/
+obj/
+.vs/
+node_modules/
+
+# Environment files
+.env
+.env.local
+
+.pw-browsers/
+node_modules/
+bin/
+obj/
+.vs/
+playwright-report/
+test-results/
+.env
+.env.local
+
+.pw-browsers/
+node_modules/
+bin/
+obj/
+.vs/
+playwright-report/
+test-results/
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+appsettings*.json

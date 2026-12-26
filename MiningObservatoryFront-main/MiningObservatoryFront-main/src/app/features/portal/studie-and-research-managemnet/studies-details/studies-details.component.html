@@ -1,0 +1,497 @@
+<div class="container">
+    <div class="my-5">
+        <nav class="flex" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+                <li class="inline-flex items-center">
+                    <a [routerLink]="['/portal','studiesAndResearch-managemnet']" routerLinkActive="router-link-active"
+                        class="inline-flex items-center text-xl text-gray-700 hover:text-customOrange-primary dark:text-gray-400 dark:hover:text-white">
+                        <svg class="w-3 h-3 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z" />
+                        </svg>
+                        <span class="text-sm">
+                            {{'home' | translate}}
+                        </span>
+                    </a>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <svg class="rtl:rotate-180 w-3 h-3 text-gray-400 mx-1" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="m1 9 4-4-4-4" />
+                        </svg>
+                        <span class="text-sm">
+                            {{'studies-research' | translate}}
+                        </span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+
+    <form #studyForm="ngForm" (ngSubmit)="submitStudy()">
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <div class="mb-6">
+                    <label for="default-input" class="my-5  text-sm font-medium text-gray-600 dark:text-white">
+                        <span>
+                            {{'study_nameAr'|translate}}
+                        </span>
+                        <span class="w-8 h-4 text-clight px-2 bg-gray-500 rounded-lg">
+                            {{maxTitleCharacters}} /{{remainingCharacters}}
+                        </span>
+                    </label>
+                    <div class="mt-5">
+
+                        <input type="text" [(ngModel)]="study.studyName" (input)="updateRemainingCharacters()"
+                            [maxLength]="maxTitleCharacters" required #studyNameEle="ngModel" name="studyName"
+                            id="default-input"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary">
+
+
+                    </div>
+
+
+                    @if(isTitleExceed){
+                    <span class="text-red-500 text-xs">
+                        {{'max_characters_reached'|translate}}
+                    </span>
+                    }
+                    @if((studyNameEle?.touched && studyNameEle.invalid)||(studyNameEle?.invalid&&isSubmitted)){
+                    <span class="text-red-500 text-xs">
+                        {{'fieldRequired'|translate}}
+                    </span>
+                    }
+
+                </div>
+                <div class="mb-6">
+                    <label for="default-input" class="my-5  text-sm font-medium text-gray-600 dark:text-white">
+                        <span>
+                            {{'study_nameEn'|translate}}
+                        </span>
+                        <span class="w-8 h-4 text-clight px-2 bg-gray-500 rounded-lg">
+                            {{maxTitleCharacters}} /{{remainingEnCharacters}}
+                        </span>
+                    </label>
+                    <div class="mt-5">
+
+                        <input type="text" [(ngModel)]="study.studyNameEn" (input)="updateRemainingEnCharacters()"
+                            [maxLength]="maxTitleCharacters" required #studyNameEnEle="ngModel" name="studyNameEn"
+                            id="default-input"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary">
+                    </div>
+
+
+                    @if(isTitleExceed){
+                    <span class="text-red-500 text-xs">
+                        {{'max_characters_reached'|translate}}
+                    </span>
+                    }
+                    @if((studyNameEnEle?.touched && studyNameEnEle.invalid)||(studyNameEnEle?.invalid&&isSubmitted)){
+                    <span class="text-red-500 text-xs">
+                        {{'fieldRequired'|translate}}
+                    </span>
+                    }
+
+                </div>
+                <div class="flex flex-col gap-5">
+                    <label for="default-input" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                        {{'publish_date'|translate}}
+                    </label>
+                    <div class="relative max-w-sm">
+                        <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
+                            </svg>
+                        </div>
+
+                        <p-datepicker placeholder="{{'select_date'|translate}}" [(ngModel)]="study.publishDate"
+                            name="publishDate" required #publishDateEle="ngModel" />
+
+
+                    </div>
+                    @if((publishDateEle?.touched && publishDateEle.invalid)||(publishDateEle?.invalid&&isSubmitted)){
+                    <span class="text-red-500 text-xs">
+                        {{'fieldRequired'|translate}}
+                    </span>
+                    }
+                </div>
+                <div class="flex items-center gap-2">
+                    <div id="tooltip-light" role="tooltip"
+                        class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg shadow-sm opacity-0 tooltip">
+                        {{'add_category'|translate}}
+                        <div class="tooltip-arrow" data-popper-arrow></div>
+                    </div>
+                    <div data-tooltip-target="tooltip-light" (click)="openCategoryModal()" data-tooltip-style="light"
+                        class="h-8 w-8 bg-green-600 my-2 flex items-center justify-center rounded-full cursor-pointer">
+                        <span>
+                            <i class="fa-solid fa-plus text-lg text-clight"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label for="default-input" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                        {{'categories'|translate}}
+                    </label>
+                    <select [(ngModel)]="study.categoryId" name="category" required #categoryEle="ngModel"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary"
+                        required>
+                        @for(category of categories;track category){
+
+                        <option value="{{category.id}}">
+                            <div class="flex items-center gap-3">
+                                <span>
+                                    {{category.name}}
+                                </span>
+                            </div>
+                        </option>
+                        }
+                    </select>
+                    @if((categoryEle?.touched && categoryEle.invalid)||(categoryEle?.invalid&&isSubmitted)){
+                    <span class="text-red-500 text-xs">
+                        {{'fieldRequired'|translate}}
+                    </span>
+                    }
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-5">
+                <div
+                    class="mb-4 p-5 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 mt-1">
+                            <div
+                                class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
+                                <i class="fa-solid fa-circle-info text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3
+                                class="text-base font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                                {{ 'imageUploadGuidelines' | translate }}
+                                <span
+                                    class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full">
+                                    {{ 'required' | translate }}
+                                </span>
+                            </h3>
+                            <ul class="space-y-3 text-sm">
+                                <li
+                                    class="flex items-start gap-3 p-2 rounded-lg hover:bg-white dark:hover:bg-gray-700 transition-colors">
+                                    <i class="fa-solid fa-check-circle text-green-500 mt-0.5"></i>
+                                    <div>
+                                        <span class="font-medium text-gray-900 dark:text-white">{{ 'fileFormat' |
+                                            translate
+                                            }}</span>
+                                        <p class="text-gray-600 dark:text-gray-300">{{ 'fileFormatDescription' |
+                                            translate
+                                            }}</p>
+                                    </div>
+                                </li>
+                                <li
+                                    class="flex items-start gap-3 p-2 rounded-lg hover:bg-white dark:hover:bg-gray-700 transition-colors">
+                                    <i class="fa-solid fa-check-circle text-green-500 mt-0.5"></i>
+                                    <div>
+                                        <span class="font-medium text-gray-900 dark:text-white">{{ 'fileSize' |
+                                            translate
+                                            }}</span>
+                                        <p class="text-gray-600 dark:text-gray-300">{{ 'fileSizeDescription' | translate
+                                            }}
+                                        </p>
+                                    </div>
+                                </li>
+                                <li
+                                    class="flex items-start gap-3 p-2 rounded-lg hover:bg-white dark:hover:bg-gray-700 transition-colors">
+                                    <i class="fa-solid fa-check-circle text-green-500 mt-0.5"></i>
+                                    <div>
+                                        <span class="font-medium text-gray-900 dark:text-white">{{ 'dimensions' |
+                                            translate
+                                            }}</span>
+                                        <p class="text-gray-600 dark:text-gray-300">{{ 'dimensionsDescription' |
+                                            translate
+                                            }}</p>
+                                    </div>
+                                </li>
+                                <li
+                                    class="flex items-start gap-3 p-2 rounded-lg hover:bg-white dark:hover:bg-gray-700 transition-colors">
+                                    <i class="fa-solid fa-check-circle text-green-500 mt-0.5"></i>
+                                    <div>
+                                        <span class="font-medium text-gray-900 dark:text-white">{{ 'imageQuality' |
+                                            translate }}</span>
+                                        <p class="text-gray-600 dark:text-gray-300">{{ 'imageQualityDescription' |
+                                            translate
+                                            }}</p>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div
+                                class="mt-4 p-3 bg-yellow-50 dark:bg-yellow-900/30 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                                <div class="flex items-center gap-2 text-yellow-800 dark:text-yellow-200">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    <span class="text-sm font-medium">{{ 'imageResizeWarning' | translate }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+
+
+                    <span
+                        class="w-10 h-10 translate-x-[50%] translate-y-[-50%] bg-red-500 flex items-center justify-center rounded-full absolute top-0 right-0 cursor-pointer"
+                        (click)="deleteInamge()">
+                        <i class="fa-solid fa-xmark text-lg text-white"></i>
+                    </span>
+                    @if(study.imagePath){
+                    <div class="border-2 border-gray-200 border-dashed rounded-lg cursor-pointer dark:border-gray-700">
+                        <img [src]="apiUrl+'Static/studies?imageName='+study.imagePath" class="w-full">
+                    </div>
+                    }@else{
+                    <div>
+
+                        <app-image-uploader (fileUploaded)="onFileChange($event)"
+                            [resetImage]="isFileUploaded"></app-image-uploader>
+                    </div>
+                    }
+                </div>
+            </div>
+
+
+
+
+
+
+
+        </div>
+
+        <label for="default-input" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+            {{"Cover Image"|translate}}
+        </label>
+        @if(!croppedImage){
+        <div (click)="showDialog('top')"
+            class="
+                                                                    border-2 border-gray-200 border-dashed rounded-lg cursor-pointer dark:border-gray-700">
+            <div class="flex items-center justify-center h-56  rounded bg-gray-50 dark:bg-gray-800">
+                <div class="flex gap-5 items-center justify-center">
+                    <div>
+                        <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 18 18">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 1v16M1 9h16" />
+                        </svg>
+                    </div>
+                    <div>
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M31.6666 21.6665C31.2246 21.6665 30.8007 21.8421 30.4881 22.1546C30.1756 22.4672 30 22.8911 30 23.3332V23.9665L27.5333 21.4998C26.6624 20.6357 25.4852 20.1509 24.2583 20.1509C23.0314 20.1509 21.8543 20.6357 20.9833 21.4998L19.8166 22.6665L15.6833 18.5332C14.8002 17.6925 13.6276 17.2236 12.4083 17.2236C11.189 17.2236 10.0164 17.6925 9.13331 18.5332L6.66665 20.9998V11.6665C6.66665 11.2245 6.84224 10.8005 7.1548 10.488C7.46736 10.1754 7.89129 9.99983 8.33331 9.99983H20C20.442 9.99983 20.8659 9.82423 21.1785 9.51167C21.4911 9.19911 21.6666 8.77519 21.6666 8.33316C21.6666 7.89113 21.4911 7.46721 21.1785 7.15465C20.8659 6.84209 20.442 6.66649 20 6.66649H8.33331C7.00723 6.66649 5.73546 7.19328 4.79778 8.13096C3.8601 9.06864 3.33331 10.3404 3.33331 11.6665V31.6665C3.33331 32.9926 3.8601 34.2644 4.79778 35.202C5.73546 36.1397 7.00723 36.6665 8.33331 36.6665H28.3333C29.6594 36.6665 30.9312 36.1397 31.8688 35.202C32.8065 34.2644 33.3333 32.9926 33.3333 31.6665V23.3332C33.3333 22.8911 33.1577 22.4672 32.8452 22.1546C32.5326 21.8421 32.1087 21.6665 31.6666 21.6665ZM8.33331 33.3332C7.89129 33.3332 7.46736 33.1576 7.1548 32.845C6.84224 32.5324 6.66665 32.1085 6.66665 31.6665V25.7165L11.5 20.8832C11.7448 20.6498 12.0701 20.5197 12.4083 20.5197C12.7465 20.5197 13.0718 20.6498 13.3166 20.8832L18.6 26.1665L25.7666 33.3332H8.33331ZM30 31.6665C29.9964 31.9853 29.8913 32.2948 29.7 32.5498L22.1833 24.9998L23.35 23.8332C23.4695 23.7112 23.6121 23.6143 23.7695 23.5482C23.9269 23.482 24.0959 23.448 24.2666 23.448C24.4374 23.448 24.6064 23.482 24.7638 23.5482C24.9212 23.6143 25.0638 23.7112 25.1833 23.8332L30 28.6832V31.6665ZM37.85 7.14983L32.85 2.14983C32.6915 1.99809 32.5046 1.87915 32.3 1.79983C31.8942 1.63313 31.4391 1.63313 31.0333 1.79983C30.8287 1.87915 30.6418 1.99809 30.4833 2.14983L25.4833 7.14983C25.1695 7.46367 24.9932 7.88932 24.9932 8.33316C24.9932 8.777 25.1695 9.20265 25.4833 9.51649C25.7972 9.83033 26.2228 10.0066 26.6666 10.0066C27.1105 10.0066 27.5361 9.83033 27.85 9.51649L30 7.34983V16.6665C30 17.1085 30.1756 17.5324 30.4881 17.845C30.8007 18.1576 31.2246 18.3332 31.6666 18.3332C32.1087 18.3332 32.5326 18.1576 32.8452 17.845C33.1577 17.5324 33.3333 17.1085 33.3333 16.6665V7.34983L35.4833 9.51649C35.6383 9.67271 35.8226 9.7967 36.0257 9.88131C36.2288 9.96593 36.4466 10.0095 36.6666 10.0095C36.8867 10.0095 37.1045 9.96593 37.3076 9.88131C37.5107 9.7967 37.695 9.67271 37.85 9.51649C38.0062 9.36156 38.1302 9.17722 38.2148 8.97412C38.2994 8.77102 38.343 8.55318 38.343 8.33316C38.343 8.11314 38.2994 7.8953 38.2148 7.6922C38.1302 7.4891 38.0062 7.30477 37.85 7.14983Z"
+                                fill="#8E8E8E" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }@else{
+
+        @if(croppedImage.length>255){
+
+        <div class="relative my-5">
+            <div (click)="deleteStudyCoverImage()"
+                class="h-7 w-7 bg-red-500 rounded-full absolute flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-clight"></i>
+            </div>
+
+            <img class="border-2" [src]="croppedImage" />
+        </div>
+
+        }@else{
+        <div (click)="deleteStudyCoverImage()"
+            class="h-7 w-7 bg-red-500 rounded-full absolute flex items-center justify-center">
+            <i class="fa-solid fa-xmark text-clight"></i>
+        </div>
+
+        <img class="border-2" [src]="apiUrl + 'Static/studies?imageName=' + croppedImage" />
+
+        }
+
+        }
+        <p-dialog header="{{'Cover Image'|translate}}" [(visible)]="visible" [modal]="true" [style]="{ width: '70%' }">
+            <div>
+                <input type="file" (change)="CoverChangeEvent($event)" />
+                <div class="grid grid-cols-2 gap-5">
+                    <image-cropper [imageChangedEvent]="imageChangedEvent" [maintainAspectRatio]="true"
+                        [aspectRatio]="2.628205128" [maintainAspectRatio]="true" [resizeToWidth]="820"
+                        (imageCropped)="imageCropped($event)" (imageLoaded)="imageLoaded($event)"
+                        (cropperReady)="cropperReady()" [output]="'base64'"
+                        (loadImageFailed)="loadImageFailed()"></image-cropper>
+                    <img [src]="croppedImage" />
+                </div>
+            </div>
+            <ng-template pTemplate="footer">
+                <p-button label="{{'Cancel'|translate}}" [text]="true" severity="secondary"
+                    (onClick)="visible = false" />
+                <p-button label="{{'save'|translate}}" [outlined]="true" severity="primary"
+                    (onClick)="savedCroppedImage()" />
+            </ng-template>
+        </p-dialog>
+
+
+        <div class="my-6 ">
+            <div class="flex items-center gap-2">
+
+                <label for="default-input" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                    {{'contentAr'|translate}}
+                </label>
+                <div class="character-counter w-fit my-5 text-clight p-1 bg-gray-500 rounded-lg">
+                    {{ characterCount }}/{{maxLength}}
+                </div>
+            </div>
+
+
+            <div id="body_ar" [dir]="'ltr'" style="border-width: 0;">
+                <quill-editor (onEditorCreated)="editorCreated($event)"
+                    (onContentChanged)="preventExceedingLimit($event)" (onContentChanged)="onContentChanged($event)"
+                    [(ngModel)]="study.body" name="body" theme="snow" [style]="{ height: '320px',width:'100%'}">
+                </quill-editor>
+            </div>
+
+
+
+            <span *ngIf="characterEnCount >= maxLength"
+                class="text-red-500">{{'max_characters_reached'|translate}}</span>
+        </div>
+        <div class="my-6 ">
+            <div class="flex items-center gap-2">
+
+                <label for="default-input" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                    {{'contentEn'|translate}}
+                </label>
+                <div class="character-counter w-fit my-5 text-clight p-1 bg-gray-500 rounded-lg">
+                    {{ characterEnCount }}/{{maxLength}}
+                </div>
+            </div>
+
+
+            <div id="body_en" dir="ltr" style="border-width: 0;">
+
+                <quill-editor (onEditorCreated)="editorCreated($event)"
+                    (onContentChanged)="preventEnExceedingLimit($event)" (onContentChanged)="onContentChanged($event)"
+                    [(ngModel)]="study.bodyEn" name="bodyEn" [style]="{ height: '320px',width:'100%'}">
+                </quill-editor>
+            </div>
+
+
+
+            <span *ngIf="characterCount >= maxLength" class="text-red-500">{{'max_characters_reached'|translate}}</span>
+        </div>
+        <div class="my-8">
+            <label class="block text-sm font-medium text-gray-700 dark:text-white mb-2">
+                {{'attachments' | translate}} (PDF)
+            </label>
+
+            <!-- File Input -->
+            <label
+                class="flex items-center justify-center w-full px-4 py-3 text-sm text-white bg-customOrange-primary rounded-lg cursor-pointer hover:bg-orange-600">
+                <i class="fa-solid fa-file-pdf mr-2"></i>
+                {{'select_files' | translate}}
+                <input type="file" class="hidden" multiple accept=".pdf" (change)="onAttachmentSelected($event)" />
+            </label>
+
+            <!-- Selected Files List -->
+            <div *ngIf="attachments.length" class="mt-5 space-y-4">
+                <div *ngFor="let file of attachments; let i = index"
+                    class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-800 dark:text-white font-medium">
+                                {{ file.name }}
+                            </p>
+                            <p class="text-xs text-gray-500">
+                                {{ (file.size / 1024 / 1024) | number:'1.1-1' }} MB
+                            </p>
+                        </div>
+
+                        <!-- Remove Button -->
+                        <button type="button" class="text-red-600 hover:text-red-800 text-sm font-semibold"
+                            (click)="removeAttachment(i)">
+                            ✖ {{'remove' | translate}}
+                        </button>
+                    </div>
+
+                    <!-- Description -->
+                    <input type="text" [(ngModel)]="attachmentDescriptions[i]" [name]="'desc_' + i"
+                        placeholder="{{'attachment_description' | translate}}"
+                        class="mt-3 w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                </div>
+            </div>
+
+            <div *ngIf="existingAttachments?.length > 0" class="mt-8">
+                <h3 class="text-lg font-semibold text-customGray-primary mb-4">{{'CurrentAttachments' | translate}}
+                </h3>
+
+                <div *ngFor="let file of existingAttachments; let i = index"
+                    class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-sm mb-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-800 dark:text-white font-medium">{{ file.fileName }}</p>
+                            <a class="text-sm text-blue-600 underline"
+                                [href]="apiUrl + 'Static/attachments/download?fileName=' + file.filePath"
+                                rel="noopener noreferrer" rel="noopener">{{'download'|translate}}</a>
+                        </div>
+                        <button type="button" class="text-red-600 hover:text-red-800 text-sm font-semibold"
+                            (click)="removeExistingAttachment(i)">
+                            ✖ {{'remove' | translate}}
+                        </button>
+                    </div>
+                    <input type="text" [(ngModel)]="existingAttachments[i].description" [name]="'existingDesc_' + i"
+                        placeholder="{{'attachment_description' | translate}}"
+                        class="mt-3 w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                </div>
+            </div>
+            <!-- Error Message -->
+            <div *ngIf="fileSizeExceeded" class="text-red-600 text-sm mt-2">
+                {{'file_size_exceeded' | translate}} ({{ maxFileSizeMB }}MB)
+            </div>
+        </div>
+        <button type="submit" class="c-btn bg-customOrange-primary text-clight">
+            {{'save'|translate}}
+        </button>
+    </form>
+</div>
+
+<!-- Add the modal component -->
+<p-dialog [(visible)]="modalVisible" [modal]="true" [style]="{width: '50vw'}" [draggable]="false" [resizable]="false">
+    <ng-template pTemplate="header">
+        <h3>{{'add_category'|translate}}</h3>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton (click)="hideModal()" label="{{'close'|translate}}" class="p-button-text"></button>
+    </ng-template>
+</p-dialog>
+
+
+<!-- Add the modal component at the end of your template -->
+<app-studies-category-modal [isOpen]="isCategoryModalOpen" [categoryId]="selectedCategoryId"
+    (closeModal)="isCategoryModalOpen = false" (categorySaved)="onCategorySaved()">
+</app-studies-category-modal>
+
+
+<!-- Add the unsaved changes notification -->
+@if(hasUnsavedChanges){
+
+
+
+<div class="fixed bottom-0 left-0 right-0 bg-yellow-100 border-t-4 border-yellow-500 text-yellow-700 p-4 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+        <p class="mb-0">{{'unsaved_changes_message'|translate}}</p>
+        <button (click)="submitStudy()" class="c-btn bg-customOrange-primary text-white px-5" type="button">
+            <span>{{'save'|translate}}</span>
+        </button>
+    </div>
+</div>
+}

@@ -1,0 +1,14 @@
+@page "/portal/page-header-management/{PageId}"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+
+<PageTitle>@(IsRtl ? "رأس الصفحة" : "Page header")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "إدارة رأس الصفحة" : "Page header management"): @PageId</h1>
+<PageHeaderEditor PageId="@PageId" IsRtl="IsRtl" />
+
+@code {
+    [Parameter] public string PageId { get; set; } = "";
+
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "رأس الصفحة" : "Page header", null)!);
+}

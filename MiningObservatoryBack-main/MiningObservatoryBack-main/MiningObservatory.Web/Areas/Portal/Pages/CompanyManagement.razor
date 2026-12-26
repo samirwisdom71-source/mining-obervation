@@ -1,0 +1,9 @@
+@page "/portal/company-management"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@using MiningObservatory.Web.Infrastructure
+@inject NavigationManager Nav
+
+@code {
+    protected override void OnInitialized() =>
+        Nav.NavigateTo($"/portal/page-header-management/{PortalStaticIds.BusinessSectorPageHeader}", replace: true);
+}

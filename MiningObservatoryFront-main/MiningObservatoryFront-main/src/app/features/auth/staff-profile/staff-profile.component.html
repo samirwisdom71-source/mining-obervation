@@ -1,0 +1,199 @@
+<div class="container mx-auto px-4 mt-16 bg-gray-50 min-h-screen">
+    <!-- Profile Header -->
+    <div
+        class="flex flex-col md:flex-row items-center justify-between bg-customBlue-primary rounded-xl shadow-lg p-6 mb-8">
+        <div class="flex items-center gap-6">
+            <div class="w-24 h-24 rounded-full bg-white p-1 shadow cursor-pointer" (click)="onProfileImageUpdate()">
+                <img [src]="userStats.profileImage ? apiUrl + 'Static/user-profile?imageName=' + userStats.profileImage : 'assets/images/default-avatar.png'"
+                    alt="Profile Picture" class="w-full h-full rounded-full object-cover">
+            </div>
+            <div class="text-white">
+                <h1 class="text-3xl font-bold">{{user.username}}</h1>
+                <p class="text-white/80 text-lg">{{user.roles.join(' | ')}}</p>
+            </div>
+        </div>
+        <!-- <div class="mt-4 md:mt-0">
+            <span class="inline-block bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold shadow">Profile</span>
+        </div> -->
+    </div>
+
+    <!-- Main Content -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Account Info -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-customOrange-primary p-4">
+                <h2 class="text-white font-bold text-lg">معلومات الحساب</h2>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-user text-orange-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">الاسم</p>
+                        <p class="font-semibold text-blue-700">{{user.username}}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-envelope text-orange-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">البريد الالكتروني</p>
+                        <p class="font-semibold text-blue-700">{{user.email}}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-orange-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">الصلاحية</p>
+                        <p class="font-semibold text-blue-700">{{user.roles.join(' | ')}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Stats -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-customOrange-primary  p-4">
+                <h2 class="text-white font-bold text-lg">إحصائيات النشاط</h2>
+            </div>
+            <div class="p-6 grid grid-cols-2 gap-4">
+                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                    <p class="text-2xl font-bold text-orange-500">{{userStats?.loginCount || 0}}</p>
+                    <p class="text-sm text-blue-700">تسجيلات الدخول</p>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                    <p class="text-2xl font-bold text-orange-500">{{userStats?.lastLoginDate | date:'short'}}</p>
+                    <p class="text-sm text-blue-700">آخر تسجيل دخول</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-8 flex flex-col md:flex-row justify-end gap-4">
+        <!-- <button (click)="editProfile()"
+            class="bg-orange-500 text-white px-8 py-2 rounded-lg hover:bg-orange-600 transition-colors font-semibold shadow">
+            تعديل الملف الشخصي
+        </button> -->
+        <button (click)="changePassword()"
+            class="bg-blue-100 text-blue-700 px-8 py-2 rounded-lg hover:bg-blue-200 transition-colors font-semibold shadow">
+            تغيير كلمة المرور
+        </button>
+
+    </div>
+
+    <!-- PrimeNG Sidebar for Change Password -->
+    <p-drawer [(visible)]="showChangePasswordSidebar" position="right" [baseZIndex]="10000"
+        styleClass="w-full md:w-96">
+        <div class="p-4">
+            <h2 class="text-xl font-bold mb-4 text-blue-700 flex items-center gap-2">
+                <i class="pi pi-key text-orange-500"></i>
+                تغيير كلمة المرور
+            </h2>
+            <form (ngSubmit)="submitChangePassword()" #changePassForm="ngForm">
+                <div class="mb-4">
+                    <label class="block mb-1 text-sm text-gray-700">كلمة المرور الحالية</label>
+                    <div class="relative">
+                        <input [type]="showCurrentPassword ? 'text' : 'password'" pInputText
+                            [(ngModel)]="changePasswordData.currentPassword" name="currentPassword" required
+                            class="w-full pl-10" />
+                        <button type="button"
+                            class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                            (click)="showCurrentPassword = !showCurrentPassword">
+                            <i class="pi" [class.pi-eye]="!showCurrentPassword"
+                                [class.pi-eye-slash]="showCurrentPassword"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block mb-1 text-sm text-gray-700">كلمة المرور الجديدة</label>
+                    <div class="relative">
+                        <input [type]="showNewPassword ? 'text' : 'password'" pInputText
+                            [(ngModel)]="changePasswordData.newPassword" name="newPassword" required minlength="8"
+                            class="w-full pl-10" />
+                        <button type="button"
+                            class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                            (click)="showNewPassword = !showNewPassword">
+                            <i class="pi" [class.pi-eye]="!showNewPassword" [class.pi-eye-slash]="showNewPassword"></i>
+                        </button>
+                    </div>
+                    <div class="mt-2 text-sm text-gray-600">
+                        <ul class="list-disc list-inside">
+                            <li [class.text-green-500]="hasMinLength" [class.text-red-500]="!hasMinLength">
+                                يجب أن تحتوي على ٨ أحرف على الأقل
+                            </li>
+                            <li [class.text-green-500]="hasUpperCase" [class.text-red-500]="!hasUpperCase">
+                                يجب أن تحتوي على حرف كبير واحد على الأقل
+                            </li>
+                            <li [class.text-green-500]="hasLowerCase" [class.text.red-500]="!hasLowerCase">
+                                يجب أن تحتوي على حرف صغير واحد على الأقل
+                            </li>
+                            <li [class.text-green-500]="hasNumber" [class.text-red-500]="!hasNumber">
+                                يجب أن تحتوي على رقم واحد على الأقل
+                            </li>
+                            <li [class.text-green-500]="hasSpecialChar" [class.text-red-500]="!hasSpecialChar">
+                                يجب أن تحتوي على رمز خاص واحد على الأقل (!#$%^&amp;*)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block mb-1 text-sm text-gray-700">تأكيد كلمة المرور الجديدة</label>
+                    <div class="relative">
+                        <input [type]="showConfirmPassword ? 'text' : 'password'" pInputText
+                            [(ngModel)]="changePasswordData.confirmPassword" name="confirmPassword" required
+                            [ngClass]="{'p-invalid': changePasswordData.newPassword !== changePasswordData.confirmPassword && changePasswordData.confirmPassword}"
+                            class="w-full pl-10" />
+                        <button type="button"
+                            class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                            (click)="showConfirmPassword = !showConfirmPassword">
+                            <i class="pi" [class.pi-eye]="!showConfirmPassword"
+                                [class.pi-eye-slash]="showConfirmPassword"></i>
+                        </button>
+                    </div>
+                    <div *ngIf="changePasswordData.newPassword !== changePasswordData.confirmPassword && changePasswordData.confirmPassword"
+                        class="text-red-500 text-xs mt-1">كلمتا المرور غير متطابقتين</div>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" pButton label="{{'cancel'|translate}}" class="p-button-secondary"
+                        (click)="closeChangePasswordSidebar()"></button>
+                    <button type="submit" pButton label="تغيير" class="p-button-warning" [disabled]="!changePassForm.form.valid || 
+                                    changePasswordData.newPassword !== changePasswordData.confirmPassword ||
+                                    !isPasswordValid">
+                    </button>
+                </div>
+                <div *ngIf="changePasswordError" class="text-red-500 text-sm mt-2">{{changePasswordError}}</div>
+                <div *ngIf="changePasswordSuccess" class="text-green-600 text-sm mt-2">تم تغيير كلمة المرور بنجاح</div>
+            </form>
+        </div>
+    </p-drawer>
+
+    <!-- Image Cropper Dialog -->
+    <p-dialog header="تحديث الصورة الشخصية" [modal]="true" [(visible)]="isProfileModalVisible" [position]="position"
+        [style]="{ width: '90%' }">
+        <div class="flex justify-evenly gap-5">
+            <div class="w-56">
+                <input type="file" accept="image/*" (change)="fileChangeEvent($event)" />
+                <image-cropper [imageChangedEvent]="imageChangedEvent" [maintainAspectRatio]="true"
+                    [aspectRatio]="1 / 1" format="png" (imageCropped)="imageCropped($event)"
+                    (imageLoaded)="imageLoaded($event)" (cropperReady)="cropperReady($event)"
+                    (loadImageFailed)="loadImageFailed($event)">
+                </image-cropper>
+
+            </div>
+
+            @if(croppedImageForPerviewModal)
+            {
+            croppedImageForPerview: {{croppedImageForPerviewModal|json}}
+            <div class="border-2 border-gray-200 rounded-lg">
+                <img class="w-56" [src]="croppedImageForPerviewModal" alt="preview" />
+            </div>
+            }
+        </div>
+        <button class="c-btn bg-customOrange-primary my-5" type="button" (click)="onUpdateProfileImage()">{{'save'|translate}}</button>
+    </p-dialog>
+</div>

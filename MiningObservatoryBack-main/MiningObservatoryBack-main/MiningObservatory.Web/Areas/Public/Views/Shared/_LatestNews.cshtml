@@ -1,0 +1,45 @@
+@model MiningObservatory.Web.ViewModels.Public.LatestNewsSectionViewModel
+@if (Model?.HasItems == true)
+{
+    var isRtl = ViewData["IsRtl"] as bool? ?? false;
+    <section class="fmo-latest-news py-4 py-lg-5 bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 gap-2 flex-wrap">
+                <h2 class="h3 fw-bold text-primary mb-0">@Model.SectionTitle</h2>
+                @if (!string.IsNullOrWhiteSpace(Model.ShowMoreLabel))
+                {
+                    <a class="text-muted small text-decoration-none" asp-area="Public" asp-controller="News" asp-action="Index">@Model.ShowMoreLabel</a>
+                }
+            </div>
+            <div class="row g-3 g-md-4 fmo-news-grid">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="col-md-6 col-lg-4 d-flex">
+                        <a asp-area="Public" asp-controller="News" asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none text-reset w-100">
+                            <article class="card h-100 shadow-sm border-0 fmo-news-card">
+                                <div class="fmo-news-media">
+                                    <img src="@(string.IsNullOrWhiteSpace(item.ImageSrc) ? Url.Content("~/images/home-research-illustration.svg") : item.ImageSrc)"
+                                         class="card-img-top fmo-news-img"
+                                         alt="@item.Title"
+                                         loading="lazy"
+                                         onerror="this.onerror=null;this.src='@Url.Content("~/images/home-research-illustration.svg")';" />
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="h6 fw-bold text-primary fmo-news-title">@item.Title</h3>
+                                    @if (item.PublishedDate != default)
+                                    {
+                                        <time class="small text-muted mb-2" datetime="@item.PublishedDate.ToString("yyyy-MM-dd")">@item.PublishedDate.ToString("d")</time>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(item.Summary))
+                                    {
+                                        <p class="small text-secondary fmo-news-summary mb-0">@(item.Summary.Length > 160 ? item.Summary[..160] + "…" : item.Summary)</p>
+                                    }
+                                </div>
+                            </article>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

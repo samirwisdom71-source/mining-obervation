@@ -1,0 +1,36 @@
+@model MiningObservatory.Web.ViewModels.Public.SectionMetricsViewModel
+@if (Model != null && (Model.HasCards || !string.IsNullOrWhiteSpace(Model.Title) || !string.IsNullOrWhiteSpace(Model.Description)))
+{
+    <section class="fmo-metrics py-4">
+        <div class="container">
+            @if (!string.IsNullOrWhiteSpace(Model.Title) && ViewData["SectionTitle"] == null)
+            {
+                <h2 class="h4 fw-bold text-primary mb-2">@Model.Title</h2>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p class="text-muted mb-4">@Model.Description</p>
+            }
+            @if (Model.HasCards)
+            {
+                <div class="row g-3">
+                    @foreach (var card in Model.Cards)
+                    {
+                        <div class="col-md-4 col-lg-3">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="fs-3 fw-bold text-warning">@card.Value.ToString("N0")</div>
+                                    <div class="fw-semibold mt-1">@card.MainTitle</div>
+                                    @if (!string.IsNullOrWhiteSpace(card.Subtitle))
+                                    {
+                                        <div class="small text-muted">@card.Subtitle</div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+}

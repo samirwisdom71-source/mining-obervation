@@ -1,0 +1,501 @@
+<div #headerBar style="box-shadow: 0px  4px 6px -4px #1B1D2140; " class="z-50  w-full fixed  bg-white">
+    <div class="container nav-main-content mx-auto">
+        <nav class="main-nav flex lg:flex-row flex-col gap-5 justify-between lg:items-center py-4 ">
+            <div class="flex justify-between items-center">
+                @if(dir=='ltr'){
+
+                <div class="w-56 cursor-pointer" [routerLink]="['/']">
+                    <img class="w-full" src="images/ltr_logo.png" alt="logo">
+                </div>
+                }@else{
+                <div class="w-56 cursor-pointer" [routerLink]="['/']">
+                    <img class="w-full" src="images/logo.png" alt="logo">
+                </div>
+                }
+                <div class="lg:hidden" (click)="toggoleNav()">
+                    <i class="fa-solid fa-bars text-3xl text-customGray-primary cursor-pointer hamburger-menu" [class.active]="isNavOpen"></i>
+                </div>
+            </div>
+            @if(!isMobile){
+            <ul class="flex flex-row  gap-8 menu">
+                <li class="menu-item relative"><a [routerLink]="['/']"
+                        class="font-semibold nav-link text-customGray-light">
+                        <div class="flex items-center gap-3">
+                            <span>
+                                <i class="fa-solid fa-house"></i>
+                            </span>
+                            <span routerLinkActive="text-customOrange-primary">
+                                {{'home' | translate}}
+                            </span>
+                        </div>
+                    </a>
+                </li>
+                <li class="menu-item relative"><a [routerLink]="['/facilities']"
+                        class="font-semibold nav-link text-customGray-light">
+                        <div class="flex items-center gap-3">
+                            <span routerLinkActive="text-customOrange-primary">
+                                {{'facilities' | translate}}
+                            </span>
+                        </div>
+                    </a>
+                </li>
+                <li class="menu-item relative"><a [routerLink]="['/minerals-data']"
+                        class="font-semibold nav-link text-customGray-light">
+                        <div class="flex items-center gap-3">
+                            <span routerLinkActive="text-customOrange-primary">
+                                {{'minerals-data' | translate}}
+                            </span>
+                        </div>
+                    </a>
+                </li>
+                <li class="menu-item relative"><a [routerLink]="['/studies-research']"
+                        class="font-semibold nav-link text-customGray-light">
+                        <div class="flex items-center gap-3">
+                            <span routerLinkActive="text-customOrange-primary">
+                                {{'studies-research' | translate}}
+                            </span>
+                        </div>
+                    </a>
+                </li>
+                <li class="menu-item relative"><a [routerLink]="['/business-sector']"
+                        class="font-semibold nav-link text-customGray-light">
+                        <div class="flex items-center gap-3">
+                            <span routerLinkActive="text-customOrange-primary">
+                                {{'business-sector' | translate}}
+                            </span>
+                        </div>
+                    </a>
+                </li>
+                <!-- <li class="menu-item relative"><a [routerLink]="['/news']"
+                        class="font-semibold nav-link text-customGray-light">
+                        <div class="flex items-center gap-3">
+                            <span routerLinkActive="text-customOrange-primary">
+                                {{'news' | translate}}
+                            </span>
+                        </div>
+                    </a>
+                </li> -->
+            </ul>
+            <div>
+
+                <div class="flex items-center gap-2">
+                    @if(isAdminOrAccountManager){
+                    <div class="relative" #notificationsMenu>
+                        <div class="cursor-pointer relative group" (click)="toggleNotifications()">
+                            <!-- Pulsing circle for unread notifications -->
+                            @if(unreadCount>0) {
+                            <div
+                                class="absolute -top-1 -right-1 w-3 h-3 bg-customOrange-primary rounded-full animate-ping opacity-75">
+                            </div>
+                            }
+
+                            <!-- Bell icon with hover effect -->
+                            <div
+                                class="relative p-2 rounded-full transition-all duration-300 group-hover:bg-customOrange-light">
+                                <i
+                                    class="fa-solid fa-bell text-customGray-primary text-xl relative transition-transform duration-300 group-hover:scale-110">
+                                    <!-- Notification count badge -->
+                                    @if(unreadCount>0) {
+                                    <span
+                                        class="absolute -top-2 -right-2 bg-customOrange-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-semibold shadow-lg transform transition-transform duration-300 group-hover:scale-110">
+                                        {{unreadCount}}
+                                    </span>
+                                    }
+                                </i>
+                            </div>
+                        </div>
+
+                        @if (notificationsOpen) {
+                        <ul
+                            class="rounded-lg w-80 absolute shadow-xl rounded-b-xl overflow-hidden top-full z-50 bg-white transform transition-all duration-300 origin-top-right scale-100">
+
+                            <!-- Header -->
+                            <li class="p-4 border-b border-gray-100 bg-gray-50">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="font-semibold text-customGray-primary">
+                                        {{ 'notifications' | translate }}
+                                    </h3>
+                                    <!-- Only show mark all as read if there are unread notifications -->
+                                    @if(unreadCount>0) {
+                                    <span class="text-xs text-customOrange-primary cursor-pointer hover:underline"
+                                        (click)="markAllAsRead()">
+                                        {{ 'mark-all-read' | translate }}
+                                    </span>
+                                    }
+                                </div>
+                            </li>
+
+                            <!-- Scrollable notifications container -->
+                            <div class="max-h-[400px] overflow-y-auto">
+                                <!-- Loading state -->
+                                @if(isLoadingMore) {
+                                <li class="p-4 text-center">
+                                    <div
+                                        class="animate-spin rounded-full h-6 w-6 border-b-2 border-customOrange-primary mx-auto">
+                                    </div>
+                                </li>
+                                }
+
+                                <!-- Notifications list -->
+                                @if(displayedNotifications.length > 0) {
+                                @for(n of displayedNotifications; track n.id) {
+                                <li (click)="markAsRead(n.id)"
+                                    class="p-4 hover:bg-gray-50 border-b border-gray-100 transition-colors duration-200">
+                                    <div class="flex flex-col items-start gap-3">
+                                        <div class="px-2 py-1 rounded-full text-xs font-semibold flex items-center gap-1 w-fit"
+                                            [ngClass]="getTagStyles(n.type)">
+                                            <i class="fa-solid" [ngClass]="getIconClass(n.type)"></i>
+                                            <span>{{ getTagLabel(n.type) }}</span>
+
+                                            <!-- Redirect icon if type is CompanyProfileUpdate -->
+                                            <a *ngIf="n.type?.trim() === 'CompanyProfileUpdate'"
+                                                [routerLink]="['/company-profile-management', n.senderUserId ]"
+                                                (click)="$event.stopPropagation()"
+                                                class="ml-1 text-customOrange-primary hover:text-customOrange-dark transition">
+                                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                            </a>
+                                        </div>
+
+                                        <div class="flex gap-3">
+                                            <div class="flex-1">
+                                                <p class="text-sm text-customGray-primary font-medium">{{ n.title }}</p>
+                                                <p class="text-sm text-customGray-primary font-medium">{{ n.message }}
+                                                </p>
+                                                <span class="text-xs text-gray-500">{{ n.createdAt | date:'short'
+                                                    }}</span>
+                                            </div>
+
+                                            <div *ngIf="!n.isRead"
+                                                class="w-2 h-2 rounded-full bg-customOrange-primary mt-2"></div>
+                                        </div>
+                                    </div>
+                                </li>
+                                }
+
+                                } @else {
+                                <li class="p-4 text-center text-sm text-gray-500">
+                                    {{ 'no-notifications' | translate }}
+                                </li>
+                                }
+                            </div>
+
+                            <!-- Footer stays fixed -->
+                            @if(notifications?.length < totalNotifications) { <li
+                                class="p-4 text-center border-t border-gray-100 bg-white">
+                                <button (click)="loadMoreNotifications()" [disabled]="isLoadingMore"
+                                    class="text-sm text-customOrange-primary hover:text-customOrange-dark transition-colors duration-200 font-medium disabled:opacity-50 disabled:cursor-not-allowed">
+                                    {{ 'load-more' | translate }}
+                                </button>
+                                </li>
+                                }
+                        </ul>
+                        }
+
+                    </div>
+                    }
+                    @if(dir=='ltr'){
+                    <span (click)="toggleLanguage('rtl')" class="cursor-pointer">
+                        ع
+                        <i class="fa-solid fa-globe"></i>
+                    </span>
+                    }
+
+
+                    @if(dir=='rtl'){
+                    <span (click)="toggleLanguage('ltr')" class="cursor-pointer">en
+                        <i class="fa-solid fa-globe"></i>
+                    </span>
+
+
+                    }
+                </div>
+
+
+
+            </div>
+            <div class="flex gap-2">
+
+                @if(!user){
+                <div [routerLink]="['/login']" class=" w-full lg:w-fit
+                                bg-customOrange-primary flex justify-center items-center hover:ring-customBlue-light hover:ring-2   rounded-lg  liner-hover p-1 px-4 cursor-pointer text-white
+                                ">
+                    {{"login" | translate}}
+                </div>
+                }@else{
+                <diV class="flex items-center relative" #userMenu>
+                    <div class="flex items-center gap-4 cursor-pointer hover:bg-gray-50 p-3 rounded-lg transition-all duration-200"
+                        (click)="toggleMenu()">
+
+                        @if(!user.roles.includes('Company')){
+
+                        <span
+                            class="w-10 h-10 rounded-full flex items-center justify-center bg-customOrange-light ring-2 ring-customOrange-primary/20 overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                            <img [src]="userStats.profileImage ? apiUrl + 'Static/user-profile?imageName=' + userStats.profileImage : 'images/companyLogoPlaceholder.jpg'"
+                                alt="Profile Picture"
+                                class="w-full h-full rounded-full object-cover hover:scale-110 transition-transform duration-300">
+                        </span>
+                        }@else{
+                        <span
+                            class="w-10 h-10 rounded-full flex items-center justify-center bg-customOrange-light ring-2 ring-customOrange-primary/20 overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                            <img [src]="userStats.profileImage ? apiUrl + 'Static/company?imageName=' + userStats.profileImage : 'images/companyLogoPlaceholder.jpg'"
+                                alt="Profile Picture"
+                                class="w-full h-full rounded-full object-cover hover:scale-110 transition-transform duration-300">
+                        </span>
+                        }
+
+                        <span
+                            class="font-bold text-xl text-customGray-primary hover:text-customOrange-primary transition-colors duration-200">
+                            {{user.username|substring:0:10}}
+                        </span>
+                    </div>
+                    @if(menuOpen){
+                    <ul class="rounded-lg w-44 absolute shadow-xl rounded-b-xl overflow-hidden top-full z-50">
+
+                        @if(user?.roles.includes('Company')){
+                        <li class="p-5 bg-clight">
+                            <a [routerLink]="['company-profile-management']"
+                                class="flex  text-clip items-center gap-3 cursor-pointer">
+                                <span>
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <span class="text-cdark">
+                                    {{'profile' | translate}}
+                                </span>
+                            </a>
+                        </li>
+
+                        }@else{
+                        <li class="p-5 bg-clight">
+                            <a [routerLink]="['/staff-profile']"
+                                class="flex  text-clip items-center gap-3 cursor-pointer">
+                                <span>
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <span class="text-cdark">
+                                    {{'profile' | translate}}
+                                </span>
+                            </a>
+                        </li>
+
+                        }
+                        <li class="p-5 bg-customOrange-primary">
+                            <a class="flex  text-clip items-center gap-3 cursor-pointer" (click)="logOut()">
+                                <span>
+                                    <i class="fa-solid fa-right-from-bracket text-clight"></i>
+                                </span>
+                                <span class="text-clight">
+                                    {{'logout' | translate}}
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                    }
+                </diV>
+                }
+            </div>
+            }
+            @if(isMobile){
+            <div class="mobile-nav-container bg-white shadow-lg" [class.open]="isNavOpen">
+                <ul class="flex flex-col gap-8 menu mobile-nav-menu">
+                    <li class="menu-item relative mobile-nav-item"><a [routerLink]="['/']"
+                            class="font-semibold nav-link text-customGray-light" (click)="closeMobileNav()">
+                            <div class="flex items-center gap-3">
+                                <span>
+                                    <i class="fa-solid fa-house"></i>
+                                </span>
+                                <span routerLinkActive="text-customOrange-primary">
+                                    {{'home' | translate}}
+                                </span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="menu-item relative mobile-nav-item"><a [routerLink]="['/facilities']"
+                            class="font-semibold nav-link text-customGray-light" (click)="closeMobileNav()">
+                            <div class="flex items-center gap-3">
+                                <span routerLinkActive="text-customOrange-primary">
+                                    {{'facilities' | translate}}
+                                </span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="menu-item relative mobile-nav-item"><a [routerLink]="['/minerals-data']"
+                            class="font-semibold nav-link text-customGray-light" (click)="closeMobileNav()">
+                            <div class="flex items-center gap-3">
+                                <span routerLinkActive="text-customOrange-primary">
+                                    {{'minerals-data' | translate}}
+                                </span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="menu-item relative mobile-nav-item"><a [routerLink]="['/studies-research']"
+                            class="font-semibold nav-link text-customGray-light" (click)="closeMobileNav()">
+                            <div class="flex items-center gap-3">
+                                <span routerLinkActive="text-customOrange-primary">
+                                    {{'studies-research' | translate}}
+                                </span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="menu-item relative mobile-nav-item"><a [routerLink]="['/business-sector']"
+                            class="font-semibold nav-link text-customGray-light" (click)="closeMobileNav()">
+                            <div class="flex items-center gap-3">
+                                <span routerLinkActive="text-customOrange-primary">
+                                    {{'business-sector' | translate}}
+                                </span>
+                            </div>
+                        </a>
+                    </li>
+                    <!-- <li class="menu-item relative mobile-nav-item"><a [routerLink]="['/news']"
+                            class="font-semibold nav-link text-customGray-light" (click)="closeMobileNav()">
+                            <div class="flex items-center gap-3">
+                                <span routerLinkActive="text-customOrange-primary">
+                                    {{'news' | translate}}
+                                </span>
+                            </div>
+                        </a>
+                    </li> -->
+                </ul>
+                <div class="flex gap-2 mobile-nav-actions">
+                    @if(!user){
+                    <div [routerLink]="['/login']" class=" w-full lg:w-fit
+                                    bg-customOrange-primary flex justify-center items-center hover:ring-customBlue-light hover:ring-2   rounded-lg  liner-hover p-1 px-4 cursor-pointer text-white
+                                    " (click)="closeMobileNav()">
+                        {{'login' | translate}}
+                    </div>
+                    }@else{
+                    <diV class="flex items-center relative" #userMenu>
+                        <div class="flex items-center gap-4 cursor-pointer hover:bg-gray-50 p-3 rounded-lg transition-all duration-200"
+                            (click)="toggleMenu()">
+                            @if(user?.roles.includes('Company')){
+
+                            <span
+                                class="w-16 h-16 rounded-full flex items-center justify-center bg-customOrange-light ring-2 ring-customOrange-primary/20 overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                                <img [src]="userStats?.profileImage ? apiUrl + 'Static/user-profile?imageName=' + userStats.profileImage : 'assets/images/default-avatar.png'"
+                                    alt="Profile Picture"
+                                    class="w-full h-full rounded-full object-cover hover:scale-110 transition-transform duration-300">
+                            </span>
+                            }@else{
+                            <span
+                                class="w-16 h-16 rounded-full flex items-center justify-center bg-customOrange-light ring-2 ring-customOrange-primary/20 overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                                <i class="fa-solid fa-building-columns text-customOrange-primary text-2xl"></i>
+                            </span>
+                            }
+
+
+                            <span
+                                class="font-bold text-xl text-customGray-primary hover:text-customOrange-primary transition-colors duration-200">
+                                {{user.username|substring:0:10}}
+                            </span>
+                        </div>
+                        @if(menuOpen){
+                        <ul class="rounded-lg w-44 absolute shadow-xl rounded-b-xl overflow-hidden top-full z-50">
+
+                            @if(user?.roles.includes('Company')){
+                            <li class="p-5 bg-clight">
+                                <a [routerLink]="['company-profile-management']"
+                                    class="flex  text-clip items-center gap-3 cursor-pointer" (click)="closeMobileNav()">
+                                    <span>
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <span class="text-cdark">
+                                        {{'profile' | translate}}
+                                    </span>
+                                </a>
+                            </li>
+                            }@else{
+                            <li class="p-5 bg-clight">
+                                <a [routerLink]="['/staff-profile']"
+                                    class="flex  text-clip items-center gap-3 cursor-pointer" (click)="closeMobileNav()">
+                                    <span>
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <span class="text-cdark">
+                                        {{'profile' | translate}}
+                                    </span>
+                                </a>
+                            </li>
+
+                            }
+
+                            <li class="p-5 bg-customOrange-primary">
+                                <a class="flex  text-clip items-center gap-3 cursor-pointer" (click)="logOut()">
+                                    <span>
+                                        <i class="fa-solid fa-right-from-bracket text-clight"></i>
+                                    </span>
+                                    <span class="text-clight">
+                                        تسجيل الخروج
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        }
+                    </diV>
+                    }
+                    <div class="flex items-center gap-2">
+                        @if(dir=='ltr'){
+                        <span (click)="toggleLanguage('rtl')" class="cursor-pointer">ع</span>
+                        <i class="fa-solid fa-globe"></i>
+                        }
+
+
+                        @if(dir=='rtl'){
+                        <span (click)="toggleLanguage('ltr')" class="cursor-pointer">en</span>
+
+                        <i class="fa-solid fa-globe"></i>
+                        }
+                    </div>
+
+                </div>
+
+            </div>
+            }
+
+        </nav>
+    </div>
+    <div class="fixed w-full z-10  bg-customBlue-primary ">
+        @if(user?.roles.includes('Admin')||user?.roles.includes('DataEntry')||user?.roles.includes('AccountManager')){
+        <div class="flex container items-center justify-between">
+            <p class="py-3 text-clight w-full ">
+                {{'go_to_portal' | translate}}
+            </p>
+            @if(user?.roles.includes('Admin')||
+            user?.roles.includes('DataEntry')){
+            <a [routerLink]="['/portal','dashboard']" class="cursor-pointer text-white ">
+                <div class="text-white flex gap-3 items-center">
+                    <span>
+                        {{'portal' | translate}}
+                    </span>
+                    <div class="center">
+                        <div class="circle pulse orange"></div>
+                    </div>
+
+                    <i [ngClass]="{'fa-arrow-left': dir=='rtl','fa-arrow-right': dir=='ltr'}"
+                        class="fa-solid  text-white"></i>
+                </div>
+            </a>
+            }
+            @if(user?.roles.includes('AccountManager')){
+            <div [routerLink]="['/account-management']">
+                <a class="text-white flex gap-3 items-center">
+                    <span>
+                        {{'portal' | translate}}
+                    </span>
+                    <i [ngClass]="{'fa-arrow-left': dir=='rtl','fa-arrow-right': dir=='ltr'}"
+                        class="fa-solid  text-white"></i>
+                </a>
+
+            </div>
+            }
+        </div>
+        }
+    </div>
+
+    <!-- Mobile Navigation Backdrop -->
+    <div class="mobile-nav-backdrop" [class.open]="isMobile && isNavOpen" (click)="closeMobileNav()" [style.top.px]="headerHeight"></div>
+
+    @if(progress<100){ <div class="progress-container  absolute bottom-0" dir="ltr">
+        <div class="progress-bar" [style.width.%]="progress"></div>
+</div>
+}
+
+</div>

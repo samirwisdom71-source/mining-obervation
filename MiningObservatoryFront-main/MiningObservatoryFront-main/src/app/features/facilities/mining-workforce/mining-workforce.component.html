@@ -1,0 +1,47 @@
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+    @if(isAllowedToEdit){
+    <div class="flex justify-between items-center mb-6 sm:mb-8">
+        <div>
+        </div>
+        <button class="c-btn bg-customOrange-light rounded-full text-clight p-2 sm:p-3 hover:scale-105 transition-transform"
+            [routerLink]="['/portal','mining-secto-workforce-management']">
+            <i class="fa-solid fa-pen text-customGreen-dark text-sm sm:text-base"></i>
+        </button>
+    </div>
+    }
+    
+    <div class="flex flex-col gap-6 sm:gap-8 lg:gap-10">
+
+        <h2 class="font-bold text-xl sm:text-2xl lg:text-3xl text-customBlue-primary text-center sm:text-start rtl:text-center sm:rtl:text-start">
+            {{sectionData.title}}
+        </h2>
+        
+        <p class="leading-6 sm:leading-7 lg:leading-8 text-sm sm:text-base lg:text-lg text-center sm:text-start rtl:text-center sm:rtl:text-start">
+            {{sectionData.description}}
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 lg:gap-10">
+            @for (numberRow of sectionData.sectionNumbers;track numberRow) {
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 lg:gap-5 p-4 sm:p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow rtl:flex-row-reverse">
+                <div class="flex-shrink-0">
+                    <i style="background: linear-gradient(180deg, #F37B21 0%, #4156A5 100%);
+                      -webkit-background-clip: text;
+                      -webkit-text-fill-color: transparent;
+                      display: inline-block;" 
+                      class="text-3xl sm:text-4xl lg:text-5xl {{numberRow.icon}}"></i>
+                </div>
+                <div class="flex flex-col gap-1 sm:gap-2 text-center sm:text-start rtl:text-center sm:rtl:text-start">
+                    <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-customOrange-primary">
+                        {{numberRow.statisticsSummary}}
+                    </div>
+                    <div class="font-semibold text-customGray-primary text-sm sm:text-base lg:text-lg">
+                        {{numberRow.title}}
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,70 @@
+@page "/portal/research-studies"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@inject ISiteContentService SiteContent
+
+<PageTitle>@(IsRtl ? "البحوث والدراسات" : "Research & studies")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "إدارة قسم البحوث والدراسات" : "Research & studies section")</h1>
+
+<div class="portal-card p-3 mb-4">
+    <h2 class="h6 mb-3">@(IsRtl ? "نص القسم على الصفحة الرئيسية" : "Home section copy")</h2>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "العنوان (عربي)" : "Heading (AR)")</label>
+            <input class="form-control" @bind="_copy.LabelAr" maxlength="256" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "العنوان (إنجليزي)" : "Heading (EN)")</label>
+            <input class="form-control" dir="ltr" @bind="_copy.LabelEn" maxlength="256" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "النص (عربي)" : "Body (AR)")</label>
+            <textarea class="form-control" rows="5" @bind="_copy.DescriptionAr"></textarea>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "النص (إنجليزي)" : "Body (EN)")</label>
+            <textarea class="form-control" dir="ltr" rows="5" @bind="_copy.DescriptionEn"></textarea>
+        </div>
+        <div class="col-12">
+            <button type="button" class="btn btn-primary" disabled="@_saving" @onclick="SaveCopyAsync">
+                @(IsRtl ? "حفظ النصوص" : "Save copy")
+            </button>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">@(IsRtl ? "مؤشرات القسم" : "Section metrics")</h2>
+<SectionMetricEditor StaticId="@PortalStaticIds.ResearchStudies" IsRtl="IsRtl" />
+
+@code {
+    private UiLabelSetting _copy = SiteContentService.DefaultHomeResearch();
+    private bool _saving;
+
+    protected override async Task OnInitializedAsync()
+    {
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "البحوث" : "Research", null)!);
+        _copy = await SiteContent.GetUiLabelEntityAsync(SiteContentService.HomeResearchKey) ?? _copy;
+    }
+
+    private async Task SaveCopyAsync()
+    {
+        _saving = true;
+        Loading.Show();
+        try
+        {
+            _copy.IsActive = true;
+            await SiteContent.SaveUiLabelAsync(_copy);
+            _copy = await SiteContent.GetUiLabelEntityAsync(SiteContentService.HomeResearchKey) ?? _copy;
+            Toasts.Success(IsRtl ? "تم حفظ النصوص" : "Copy saved");
+        }
+        catch (Exception ex)
+        {
+            Toasts.Error(ex.Message);
+        }
+        finally
+        {
+            _saving = false;
+            Loading.Hide();
+        }
+    }
+}

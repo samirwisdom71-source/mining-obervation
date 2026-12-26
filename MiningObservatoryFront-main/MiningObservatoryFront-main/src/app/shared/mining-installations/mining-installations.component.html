@@ -1,0 +1,17 @@
+<div class="flex flex-col">
+    <div>
+        @if(isAllowedToEdit){
+        <div class="flex container justify-between">
+            <div>
+
+            </div>
+            <button class="c-btn bg-customOrange-light rounded-full text-clight"
+                [routerLink]="['/portal','licensed-mining-facilities-Years']">
+                <i class="fa-solid fa-pen text-customGreen-dark"></i>
+            </button>
+        </div>
+        }
+        <app-metric-general-ui [sectionData]="sectionData" [showDetailsBtn]="showDetailsBtn"
+            [mainPageLink]="'/facilities'" [staticId]="staticId"></app-metric-general-ui>
+    </div>
+</div>

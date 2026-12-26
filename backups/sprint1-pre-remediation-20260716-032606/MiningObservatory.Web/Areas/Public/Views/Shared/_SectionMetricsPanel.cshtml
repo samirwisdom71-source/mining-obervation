@@ -1,0 +1,47 @@
+@model MiningObservatory.Web.ViewModels.Public.SectionMetricsViewModel
+@if (Model?.HasContent == true)
+{
+    <section class="fmo-section-metrics-panel py-5">
+        <div class="container">
+            <div class="row g-4 g-lg-5 align-items-start">
+                <div class="@(Model.ShowChartPanel ? "col-lg-6" : "col-12")">
+                    @if (!string.IsNullOrWhiteSpace(Model.Title))
+                    {
+                        <h2 class="fmo-section-title">@Model.Title</h2>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Description))
+                    {
+                        <p class="fmo-section-lead">@Model.Description</p>
+                    }
+                    @if (Model.HasCards)
+                    {
+                        <div class="fmo-metric-cards d-flex flex-wrap gap-4 mt-4">
+                            @foreach (var card in Model.Cards)
+                            {
+                                <div class="fmo-metric-card">
+                                    <div class="fmo-metric-card-title">@card.MainTitle</div>
+                                    <div class="fmo-metric-card-value">@card.Value.ToString("N0")</div>
+                                    @if (!string.IsNullOrWhiteSpace(card.Subtitle))
+                                    {
+                                        <div class="fmo-metric-card-sub">@card.Subtitle</div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+                @if (Model.ShowChartPanel && !string.IsNullOrWhiteSpace(Model.ChartOptionsJson))
+                {
+                    <div class="col-lg-6">
+                        <div class="fmo-section-chart-card rounded-3 p-3">
+                            <script type="application/json" id="chart-data-@Model.ChartElementId">@Html.Raw(Model.ChartOptionsJson)</script>
+                            <script type="application/json" id="chart-title-@Model.ChartElementId">@Html.Raw(string.IsNullOrWhiteSpace(Model.ChartTitleConfigJson) ? "{}" : Model.ChartTitleConfigJson)</script>
+                            <script type="application/json" id="chart-legend-@Model.ChartElementId">@Html.Raw(string.IsNullOrWhiteSpace(Model.ChartLegendConfigJson) ? "{}" : Model.ChartLegendConfigJson)</script>
+                            <div id="chart-@Model.ChartElementId" class="fmo-section-chart" data-chart-id="@Model.ChartElementId" data-chart-type="@(Model.ChartType ?? "pie")"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

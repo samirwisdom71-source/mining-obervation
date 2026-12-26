@@ -1,0 +1,15 @@
+@model MiningObservatory.Web.ViewModels.Public.PublicImageViewModel
+@{
+    var src = Model.Src;
+    var alt = Model.Alt ?? string.Empty;
+    var css = Model.CssClass ?? "fmo-public-image";
+    var lazy = Model.Lazy;
+}
+<img src="@src"
+     alt="@alt"
+     class="@css"
+     width="@Model.Width"
+     height="@Model.Height"
+     decoding="async"
+     @(lazy ? "loading=\"lazy\"" : null)
+     onerror="this.onerror=null;this.src='@Model.FallbackSrc';" />

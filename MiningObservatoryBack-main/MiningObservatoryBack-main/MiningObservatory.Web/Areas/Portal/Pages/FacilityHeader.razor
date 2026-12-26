@@ -1,0 +1,12 @@
+@page "/portal/facility-header-management"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+
+<PageTitle>@(IsRtl ? "رأس صفحة المرافق" : "Facility page header")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "رأس صفحة المرافق" : "Facilities page header")</h1>
+<PageHeaderEditor PageId="@PortalStaticIds.Pages.FacilityManagement" IsRtl="IsRtl" />
+
+@code {
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "المرافق" : "Facilities", "/portal/facility-management"), (IsRtl ? "رأس الصفحة" : "Header", null)!);
+}

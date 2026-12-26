@@ -1,0 +1,221 @@
+@model MiningObservatory.Web.ViewModels.Account.RegisterViewModel
+@using System.Globalization
+@{
+    Layout = "_LayoutAuth";
+    var isRtl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    ViewData["Title"] = isRtl ? "تسجيل حساب خارجي" : "External sign up";
+    var turnstileSiteKey = ViewData["TurnstileSiteKey"] as string ?? "";
+    var orgType = string.IsNullOrWhiteSpace(Model.OrganizationType) ? "University" : Model.OrganizationType;
+}
+
+<div class="fmo-login-page fmo-register-page" data-rtl="@(isRtl ? "true" : "false")">
+    <div class="fmo-login-backdrop" aria-hidden="true"></div>
+
+    <main class="fmo-login-shell fmo-register-shell">
+        <article class="fmo-login-card fmo-register-card" aria-labelledby="register-heading">
+            <div class="fmo-login-card__accent" aria-hidden="true"></div>
+
+            <header class="fmo-login-card__header">
+                <a class="fmo-login-card__logo-link"
+                   asp-area="Public" asp-controller="Home" asp-action="Index"
+                   title="@(isRtl ? "الرئيسية" : "Home")">
+                    <img class="fmo-login-card__logo"
+                         src="@Url.Content(isRtl ? "~/images/logo.png" : "~/images/ltr_logo.png")"
+                         alt="@(isRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory")" />
+                </a>
+                <div class="fmo-login-card__intro">
+                    <p class="fmo-register-eyebrow">@(isRtl ? "مساهمون خارجيون" : "External contributors")</p>
+                    <h1 id="register-heading" class="fmo-login-card__title">
+                        @(isRtl ? "طلب تسجيل حساب" : "Request an account")
+                    </h1>
+                    <p class="fmo-login-card__subtitle">
+                        @(isRtl
+                            ? "للجامعات (UNI) وCRU — يُراجع الطلب من الإدارة قبل تفعيل الدخول وإدخال البيانات."
+                            : "For University (UNI) and CRU partners — an administrator reviews your request before portal access.")
+                    </p>
+                </div>
+            </header>
+
+            <div class="fmo-login-card__body">
+                <div class="fmo-login-alert fmo-login-alert--info fmo-register-notice" role="note">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>
+                        @(isRtl
+                            ? "بعد الإرسال يبقى الحساب معلّقاً حتى الموافقة من بوابة الحسابات."
+                            : "After you submit, the account stays pending until Accounts approves it.")
+                    </span>
+                </div>
+
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+                {
+                    <div class="fmo-login-alert fmo-login-alert--error" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <ul class="fmo-login-alert__list">
+                            @foreach (var err in ViewData.ModelState[string.Empty]!.Errors)
+                            {
+                                <li>@err.ErrorMessage</li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                <form asp-area="Account" asp-controller="Auth" asp-action="Register"
+                      method="post" class="fmo-login-form" id="registerForm" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="TurnstileToken" id="turnstileToken" />
+
+                    <fieldset class="fmo-register-fieldset">
+                        <legend class="fmo-login-label">@(isRtl ? "نوع الحساب" : "Account type")</legend>
+                        <div class="fmo-register-org-grid" role="radiogroup" aria-label="@(isRtl ? "نوع الحساب" : "Account type")">
+                            <label class="fmo-register-org-option @(orgType == "University" ? "is-selected" : null)">
+                                <input class="fmo-register-org-input" type="radio" name="OrganizationType"
+                                       value="University" @(orgType == "University" ? "checked" : null) />
+                                <span class="fmo-register-org-card">
+                                    <span class="fmo-register-org-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+                                    <span class="fmo-register-org-copy">
+                                        <span class="fmo-register-org-title">@(isRtl ? "جامعة" : "University")</span>
+                                        <span class="fmo-register-org-code">UNI</span>
+                                    </span>
+                                </span>
+                            </label>
+                            <label class="fmo-register-org-option @(orgType == "CRU" ? "is-selected" : null)">
+                                <input class="fmo-register-org-input" type="radio" name="OrganizationType"
+                                       value="CRU" @(orgType == "CRU" ? "checked" : null) />
+                                <span class="fmo-register-org-card">
+                                    <span class="fmo-register-org-icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+                                    <span class="fmo-register-org-copy">
+                                        <span class="fmo-register-org-title">CRU</span>
+                                        <span class="fmo-register-org-code">@(isRtl ? "شريك خارجي" : "External partner")</span>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                        <span asp-validation-for="OrganizationType" class="fmo-login-field-error"></span>
+                    </fieldset>
+
+                    <div class="fmo-login-field">
+                        <label class="fmo-login-label" asp-for="Name">@(isRtl ? "الاسم الكامل" : "Full name")</label>
+                        <div class="fmo-login-input-group">
+                            <span class="fmo-login-input-icon" aria-hidden="true"><i class="fa-regular fa-user"></i></span>
+                            <input asp-for="Name" class="fmo-login-input" autocomplete="name"
+                                   placeholder="@(isRtl ? "الاسم كما سيظهر في البوابة" : "Name as it will appear in the portal")" />
+                        </div>
+                        <span asp-validation-for="Name" class="fmo-login-field-error"></span>
+                    </div>
+
+                    <div class="fmo-login-field">
+                        <label class="fmo-login-label" asp-for="Email">@(isRtl ? "البريد الإلكتروني الرسمي" : "Official email address")</label>
+                        <div class="fmo-login-input-group">
+                            <span class="fmo-login-input-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+                            <input asp-for="Email" class="fmo-login-input" autocomplete="username" dir="ltr"
+                                   placeholder="name@organization.ae" />
+                        </div>
+                        <span asp-validation-for="Email" class="fmo-login-field-error"></span>
+                    </div>
+
+                    <div class="fmo-login-field">
+                        <label class="fmo-login-label" asp-for="Password">@(isRtl ? "كلمة المرور" : "Password")</label>
+                        <div class="fmo-login-input-group">
+                            <span class="fmo-login-input-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+                            <input asp-for="Password" class="fmo-login-input fmo-login-input--password"
+                                   id="passwordInput" autocomplete="new-password" dir="ltr"
+                                   placeholder="@(isRtl ? "٨ أحرف على الأقل" : "At least 8 characters")" />
+                            <button type="button" class="fmo-login-toggle-pw" id="togglePassword"
+                                    aria-label="@(isRtl ? "إظهار كلمة المرور" : "Show password")" aria-pressed="false">
+                                <i class="fa-regular fa-eye" id="togglePasswordIcon"></i>
+                            </button>
+                        </div>
+                        <p class="fmo-register-hint">@(isRtl ? "يُفضّل مزج أحرف كبيرة وصغيرة وأرقام." : "Prefer mixed case letters and numbers.")</p>
+                        <span asp-validation-for="Password" class="fmo-login-field-error"></span>
+                    </div>
+
+                    <div class="fmo-login-field">
+                        <label class="fmo-login-label" asp-for="ConfirmPassword">@(isRtl ? "تأكيد كلمة المرور" : "Confirm password")</label>
+                        <div class="fmo-login-input-group">
+                            <span class="fmo-login-input-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+                            <input asp-for="ConfirmPassword" class="fmo-login-input fmo-login-input--password"
+                                   id="confirmPasswordInput" autocomplete="new-password" dir="ltr"
+                                   placeholder="@(isRtl ? "أعد إدخال كلمة المرور" : "Re-enter your password")" />
+                            <button type="button" class="fmo-login-toggle-pw" id="toggleConfirmPassword"
+                                    aria-label="@(isRtl ? "إظهار تأكيد كلمة المرور" : "Show confirm password")" aria-pressed="false">
+                                <i class="fa-regular fa-eye" id="toggleConfirmPasswordIcon"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="fmo-login-field-error"></span>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(turnstileSiteKey))
+                    {
+                        <div class="fmo-login-turnstile">
+                            <div class="cf-turnstile" data-sitekey="@turnstileSiteKey" data-callback="onTurnstileSuccess"></div>
+                        </div>
+                    }
+
+                    <button type="submit" class="fmo-login-submit" id="registerSubmit">
+                        <span>@(isRtl ? "إرسال طلب التسجيل" : "Submit registration request")</span>
+                        <i class="fa-solid fa-arrow-left-long fmo-login-submit__icon" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </div>
+
+            <footer class="fmo-login-card__footer">
+                <p class="fmo-register-signin-line">
+                    @(isRtl ? "لديك حساب مفعّل؟" : "Already approved?")
+                    <a class="fmo-login-link" asp-area="Account" asp-controller="Auth" asp-action="Login">
+                        @(isRtl ? "تسجيل الدخول" : "Sign in")
+                    </a>
+                </p>
+                <a class="fmo-login-link fmo-login-link--muted"
+                   asp-area="Public" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    @(isRtl ? "العودة إلى الموقع العام" : "Back to public site")
+                </a>
+                <p class="fmo-login-card__legal">
+                    © @DateTime.UtcNow.Year @(isRtl ? "مؤسسة الفجيرة للموارد الطبيعية" : "Fujairah Natural Resources Corporation")
+                </p>
+            </footer>
+        </article>
+    </main>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    @if (!string.IsNullOrWhiteSpace(turnstileSiteKey))
+    {
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        <script>
+            function onTurnstileSuccess(token) {
+                var el = document.getElementById('turnstileToken');
+                if (el) el.value = token;
+            }
+        </script>
+    }
+    <script>
+        (function () {
+            function wireToggle(btnId, inputId, iconId) {
+                var btn = document.getElementById(btnId);
+                var input = document.getElementById(inputId);
+                var icon = document.getElementById(iconId);
+                if (!btn || !input || !icon) return;
+                btn.addEventListener('click', function () {
+                    var show = input.type === 'password';
+                    input.type = show ? 'text' : 'password';
+                    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+                    icon.className = show ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+                });
+            }
+            wireToggle('togglePassword', 'passwordInput', 'togglePasswordIcon');
+            wireToggle('toggleConfirmPassword', 'confirmPasswordInput', 'toggleConfirmPasswordIcon');
+
+            document.querySelectorAll('.fmo-register-org-option').forEach(function (label) {
+                var input = label.querySelector('.fmo-register-org-input');
+                if (!input) return;
+                input.addEventListener('change', function () {
+                    document.querySelectorAll('.fmo-register-org-option').forEach(function (el) {
+                        el.classList.toggle('is-selected', el.querySelector('.fmo-register-org-input')?.checked === true);
+                    });
+                });
+            });
+        })();
+    </script>
+}

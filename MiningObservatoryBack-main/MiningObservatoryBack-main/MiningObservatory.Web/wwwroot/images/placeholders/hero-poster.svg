@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="heroPosterGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b396e"/>
+      <stop offset="55%" stop-color="#4156a5"/>
+      <stop offset="100%" stop-color="#1f2937"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#heroPosterGrad)"/>
+  <circle cx="960" cy="540" r="180" fill="#f7932b" opacity="0.12"/>
+  <path d="M760 680 L960 420 L1160 680 Z" fill="#f7932b" opacity="0.35"/>
+</svg>

@@ -1,0 +1,25 @@
+@using System.Globalization
+@{
+    var isRtl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    ViewData["Title"] = isRtl ? "سياسة البيانات المفتوحة" : "Open Data Policy";
+    ViewData["IsRtl"] = isRtl;
+    ViewData["PolicyTitle"] = isRtl ? "سياسة البيانات المفتوحة" : "Open Data Policy";
+    ViewData["PolicySubtitle"] = isRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory";
+    ViewData["PolicyIntro"] = isRtl
+        ? "تماشيًا مع التوجهات الحكومية لدولة الإمارات في تعزيز الشفافية وتوفير البيانات لدعم البحث والابتكار، يتيح مرصد الفجيرة التعديني إمكانية الوصول إلى مجموعة من البيانات التعدينية المفتوحة عبر الموقع الإلكتروني."
+        : "In alignment with the UAE government's commitment to transparency and innovation, the Fujairah Mining Observatory provides access to a selection of open mining data through its official website.";
+    ViewData["PolicySections"] = isRtl
+        ? new List<(string, IReadOnlyList<string>)>
+        {
+            ("نطاق البيانات المفتوحة:", new[] { "بيانات جيولوجية عامة.", "إحصائيات مرخصة ومرجعية عن الأنشطة التعدينية.", "بيانات محدثة عن المواقع والخرائط التعدينية." }),
+            ("شروط الاستخدام:", new[] { "يمكن استخدام البيانات لأغراض البحث، والتعليم، والإعلام، والاستثمار دون إذن مسبق.", "يجب ذكر المصدر عند إعادة استخدام أو إعادة نشر البيانات.", "لا يجوز استخدام البيانات بطريقة تخل بالنظام العام أو لأغراض تجارية غير قانونية." }),
+            ("حدود المسؤولية:", new[] { "لا تضمن المؤسسة دقة البيانات بنسبة 100% وقت الاستخدام.", "المستخدم مسؤول عن تفسير البيانات وتحليلها." })
+        }
+        : new List<(string, IReadOnlyList<string>)>
+        {
+            ("Scope of Open Data:", new[] { "General geological datasets.", "Licensed and reference mining activity statistics.", "Updated maps and site-specific mining data." }),
+            ("Usage Terms:", new[] { "Data may be used for research, education, media, and investment purposes without prior permission.", "Users must credit the source when reusing or publishing data.", "Data must not be used in ways that violate public order or for illegal commercial purposes." }),
+            ("Disclaimer:", new[] { "The Observatory does not guarantee 100% accuracy at the time of access.", "Users are responsible for the interpretation and use of the data." })
+        };
+}
+<partial name="_PolicyDocument" />

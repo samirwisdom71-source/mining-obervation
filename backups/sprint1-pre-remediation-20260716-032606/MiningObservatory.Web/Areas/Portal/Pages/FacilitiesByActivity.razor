@@ -1,0 +1,13 @@
+@page "/portal/mining-facilities-byActivity"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+
+<PageTitle>@(IsRtl ? "المرافق حسب النشاط" : "Facilities by activity")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "المرافق التعدينية حسب النشاط" : "Mining facilities by activity")</h1>
+<SectionMetricEditor StaticId="@PortalStaticIds.MiningFacilitiesByActivity" IsRtl="IsRtl" />
+
+@code {
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "المرافق" : "Facilities", "/portal/facility-management"), (IsRtl ? "حسب النشاط" : "By activity", null)!);
+}

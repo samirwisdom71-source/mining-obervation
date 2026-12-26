@@ -1,0 +1,21 @@
+@model MiningObservatory.Web.ViewModels.Public.DetailHeroViewModel
+<section class="fmo-detail-hero py-4 mb-4">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-md-5">
+                <partial name="_PublicImage" model='new PublicImageViewModel { Src = Model.ImageSrc ?? "/images/placeholders/generic.svg", Alt = Model.Title, CssClass = "img-fluid rounded shadow-sm w-100 fmo-detail-hero-img", Width = 640, Height = 360, FallbackSrc = "/images/placeholders/generic.svg" }' />
+            </div>
+            <div class="col-md-7">
+                <h1 class="display-6 fw-bold text-primary">@Model.Title</h1>
+                @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
+                {
+                    <p class="lead text-muted">@Model.Subtitle</p>
+                }
+                @if (Model.PublishedDate.HasValue)
+                {
+                    <time class="text-muted small">@Model.PublishedDate.Value.ToString("d")</time>
+                }
+            </div>
+        </div>
+    </div>
+</section>

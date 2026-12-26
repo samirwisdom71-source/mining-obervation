@@ -1,0 +1,25 @@
+@model MiningObservatory.Web.ViewModels.Public.SearchScaffoldViewModel
+<section class="fmo-search py-3">
+    <div class="container">
+        <form method="get" asp-area="Public" asp-controller="Search" asp-action="Index" class="row g-2 align-items-center">
+            <div class="col-md-8">
+                <input type="search" name="q" class="form-control form-control-lg" placeholder="@Model.Placeholder"
+                       data-algolia-app-id="@Model.AppId" data-algolia-key="@Model.SearchApiKey" data-algolia-index="@Model.IndexName"
+                       data-suggest-url="/Public/Search/Suggest"
+                       @(Model.Enabled ? "data-algolia-enabled=true" : null) autocomplete="off" />
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary btn-lg w-100">@(ViewData["SearchButton"] ?? "بحث")</button>
+            </div>
+        </form>
+        @if (Model.Enabled)
+        {
+            <p class="small text-muted mt-2 mb-0">@Model.Hint</p>
+            <div id="algolia-hits" class="list-group mt-2 d-none"></div>
+        }
+        else
+        {
+            <p class="small text-warning mt-2 mb-0">@(ViewData["SearchDisabled"] ?? "بحث Algolia: أضف AlgoliaConfig في appsettings لتفعيل البحث الفوري.")</p>
+        }
+    </div>
+</section>

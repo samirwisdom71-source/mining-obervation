@@ -1,0 +1,29 @@
+@if(sectionData){
+<div class="flex items-center">
+    <div class=" container grid md:grid-cols-2 grid-cols-1 gap-4">
+        <div class="flex flex-col gap-10">
+            <div class="font-bold   text-3xl  text-customBlue-primary">
+                {{sectionData.title}}
+            </div>
+            <div class="leading-9">
+                {{sectionData.description}}
+            </div>
+
+            <div class="flex gap-10 flex-wrap">
+                @for (item of sectionData.cards;track item) {
+                <app-card-numbers [number]="item.value" [mainTitel]="item.mainTitle"
+                    [subTitel]="item.subtitle"></app-card-numbers>
+                }
+            </div>
+        </div>
+        @if(sectionData?.graphs?.length > 0){
+        <div class="rounded-xl bg-white py-6 flex flex-col gap-5">
+            <app-render-chart [showDetailsBtn]="showDetailsBtn" [mainPageLink]='mainPageLink'
+                [RawGraph]="sectionData?.graphs[0]?.grapRawData" [graphs]="sectionData?.graphs">
+            </app-render-chart>
+        </div>
+        }
+    </div>
+</div>
+
+}

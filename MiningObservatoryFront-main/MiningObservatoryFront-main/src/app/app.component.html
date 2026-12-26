@@ -1,0 +1,44 @@
+<div class="scroll-smooth ">
+    <app-nav></app-nav>
+    <div class="fixed w-full z-10  bg-customBlue-primary ">
+        @if(user?.roles.includes('Admin')||user?.roles.includes('DataEntry')||user?.roles.includes('AccountManager')){
+        <div class="flex container items-center justify-between">
+            <p class="py-3 text-clight w-full ">
+                {{'go_to_portal' | translate}}
+            </p>
+            @if(user?.roles.includes('Admin')||
+            user?.roles.includes('DataEntry')){
+            <a [routerLink]="['/portal','dashboard']" class="cursor-pointer text-white ">
+                <div class="text-white flex gap-3 items-center">
+                    <span>
+                        {{'portal' | translate}}
+                    </span>
+                    <div class="center">
+                        <div class="circle pulse orange"></div>
+                    </div>
+
+                    <i [ngClass]="{'fa-arrow-left': dir=='rtl','fa-arrow-right': dir=='ltr'}"
+                        class="fa-solid  text-white"></i>
+                </div>
+            </a>
+            }
+            @if(user?.roles.includes('AccountManager')){
+            <div [routerLink]="['/account-management']">
+                <a class="text-white flex gap-3 items-center">
+                    <span>
+                        {{'portal' | translate}}
+                    </span>
+                    <i [ngClass]="{'fa-arrow-left': dir=='rtl','fa-arrow-right': dir=='ltr'}"
+                        class="fa-solid  text-white"></i>
+                </a>
+
+            </div>
+            }
+        </div>
+        }
+    </div>
+    <div class="pt-[5.4rem] relative">
+
+        <router-outlet></router-outlet>
+    </div>
+</div>

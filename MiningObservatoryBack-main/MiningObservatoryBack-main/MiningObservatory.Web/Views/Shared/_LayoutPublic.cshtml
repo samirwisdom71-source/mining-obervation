@@ -1,0 +1,147 @@
+@using System.Globalization
+@using MiningObservatory.Web.Infrastructure
+@{
+    var uiCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var isRtl = uiCulture == "ar";
+    var activeNav = ViewData["ActiveNav"] as string ?? "";
+    var bodyClass = ViewData["BodyClass"] as string ?? "";
+    var showPortalStrip = User.IsInRole(AuthRoles.Admin)
+        || User.IsInRole(AuthRoles.DataEntry)
+        || User.IsInRole(AuthRoles.University)
+        || User.IsInRole(AuthRoles.CRU);
+    var bodyClasses = "public-site" + (string.IsNullOrWhiteSpace(bodyClass) ? "" : " " + bodyClass) + (showPortalStrip ? " has-portal-strip" : "");
+}
+<!DOCTYPE html>
+<html lang="@uiCulture" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @(isRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory")</title>
+    <partial name="_SeoMeta" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-pass2.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-pass3.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-pass4.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-pass5-minerals.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-pass6-home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-pass8-sprint1.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-typography.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-navbar.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/MiningObservatory.Web.styles.css" asp-append-version="true" />
+    <script>document.documentElement.classList.add("js-enhanced");</script>
+</head>
+<body class="@bodyClasses">
+    <header class="fmo-public-header">
+        <nav class="navbar navbar-expand-lg fmo-navbar mb-0">
+            <div class="container fmo-nav-shell">
+                <div class="fmo-nav-top">
+                    <a class="navbar-brand fmo-nav-brand d-flex align-items-center" asp-area="Public" asp-controller="Home" asp-action="Index">
+                        <img src="@Url.Content(isRtl ? "~/images/logo.png" : "~/images/ltr_logo.png")" alt="@(isRtl ? "مرصد الفجيرة التعديني" : "FMO")" />
+                    </a>
+                    <button class="navbar-toggler fmo-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="fmo-nav-actions-desktop d-none d-lg-flex align-items-center">
+                        <partial name="_CultureSwitcher" />
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="nav-link fmo-nav-action" asp-area="Account" asp-controller="Profile" asp-action="Index">@(isRtl ? "الملف الشخصي" : "Profile")</a>
+                            <form asp-area="Account" asp-controller="Auth" asp-action="LogoutPost" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-link nav-link fmo-nav-action">@(isRtl ? "خروج" : "Logout")</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="fmo-btn-login" asp-area="Account" asp-controller="Auth" asp-action="Login">@(isRtl ? "تسجيل الدخول" : "Login")</a>
+                            <a class="fmo-btn-register" asp-area="Account" asp-controller="Auth" asp-action="Register">@(isRtl ? "إنشاء حساب" : "Create account")</a>
+                        }
+                        <a class="nav-link fmo-nav-action" href="/portal/dashboard">@(isRtl ? "البوابة" : "Portal")</a>
+                    </div>
+                </div>
+
+                <div class="collapse navbar-collapse fmo-nav-collapse" id="mainNav">
+                    <ul class="navbar-nav fmo-nav-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link @(activeNav == "Home" ? "active" : "")" asp-area="Public" asp-controller="Home" asp-action="Index">
+                                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                                <span class="fmo-nav-label">@(isRtl ? "الرئيسية" : "Home")</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(activeNav == "Facilities" ? "active" : "")" asp-area="Public" asp-controller="Facilities" asp-action="Index">
+                                <span class="fmo-nav-label">@(isRtl ? "بيانات المنشآت" : "Facilities")</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(activeNav == "Minerals" ? "active" : "")" asp-area="Public" asp-controller="Minerals" asp-action="Index">
+                                <span class="fmo-nav-label">@(isRtl ? "بيانات المواد" : "Materials")</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(activeNav == "Studies" ? "active" : "")" asp-area="Public" asp-controller="Studies" asp-action="Index">
+                                <span class="fmo-nav-label">@(isRtl ? "الدراسات والأبحاث" : "Studies")</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(activeNav == "Business" ? "active" : "")" asp-area="Public" asp-controller="Business" asp-action="Index">
+                                <span class="fmo-nav-label">@(isRtl ? "قطاع الأعمال" : "Business")</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="fmo-nav-actions-mobile d-lg-none">
+                        <partial name="_CultureSwitcher" />
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="nav-link fmo-nav-action" asp-area="Account" asp-controller="Profile" asp-action="Index">@(isRtl ? "الملف الشخصي" : "Profile")</a>
+                            <form asp-area="Account" asp-controller="Auth" asp-action="LogoutPost" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-link nav-link fmo-nav-action">@(isRtl ? "خروج" : "Logout")</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="fmo-btn-login" asp-area="Account" asp-controller="Auth" asp-action="Login">@(isRtl ? "تسجيل الدخول" : "Login")</a>
+                            <a class="fmo-btn-register" asp-area="Account" asp-controller="Auth" asp-action="Register">@(isRtl ? "إنشاء حساب" : "Create account")</a>
+                        }
+                        <a class="nav-link fmo-nav-action" href="/portal/dashboard">@(isRtl ? "البوابة" : "Portal")</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @if (showPortalStrip)
+    {
+        <div class="fmo-portal-strip">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center py-2 gap-2">
+                <span>@(isRtl ? "الذهاب إلى بوابة المشروع" : "Go to project portal")</span>
+                <a href="/portal/dashboard" class="text-white text-decoration-none fw-semibold d-inline-flex align-items-center gap-2">
+                    @(isRtl ? "البوابة" : "Portal")
+                    <i class="fa-solid @(isRtl ? "fa-arrow-left" : "fa-arrow-right")"></i>
+                </a>
+            </div>
+        </div>
+    }
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <partial name="_Footer" />
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/public/public-widgets.js" asp-append-version="true"></script>
+    <script src="~/js/public/algolia-suggest.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

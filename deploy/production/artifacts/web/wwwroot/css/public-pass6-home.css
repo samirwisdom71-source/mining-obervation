@@ -1,0 +1,88 @@
+/* Home page — Angular parity (why observatory, research, body spacing) */
+
+.public-home .fmo-home-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  background: #fcfcfc;
+  position: relative;
+}
+
+.public-home .fmo-home-section {
+  margin-top: 0;
+}
+
+.fmo-hero-media .fmo-hero-fallback {
+  display: none;
+  z-index: 0;
+}
+
+.fmo-hero-media .fmo-hero-video {
+  z-index: 1;
+}
+
+.fmo-why-observatory .fmo-why-title {
+  font-size: clamp(1.75rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--blue-primary);
+  margin: 0;
+}
+
+.fmo-why-pill {
+  font-size: 1.125rem;
+  padding: 0.5rem 1.25rem;
+}
+
+.fmo-why-pill--rounded {
+  border-radius: 1rem 0 0 1rem;
+}
+
+[dir="rtl"] .fmo-why-pill--rounded {
+  border-radius: 0 1rem 1rem 0;
+}
+
+.fmo-why-text {
+  font-size: 1.125rem;
+  line-height: 2;
+  color: var(--text-muted, #4b5563);
+}
+
+.fmo-why-illustration {
+  max-height: 28rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.fmo-research-studies {
+  background: var(--blue-light, #ebf3ff);
+}
+
+.fmo-research-title {
+  font-size: clamp(1.75rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--blue-primary);
+  margin-bottom: 1rem;
+}
+
+.fmo-research-lead {
+  line-height: 2;
+  color: var(--text-muted, #4b5563);
+  margin-bottom: 0;
+}
+
+.fmo-research-btn {
+  background: var(--blue-primary) !important;
+  color: var(--light) !important;
+  border: none;
+}
+
+.fmo-research-illustration {
+  background: transparent;
+}
+
+.fmo-research-illustration img {
+  display: block;
+  max-height: 20rem;
+  object-fit: contain;
+  margin-inline: auto;
+}

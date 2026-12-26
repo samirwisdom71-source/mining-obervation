@@ -1,0 +1,54 @@
+<app-hero-section></app-hero-section>
+
+<div class="flex flex-col gap-24 bg-[#fcfcfc] relative">
+    <div class="animate-on-scroll  sunbeam-effect">
+        <app-numbers></app-numbers>
+    </div>
+    <div class="animate-on-scroll">
+        <app-why-the-observatory-component></app-why-the-observatory-component>
+    </div>
+
+
+    <div class="animate-on-scroll">
+        <app-mining-installations [showDetailsBtn]="true"></app-mining-installations>
+    </div>
+
+
+    <div class="animate-on-scroll">
+        <app-research-and-lessons></app-research-and-lessons>
+    </div>
+
+
+    <div class="animate-on-scroll">
+        <app-logistics-companies [showDetailsBtn]="true"></app-logistics-companies>
+    </div>
+
+
+    <div class="bg-customBlue-light py-10 ">
+        @if(isAllowedToEdit){
+        <div class="flex justify-between container">
+            <div>
+            </div>
+            <button class="c-btn bg-customOrange-light rounded-full text-clight"
+                [routerLink]="['/portal','maps-management-list']">
+                <i class="fa-solid fa-pen text-customGreen-dark"></i>
+            </button>
+        </div>
+        }
+        <app-mining-areas></app-mining-areas>
+    </div>
+
+    <!-- <div class="section" id="section2">
+        <app-latest-news [news]="news"></app-latest-news>
+    </div> -->
+    <div
+        class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[400px] h-[400px] bg-gradient-radial from-[#F7931E]/30 via-transparent to-transparent rounded-full opacity-50 blur-2xl pointer-events-none">
+    </div>
+
+</div>
+
+<app-footer></app-footer>
+
+<button *ngIf="isShowScrollToTop" class="scroll-to-top" (click)="scrollToTop()">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>

@@ -1,0 +1,27 @@
+@{
+    var page = (int)(ViewData["Page"] ?? 1);
+    var totalPages = (int)(ViewData["TotalPages"] ?? 1);
+    var action = ViewData["PaginationAction"] as string ?? "Index";
+    var controller = ViewData["PaginationController"] as string ?? ViewContext.RouteData.Values["controller"]?.ToString();
+    var area = ViewData["PaginationArea"] as string ?? "Public";
+}
+@if (totalPages > 1)
+{
+    <nav class="mt-4" aria-label="Pagination">
+        <ul class="pagination justify-content-center">
+            @if (page > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" asp-area="@area" asp-controller="@controller" asp-action="@action" asp-route-page="@(page - 1)">@(ViewData["PrevLabel"] ?? "السابق")</a>
+                </li>
+            }
+            <li class="page-item disabled"><span class="page-link">@(page) / @(totalPages)</span></li>
+            @if (page < totalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" asp-area="@area" asp-controller="@controller" asp-action="@action" asp-route-page="@(page + 1)">@(ViewData["NextLabel"] ?? "التالي")</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

@@ -1,0 +1,50 @@
+@page "/portal/company-profile-management/{Id:int}"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@inject IPortalCompaniesAdminService CompaniesAdmin
+@inject NavigationManager Nav
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "ملف الشركة" : "Company profile")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<h1 class="h4 mb-3">@(IsRtl ? "إدارة ملف الشركة" : "Company profile management")</h1>
+
+@if (!_loading)
+{
+    <CompanyEditor Model="_model" IsRtl="IsRtl" IsSaving="_saving" ApiBaseUrl="@_apiBase"
+                   CancelHref="/portal/company-management" OnSave="SaveAsync" />
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private PortalCompanyEditModel _model = new();
+    private bool _loading = true;
+    private bool _saving;
+    private string _apiBase = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _apiBase = AppSettings.Value.ApiUrl ?? "";
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"),
+            (IsRtl ? "الشركات" : "Companies", "/portal/company-management"),
+            (IsRtl ? "الملف" : "Profile", null)!);
+        try { _model = await CompaniesAdmin.LoadEditModelAsync(Id); }
+        catch (Exception ex) { NotifyError(ex); }
+        _loading = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        try
+        {
+            await CompaniesAdmin.SaveAsync(_model);
+            Toasts.Success(IsRtl ? "تم الحفظ — قد يتطلب الموافقة" : "Saved — may require approval");
+            Nav.NavigateTo($"/portal/company-profile-management/{Id}", replace: true);
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _saving = false; }
+    }
+}

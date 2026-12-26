@@ -1,0 +1,32 @@
+@inject LeafletInterop Leaflet
+@implements IAsyncDisposable
+
+<div class="portal-card p-2 mb-3">
+    <p class="small text-muted mb-2">@(IsRtl ? "معاينة الموقع (Leaflet)" : "Location preview (Leaflet)")</p>
+    <div id="@_mapId" style="min-height:220px;border-radius:8px;"></div>
+</div>
+
+@code {
+    [Parameter] public double Latitude { get; set; } = 25.2048;
+    [Parameter] public double Longitude { get; set; } = 55.2708;
+    [Parameter] public bool IsRtl { get; set; } = true;
+
+    private readonly string _mapId = $"company-map-{Guid.NewGuid():N}";
+    private bool _initialized;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || _initialized) return;
+        var lat = Latitude == 0 && Longitude == 0 ? 25.2048 : Latitude;
+        var lng = Latitude == 0 && Longitude == 0 ? 55.2708 : Longitude;
+        await Leaflet.InitMapAsync(_mapId, lat, lng, 8);
+        await Leaflet.SetMarkerAsync(_mapId, lat, lng, IsRtl ? "موقع الشركة" : "Company location");
+        _initialized = true;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_initialized)
+            await Leaflet.DisposeMapAsync(_mapId);
+    }
+}

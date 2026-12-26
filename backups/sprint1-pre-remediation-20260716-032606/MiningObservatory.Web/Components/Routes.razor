@@ -1,0 +1,24 @@
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(PortalLayout)">
+            <NotAuthorized>
+                <div class="portal-card p-4 m-3">
+                    <div class="alert alert-warning mb-0">
+                        يلزم تسجيل الدخول للوصول إلى هذه الصفحة / Sign in is required to access this page.
+                        <div class="mt-2 d-flex gap-2">
+                            <a href="/Account/Auth/Login" class="btn btn-sm btn-primary">تسجيل الدخول / Sign in</a>
+                            <a href="/" class="btn btn-sm btn-outline-secondary">الرئيسية / Home</a>
+                        </div>
+                    </div>
+                </div>
+            </NotAuthorized>
+        </AuthorizeRouteView>
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="typeof(PortalLayout)">
+            <p class="text-muted">Portal page not found.</p>
+            <a href="/">Return to site home</a>
+        </LayoutView>
+    </NotFound>
+</Router>

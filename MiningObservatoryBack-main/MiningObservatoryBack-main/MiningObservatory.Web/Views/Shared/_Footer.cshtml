@@ -1,0 +1,54 @@
+@using System.Globalization
+@{
+    var uiCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var isRtl = uiCulture == "ar";
+}
+<footer class="fmo-footer">
+    <img src="@Url.Content("~/images/EEEEE.png")" alt="" class="w-100" style="max-height: 6rem; object-fit: cover;" onerror="this.style.display='none'" />
+    <div class="fmo-footer-divider"></div>
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <img src="@Url.Content("~/images/whiteLogo.png")" alt="FMO" class="mb-3" style="max-width: 10rem;" />
+                <p class="fw-semibold mb-2">@(isRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory")</p>
+                <p class="small opacity-90 mb-1">@(isRtl ? "[من مواردنا نبني مستقبلنا]" : "[From Our Resources, We Build Our Future]")</p>
+                <p class="small opacity-90">@(isRtl ? "الإمارات العربية المتحدة - إمارة الفجيرة" : "United Arab Emirates - Emirate of Fujairah")</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="fw-bold mb-3">@(isRtl ? "روابط مهمة" : "Important links")</h5>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                    <li><a asp-area="Public" asp-controller="Home" asp-action="Index">@(isRtl ? "الرئيسية" : "Home")</a></li>
+                    <li><a asp-area="Public" asp-controller="Facilities" asp-action="Index">@(isRtl ? "بيانات المنشآت" : "Facilities Data")</a></li>
+                    <li><a asp-area="Public" asp-controller="Minerals" asp-action="Index">@(isRtl ? "بيانات المواد" : "Materials Data")</a></li>
+                    <li><a asp-area="Public" asp-controller="Studies" asp-action="Index">@(isRtl ? "الدراسات والأبحاث" : "Studies and Research")</a></li>
+                    <li><a asp-area="Public" asp-controller="Business" asp-action="Index">@(isRtl ? "قطاع الأعمال والشركات" : "Business Sector")</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="fw-bold mb-3">@(isRtl ? "تواصل معنا" : "Contact us")</h5>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                    <li>
+                        <span class="fmo-footer-icon me-2"><i class="bi bi-telephone-fill"></i></span>
+                        <span dir="ltr">800 3672</span>
+                    </li>
+                    <li>
+                        <span class="fmo-footer-icon me-2"><i class="bi bi-envelope-fill"></i></span>
+                        www.fnrc.gov.com
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="fw-bold mb-3">@(isRtl ? "السياسات" : "Policies")</h5>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                    <li><a asp-area="Public" asp-controller="Policy" asp-action="Privacy">@(isRtl ? "سياسة الخصوصية" : "Privacy policy")</a></li>
+                    <li><a asp-area="Public" asp-controller="Policy" asp-action="OpenData">@(isRtl ? "سياسة البيانات المفتوحة" : "Open data policy")</a></li>
+                    <li><a asp-area="Public" asp-controller="Policy" asp-action="SharingData">@(isRtl ? "سياسة مشاركة البيانات" : "Data sharing policy")</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="fmo-footer-divider my-4"></div>
+        <p class="text-center small mb-0 opacity-90">
+            &copy; @DateTime.UtcNow.Year — @(isRtl ? "جميع الحقوق لمؤسسة الفجيرة للموارد الطبيعية" : "Fujairah Natural Resources Corporation. All rights reserved.")
+        </p>
+    </div>
+</footer>

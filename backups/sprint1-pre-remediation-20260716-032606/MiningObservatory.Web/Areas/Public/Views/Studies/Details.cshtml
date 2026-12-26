@@ -1,0 +1,15 @@
+@model StudyDetailsViewModel
+<partial name="_DetailHero" model="Model.Hero" />
+<div class="container py-4">
+    @if (!string.IsNullOrWhiteSpace(Model.CategoryName))
+    {
+        <p class="text-muted small mb-2">@(Model.IsRtl ? "التصنيف:" : "Category:") @Model.CategoryName</p>
+    }
+    <div class="study-body">@Html.Raw(Model.Body.Replace("\n", "<br />"))</div>
+</div>
+@{
+    ViewData["AttachmentsTitle"] = Model.IsRtl ? "مرفقات الدراسة" : "Study attachments";
+    ViewData["DownloadLabel"] = Model.IsRtl ? "تحميل" : "Download";
+}
+<partial name="_Attachments" model="Model.Attachments" />
+<p class="container pb-4"><a asp-action="Index" class="btn btn-link">@(Model.IsRtl ? "← العودة للدراسات" : "← Back to studies")</a></p>

@@ -1,0 +1,74 @@
+@model MiningObservatory.Web.ViewModels.Public.HomeIndexViewModel
+@{
+    var isRtl = Model.IsRtl;
+    ViewData["BodyClass"] = "public-home";
+    ViewData["IsRtl"] = isRtl;
+    var facilitiesDetailsUrl = Url.Action("Index", "Facilities", new { area = "Public" });
+    var logisticsDetailsUrl = facilitiesDetailsUrl;
+}
+
+<partial name="_HeroSection" model="Model" />
+
+<div class="fmo-home-body">
+    @if (Model.WorkforceNumbers != null)
+    {
+        <div class="animate-on-scroll">
+            <partial name="_NumbersSection" model="Model.WorkforceNumbers" />
+        </div>
+    }
+
+    <partial name="_WhyObservatorySection" />
+
+    @if (Model.MiningFacilitiesPreview != null)
+    {
+        <div class="bg-light animate-on-scroll fmo-home-section">
+            @{
+                ViewData["SectionTitle"] = isRtl ? "المرافق التعدينية" : "Mining facilities";
+                ViewData["DetailsUrl"] = facilitiesDetailsUrl;
+            }
+            <partial name="_HomeSectionHeader" />
+            <partial name="_SectionMetrics" model="Model.MiningFacilitiesPreview" />
+        </div>
+    }
+
+    <partial name="_ResearchStudiesSection" />
+
+    @if (Model.LogisticsCompanies != null)
+    {
+        <div class="animate-on-scroll fmo-home-section">
+            @{
+                ViewData["SectionTitle"] = isRtl ? "شركات الخدمات اللوجستية" : "Logistics companies";
+                ViewData["DetailsUrl"] = logisticsDetailsUrl;
+            }
+            <partial name="_HomeSectionHeader" />
+            <partial name="_SectionMetrics" model="Model.LogisticsCompanies" />
+        </div>
+    }
+
+    @if (Model.MiningMaps != null)
+    {
+        <div class="animate-on-scroll fmo-home-section">
+            <partial name="_MiningMaps" model="Model.MiningMaps" />
+        </div>
+    }
+
+    <div class="animate-on-scroll">
+        <partial name="_LatestNews" model="Model.LatestNews" />
+    </div>
+
+    <section class="fmo-inquiry py-5 animate-on-scroll" id="inquiry">
+        <div class="container" style="max-width: 560px;">
+            <h2 class="h4 fw-bold fmo-blue-heading mb-3">@(isRtl ? "استفسار / توصية" : "Inquiry / recommendation")</h2>
+            @if (TempData["InquirySuccess"] as bool? == true)
+            {
+                <div class="alert alert-success">@(isRtl ? "تم إرسال رسالتك بنجاح." : "Your message was sent successfully.")</div>
+            }
+            <partial name="_InquiryForm" model="new RecommendationFormViewModel()" />
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/public/public-shell.js" asp-append-version="true"></script>
+}

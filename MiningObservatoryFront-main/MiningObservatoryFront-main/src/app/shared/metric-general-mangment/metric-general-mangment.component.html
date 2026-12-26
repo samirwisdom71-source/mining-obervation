@@ -1,0 +1,257 @@
+<div class="container">
+    @if(showChangeAlert){
+    <div class="p-4 fixed z-50 shadow-lg container mb-4 text-sm text-yellow-800 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300"
+        role="alert">
+        <span class="font-medium"></span>{{'save_changes_warning' | translate}}
+    </div>
+    }
+    <form class="rounded-2xl" #SectionDataForm="ngForm">
+        <div class="mb-6">
+            <div class="flex items-center gap-5 my-2">
+                <label for="title" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                    {{'titleAr' | translate}}
+                </label>
+                <span class="min-w-max text-clight px-2 bg-gray-500 rounded-lg">
+                    {{maxTitleCharacters}} / {{remainingTitleCharacters}}
+                </span>
+            </div>
+            <input [maxlength]="maxTitleCharacters" (input)="updateRemainingNameCharacters()" required
+                [(ngModel)]="sectionData.title" name="title" type="text" id="default-input"
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary">
+        </div>
+        <div class="mb-6">
+            <div class="flex items-center gap-5 my-2">
+                <label for="title" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                    {{'titleEn' | translate}}
+                </label>
+                <span class="min-w-max text-clight px-2 bg-gray-500 rounded-lg">
+                    {{maxTitleCharacters}} / {{remainingTitleCharacters}}
+                </span>
+            </div>
+            <input [maxlength]="maxTitleCharacters" (input)="updateRemainingNameCharacters()" required
+                [(ngModel)]="sectionData.titleEn" name="titleEn" type="text" id="default-input"
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary">
+        </div>
+        <div class="mb-6">
+            <div class="flex items-center gap-5 my-2">
+                <label for="description" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                    {{'DescriptionAr' | translate}}
+                </label>
+                <span class="min-w-max text-clight px-2 bg-gray-500 rounded-lg">
+                    {{maxDescCharacters}} / {{remainingDescCharacters}}
+                </span>
+            </div>
+
+
+            <textarea [maxlength]="maxDescCharacters" (input)="updateRemainingDescCharacters()"
+                [(ngModel)]="sectionData.description" name="description" required id="message" rows="4"
+                class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-customOrange-primary focus:border-customorring-customOrange-primary dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary"
+                placeholder=""></textarea>
+
+        </div>
+        <div class="mb-6">
+            <div class="flex items-center gap-5 my-2">
+                <label for="description" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                    {{'DescriptionEn' | translate}}
+                </label>
+                <span class="min-w-max text-clight px-2 bg-gray-500 rounded-lg">
+                    {{maxDescCharacters}} / {{remainingDescCharacters}}
+                </span>
+            </div>
+
+
+            <textarea [maxlength]="maxDescCharacters" (input)="updateRemainingDescCharacters()"
+                [(ngModel)]="sectionData.descriptionEn" name="descriptionEn" required id="message" rows="4"
+                class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-customOrange-primary focus:border-customorring-customOrange-primary dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary"
+                placeholder=""></textarea>
+
+        </div>
+    </form>
+
+    @if(sectionData){
+
+    <div>
+        <app-chart [pageStaticId]="staticPageId" [chartData]="sectionData?.graphs[0]?.rows"
+            [graph]="sectionData?.graphs[0]" [chartType]="sectionData?.graphs[0]?.chartType"></app-chart>
+    </div>
+    }
+    <div class="">
+
+        <div class="flex justify-between items-center">
+            <div class="font-bold text-customGray-primary">
+                {{'cards'|translate}}
+            </div>
+            <button class="c-btn my-8 bg-customOrange-primary text-customOrange-primary px-5 "
+                (click)="addMetricCard()">
+                <span>
+                    {{'add'|translate}}
+                </span>
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+        <form [formGroup]="MetricCardFormTable">
+            <table formArrayName="rows" class="my-10"
+                class="w-full text-sm text-left rounded-t-2xl     rtl:text-right bg-customGray-light  text-customGray-dark dark:text-gray-400 table-auto">
+                <thead class="text-xs text-uppercase bg-customGray-light dark:bg-gray-700 dark:text-gray-400">
+                    <tr>
+                        <th>
+
+                        </th>
+                        <th tooltipPosition="top" scope="col" class="px-6 py-3 text-center">
+                            (40){{'maintitleAr' | translate}}
+                        </th>
+                        <th tooltipPosition="top" scope="col" class="px-6 py-3 text-center">
+                            (40) {{'maintitleEn' | translate}}
+                        </th>
+                        <th scope="col" class="px-6 py-3  text-center">
+                            {{'number' | translate}}
+                        </th>
+                        <th tooltipPosition="top" scope="col" class="px-6 py-3  text-center">
+                            (30) {{'subtitleAr' | translate}}
+                        </th>
+                        <th tooltipPosition="top" scope="col" class="px-6 py-3  text-center">
+                            (30) {{'subtitleEn' | translate}}
+                        </th>
+                        <th scope="col" class="px-6 py-3  text-center">
+
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="border">
+                    @for (row of rows.controls ;track row;let i = $index) {
+
+                    <tr [formGroupName]="i" class="bg-white border-b dark:bg-gray-800 dark:border-gray-700" scope="row">
+                        <td class="flex justify-center items-center px-6 py-3">
+                            <span (click)="DeleteMetricCard(i)" style="border-radius: 50%;"
+                                class="rounded-full w-3  h-3 flex justify-center items-center cursor-pointer bg-red-500 p-3">
+                                <i class="fa-solid fa-minus text-clight"></i>
+                            </span>
+                        </td>
+                        <td scope="col" class="px-6 py-3 text-center">
+                            <div>
+                                @if(isEditMode&&i==selectRowIndex){
+                                <input maxlength="40" formControlName="mainTitle" name="mainTitle" type="text"
+                                    id="mainTitel"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                                    placeholder="{{'maintitleAr' | translate}}" required />
+
+                                @if(row.get('mainTitle')?.touched && row.get('mainTitle')?.hasError('required')){
+                                <div class="text-red-500 text-xs">
+                                    {{'fieldRequired'|translate}}
+                                </div>
+                                }
+                                }@else{
+                                {{row.get('mainTitle').value}}
+                                }
+
+                            </div>
+                        </td>
+                        <td scope="col" class="px-6 py-3 text-center">
+                            <div>
+                                @if(isEditMode&&i==selectRowIndex){
+                                <input maxlength="40" formControlName="mainTitleEn" name="mainTitleEn" type="text"
+                                    id="mainTitel"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                                    placeholder="{{'maintitleEn' | translate}}" required />
+
+                                @if(row.get('mainTitleEn')?.touched && row.get('mainTitleEn')?.hasError('required')){
+                                <div class="text-red-500 text-xs">
+                                    {{'fieldRequired'|translate}}
+                                </div>
+                                }
+                                }@else{
+                                {{row.get('mainTitleEn').value}}
+                                }
+
+                            </div>
+                        </td>
+                        <td scope="col" class="px-6 py-3 text-center">
+                            @if(isEditMode&&i==selectRowIndex){
+
+                            <div class="flex flex-col items-center  justify-center">
+                                <div class="relative flex items-center max-w-[8rem]">
+
+                                    <input min="0" formControlName="value" type="number" name="value"
+                                        id="quantity-input" data-input-counter data-input-counter-min="1"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cusring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cusring-customOrange-primary"
+                                        placeholder="0" value="0" required />
+
+                                </div>
+                                @if(row.get('value')?.touched && row.get('value')?.hasError('required')){
+                                <div class="text-red-500 text-xs">
+                                    {{'fieldRequired'|translate}}
+                                </div>
+                                }
+                            </div>
+
+                            }@else{
+                            {{row.get('value').value}}
+                            }
+                        </td>
+                        <td scope="col" class="px-6 py-3 text-center">
+                            <div class="flex justify-center">
+                                @if(isEditMode&&i==selectRowIndex){
+
+                                <input maxlength="30" formControlName="subTitle" name="subTitle" type="text"
+                                    id="subTitel"
+                                    class="bg-gray-50 w-1/2 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block  p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                                    placeholder="{{'subtitleAr' | translate}}" required />
+
+
+                                }@else{
+                                {{row.get('subTitle').value}}
+                                }
+                            </div>
+                            @if(row.get('subTitle')?.touched && row.get('subTitle')?.hasError('required')){
+                            <div class="text-red-500 text-xs">
+                                {{'fieldRequired'|translate}}
+                            </div>
+                            }
+                        </td>
+                        <td scope="col" class="px-6 py-3 text-center">
+                            <div class="flex justify-center">
+                                @if(isEditMode&&i==selectRowIndex){
+
+                                <input maxlength="30" formControlName="subTitleEn" name="subTitleEn" type="text"
+                                    id="subTitleEn"
+                                    class="bg-gray-50 w-1/2 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block  p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                                    placeholder="{{'subtitleEn' | translate}}" required />
+
+
+                                }@else{
+                                {{row.get('subTitleEn').value}}
+                                }
+                            </div>
+                            @if(row.get('subTitleEn')?.touched && row.get('subTitleEn')?.hasError('required')){
+                            <div class="text-red-500 text-xs">
+                                {{'fieldRequired'|translate}}
+                            </div>
+                            }
+                        </td>
+                        <td scope="col" class="px-6 py-3 text-center">
+                            <div class="flex gap-3">
+                                @if(isEditMode&&i==selectRowIndex){
+                                <button
+                                    [disabled]="row.get('subTitle')?.hasError('required')||row.get('subTitle')?.invalid"
+                                    class="c-btn bg-customOrange-primary text-clight" (click)="saveNewRow(i)">
+                                    {{'save'|translate}}
+                                </button>
+                                }
+
+                                <button class="c-btn bg-customOrange-light rounded-full text-clight"
+                                    (click)="ediRow(i)">
+                                    <i class="fa-solid fa-pen text-customGreen-dark"></i>
+                                </button>
+                            </div>
+
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+            <button class="c-btn  bg-customOrange-primary my-5" type="button" [disabled]="MetricCardFormTable.invalid"
+                (click)="saveChanges()">{{'save'|translate}}</button>
+        </form>
+    </div>
+
+</div>

@@ -1,0 +1,35 @@
+@inherits LayoutComponentBase
+@using System.Globalization
+
+<div class="portal-admin portal-company-shell @(IsRtl ? "portal-rtl" : "portal-ltr")" dir="@(IsRtl ? "rtl" : "ltr")">
+    <header class="portal-company-topbar">
+        <a href="/" class="portal-company-brand">
+            <img src="@(IsRtl ? "/images/logo.png" : "/images/ltr_logo.png")"
+                 alt="@(IsRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory")"
+                 class="portal-company-logo" />
+            <span class="portal-company-brand-text">@(IsRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory")</span>
+        </a>
+        <div class="portal-company-topbar-actions">
+            <CultureSwitcher />
+            <a href="/" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-house-door me-1"></i>
+                @(IsRtl ? "الموقع العام" : "Public site")
+            </a>
+            <PortalUserMenu IsRtl="@IsRtl" />
+        </div>
+    </header>
+    <main class="portal-company-main">
+        <PortalErrorBoundary IsRtl="@IsRtl">
+            @Body
+        </PortalErrorBoundary>
+    </main>
+    <ToastContainer />
+    <ModalHost />
+    <ConfirmDialog />
+    <LoadingOverlay />
+</div>
+
+@code {
+    private bool IsRtl =>
+        CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+}

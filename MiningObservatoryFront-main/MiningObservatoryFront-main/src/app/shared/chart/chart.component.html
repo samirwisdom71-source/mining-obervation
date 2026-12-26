@@ -1,0 +1,443 @@
+<div class="flex flex-col gap-3">
+    <h1 class="font-bold text-lg text-customBlue-primary">
+        {{'chart'|translate}}
+    </h1>
+    <div class="flex gap-5 items-center">
+        <span class="text-customGray-dark">
+            {{'Chart Type (Simple)'|translate}}
+        </span>
+        <div (click)="selectChartType('pie-borderRadius')"
+            [ngClass]="chartType== 'pie-borderRadius'?'bg-customOrange-light':''"
+            class="g-shadow  cursor-pointer p-3 border-3 rounded-lg ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M16.18 19.6L14.17 16.12C15.15 15.4 15.83 14.28 15.97 13H20C19.9175 14.3207 19.5295 15.6042 18.8666 16.7495C18.2037 17.8947 17.2841 18.8705 16.18 19.6ZM13 7.03V3C17.3 3.26 20.74 6.7 21 11H16.97C16.858 9.98559 16.4037 9.03961 15.6821 8.31796C14.9604 7.5963 14.0145 7.14203 13 7.03ZM7.00004 12.5C7.00004 13.14 7.13004 13.75 7.38004 14.3L3.90004 16.31C3.30416 15.1286 2.99578 13.8232 3.00004 12.5C3.00004 7.97 6.54004 4.27 11 4V8.03C8.75004 8.28 7.00004 10.18 7.00004 12.5ZM11.5 21C8.53004 21 5.92004 19.5 4.40004 17.18L7.88004 15.17C8.29639 15.7389 8.84138 16.2012 9.47052 16.5193C10.0997 16.8373 10.7951 17.002 11.5 17C12.14 17 12.75 16.87 13.3 16.62L15.31 20.1C14.16 20.68 12.87 21 11.5 21Z"
+                    fill="#F7932B" />
+            </svg>
+        </div>
+        <div (click)="selectChartType('pie')" [ngClass]="chartType== 'pie'?'bg-customOrange-light':''"
+            class="g-shadow  cursor-pointer p-3 border-3 rounded-lg ">
+            <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M11.75 2.74491C11.75 2.62891 11.65 2.53691 11.534 2.54891C9.19384 2.7881 7.02565 3.88702 5.44914 5.63293C3.87263 7.37883 2.99994 9.64755 3 11.9999C2.99999 13.8819 3.55897 15.7215 4.60603 17.2854C5.65309 18.8492 7.14106 20.0668 8.88116 20.7837C10.6213 21.5006 12.5351 21.6845 14.3799 21.3121C16.2247 20.9397 17.9173 20.0277 19.243 18.6919C19.2624 18.6723 19.2774 18.6488 19.2871 18.623C19.2968 18.5972 19.301 18.5696 19.2994 18.5421C19.2978 18.5146 19.2904 18.4877 19.2778 18.4632C19.2652 18.4387 19.2475 18.4172 19.226 18.3999L12.029 12.5829C11.942 12.5127 11.8718 12.4239 11.8235 12.323C11.7752 12.2221 11.7501 12.1117 11.75 11.9999V2.74491Z"
+                    fill="#F7932B" />
+                <path
+                    d="M20.17 17.2338C20.26 17.3068 20.394 17.2878 20.458 17.1898C21.2876 15.9216 21.8 14.4725 21.952 12.9648C21.9545 12.9375 21.9513 12.9099 21.9425 12.8839C21.9337 12.8578 21.9196 12.834 21.9011 12.8137C21.8825 12.7935 21.8599 12.7773 21.8348 12.7663C21.8096 12.7553 21.7825 12.7497 21.755 12.7498H15.187C15.1458 12.7499 15.1055 12.7627 15.0719 12.7865C15.0382 12.8104 15.0127 12.844 14.9989 12.8829C14.9851 12.9218 14.9837 12.964 14.9948 13.0037C15.0059 13.0434 15.029 13.0787 15.061 13.1048L20.17 17.2338ZM21.755 11.2498C21.871 11.2498 21.963 11.1498 21.952 11.0338C21.73 8.85886 20.7646 6.82706 19.2186 5.28115C17.6727 3.73525 15.6409 2.76984 13.466 2.54779C13.4386 2.54514 13.4109 2.54826 13.3848 2.55696C13.3586 2.56567 13.3346 2.57976 13.3142 2.59832C13.2939 2.61689 13.2777 2.63951 13.2666 2.66474C13.2555 2.68997 13.2499 2.71724 13.25 2.74479V10.9498C13.25 11.0294 13.2816 11.1057 13.3379 11.1619C13.3941 11.2182 13.4704 11.2498 13.55 11.2498H21.755Z"
+                    fill="#F7932B" />
+            </svg>
+        </div>
+        <div (click)="selectChartType('bar')" [ngClass]="chartType== 'bar'?'bg-customOrange-light':''"
+            class="g-shadow  cursor-pointer p-3 border-3 rounded-lg ">
+            <svg width=" 24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M20 13.75C20 13.5511 19.921 13.3603 19.7803 13.2197C19.6397 13.079 19.4489 13 19.25 13H16.25C16.0511 13 15.8603 13.079 15.7197 13.2197C15.579 13.3603 15.5 13.5511 15.5 13.75V20.5H14V4.25C14 3.522 13.998 3.05 13.952 2.704C13.908 2.379 13.837 2.277 13.78 2.22C13.723 2.163 13.621 2.092 13.296 2.048C12.949 2.002 12.478 2 11.75 2C11.022 2 10.55 2.002 10.204 2.048C9.879 2.092 9.777 2.163 9.72 2.22C9.663 2.277 9.592 2.379 9.548 2.704C9.502 3.051 9.5 3.522 9.5 4.25V20.5H8V8.75C8 8.55109 7.92098 8.36032 7.78033 8.21967C7.63968 8.07902 7.44891 8 7.25 8H4.25C4.05109 8 3.86032 8.07902 3.71967 8.21967C3.57902 8.36032 3.5 8.55109 3.5 8.75V20.5H1.75C1.55109 20.5 1.36032 20.579 1.21967 20.7197C1.07902 20.8603 1 21.0511 1 21.25C1 21.4489 1.07902 21.6397 1.21967 21.7803C1.36032 21.921 1.55109 22 1.75 22H21.75C21.9489 22 22.1397 21.921 22.2803 21.7803C22.421 21.6397 22.5 21.4489 22.5 21.25C22.5 21.0511 22.421 20.8603 22.2803 20.7197C22.1397 20.579 21.9489 20.5 21.75 20.5H20V13.75Z"
+                    fill="#F7932B" />
+            </svg>
+        </div>
+    </div>
+    <div class="flex  gap-5 items-center">
+        <span class="text-customGray-dark">
+            {{'Chart Type (Complex)'|translate}}
+        </span>
+        <div class="flex gap-4">
+            <div (click)="selectChartType('LabelBarChart')"
+                [ngClass]="chartType== 'LabelBarChart'?'bg-customOrange-light':''"
+                class="g-shadow  cursor-pointer p-3 border-3 rounded-lg ">
+                <i class="fa-solid fa-chart-column text-2xl text-customOrange-primary"></i>
+            </div>
+            <div (click)="selectChartType('line-stack')" [ngClass]="chartType== 'line-stack'?'bg-customOrange-light':''"
+                class="g-shadow  cursor-pointer p-3 border-3 rounded-lg ">
+                <i class="fa-solid fa-chart-line text-2xl text-customOrange-primary"></i>
+            </div>
+            <div (click)="selectChartType('SelfComparativeTimeBarChart')"
+                [ngClass]="chartType== 'SelfComparativeTimeBarChart'?'bg-customOrange-light':''"
+                class="g-shadow  cursor-pointer p-3 border-3 rounded-lg ">
+                <svg width=" 24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M20 13.75C20 13.5511 19.921 13.3603 19.7803 13.2197C19.6397 13.079 19.4489 13 19.25 13H16.25C16.0511 13 15.8603 13.079 15.7197 13.2197C15.579 13.3603 15.5 13.5511 15.5 13.75V20.5H14V4.25C14 3.522 13.998 3.05 13.952 2.704C13.908 2.379 13.837 2.277 13.78 2.22C13.723 2.163 13.621 2.092 13.296 2.048C12.949 2.002 12.478 2 11.75 2C11.022 2 10.55 2.002 10.204 2.048C9.879 2.092 9.777 2.163 9.72 2.22C9.663 2.277 9.592 2.379 9.548 2.704C9.502 3.051 9.5 3.522 9.5 4.25V20.5H8V8.75C8 8.55109 7.92098 8.36032 7.78033 8.21967C7.63968 8.07902 7.44891 8 7.25 8H4.25C4.05109 8 3.86032 8.07902 3.71967 8.21967C3.57902 8.36032 3.5 8.55109 3.5 8.75V20.5H1.75C1.55109 20.5 1.36032 20.579 1.21967 20.7197C1.07902 20.8603 1 21.0511 1 21.25C1 21.4489 1.07902 21.6397 1.21967 21.7803C1.36032 21.921 1.55109 22 1.75 22H21.75C21.9489 22 22.1397 21.921 22.2803 21.7803C22.421 21.6397 22.5 21.4489 22.5 21.25C22.5 21.0511 22.421 20.8603 22.2803 20.7197C22.1397 20.579 21.9489 20.5 21.75 20.5H20V13.75Z"
+                        fill="#F7932B" />
+                </svg>
+            </div>
+            <div (click)="selectChartType('SelfComparativeTimeBarChartHorizontalType')"
+                [ngClass]="chartType== 'SelfComparativeTimeBarChartHorizontalType'?'bg-customOrange-light':''"
+                class="g-shadow  cursor-pointer p-3 border-3 rounded-lg ">
+                <i class="fa-solid fa-chart-bar  text-2xl text-customOrange-primary"></i>
+            </div>
+        </div>
+    </div>
+    <div class="g-shadow border-lg p-5 min-h-80">
+        @if(chartType=='LabelBarChart'){
+        <div echarts [options]="labelBarChartOpthions"> </div>
+        }@else if(chartType=='line-stack'){
+        <div echarts [options]="lineStackChartData"> </div>
+        }@else if(chartType=='SelfComparativeTimeBarChart'){
+        <div echarts [options]="SelfComparativeTimeBarChartOpthions"> </div>
+        } @else if(chartType=='SelfComparativeTimeBarChartHorizontalType'){
+        <div echarts [options]="SelfComparativeTimeBarChartHorizontalOpthions"> </div>
+        }
+        <!-- simple chart -->
+        @else{
+        <ng-container
+            *ngTemplateOutlet="chartTemplate; 
+                                      context: { chartType: chartType, chartData: rows, legend: legend, chartMeta: chartMeta }">
+        </ng-container>
+        }
+    </div>
+    <div class="md:flex">
+        <ul
+            class="flex-column space-y space-y-4 text-sm font-medium text-gray-500 dark:text-gray-400 md:me-4 mb-4 md:mb-0">
+            <li>
+                <a [ngClass]=" tabType =='TitelConfig'?'text-white bg-customOrange-primary  inline-flex cursor-pointer items-center px-4 py-3 rounded-lg':'inline-flex cursor-pointer items-center px-4 py-3 rounded-lg hover:text-gray-900 bg-gray-50 hover:bg-gray-100 w-full dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white'"
+                    (click)="setTabType('TitelConfig')" aria-current="page">
+                    <span class="flex items-center gap-5 w-40">
+                        <i class="fa-solid fa-location-pin"></i>
+                        <span>
+                            {{'title'|translate}}
+                        </span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a (click)="setTabType('legendConfig')"
+                    [ngClass]="tabType == 'legendConfig' 
+                 ? 'text-white bg-customOrange-primary inline-flex cursor-pointer items-center px-4 py-3 rounded-lg' 
+                 : 'inline-flex cursor-pointer items-center px-4 py-3 rounded-lg hover:text-gray-900 bg-gray-50 hover:bg-gray-100 w-full dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white'">
+                    <span class="flex items-center gap-5 w-40">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>{{ 'Legend Settings' | translate }}</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a (click)="setTabType('setValues')"
+                    [ngClass]="tabType =='setValues'?'text-white bg-customOrange-primary inline-flex cursor-pointer items-center px-4 py-3 rounded-lg':'inline-flex cursor-pointer items-center px-4 py-3 rounded-lg hover:text-gray-900 bg-gray-50 hover:bg-gray-100 w-full dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white'">
+                    <span class="flex items-center gap-5 w-40">
+                        <i class="fa-solid fa-table"></i>
+                        <span>
+                            {{'chart_values'|translate}}
+                        </span>
+                    </span>
+                </a>
+            </li>
+
+
+
+        </ul>
+        @switch(tabType){
+        @case("TitelConfig"){
+        <div
+            class="p-6 bg-white g-shadow text-medium text-gray-500 dark:text-gray-400 dark:bg-gray-800 rounded-lg w-full">
+            <h3 class="font-bold text-2xl text-customGray-primary dark:text-white">{{'title'|translate}}</h3>
+            <form #configTitleForm="ngForm" (submit)="submitTitleConfig()">
+                @if(configTitleForm.dirty){
+                <div class="bg-yellow-100 p-5 rounded-lg">
+                    {{'You have unsaved changes. Please save the form before leaving.'|translate}}
+                </div>
+                }
+                <div class="my-6">
+                    <label for="default-input" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                        {{'Chart Title Ar (60).'|translate}}
+                    </label>
+                    <input maxlength="60" #titelInput="ngModel" type="text" [(ngModel)]="titleConfig.title" name="title"
+                        required id="title"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary">
+                    @if(titelInput.touched && titelInput.invalid){
+                    <span class="text-red-500 text-xs">
+                        {{'fieldRequired'|translate}}
+                    </span>
+                    }
+                </div>
+                <div class="my-6">
+                    <label for="default-input" class="block mb-2 text-sm font-medium text-gray-600 dark:text-white">
+                        {{'Chart Title En (60).'|translate}}
+                    </label>
+                    <input maxlength="60" #titelInput="ngModel" type="text" [(ngModel)]="titleConfig.titleEn"
+                        name="titleEn" required id="titleEn"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary">
+                    @if(titelInput.touched && titelInput.invalid){
+                    <span class="text-red-500 text-xs">
+                        {{'fieldRequired'|translate}}
+                    </span>
+                    }
+                </div>
+                <div class="my-5">
+                    <h2>
+                        {{'Title Formatting'|translate}}
+                    </h2>
+                    <div class="flex gap-5 items-center my-5 w-full">
+                        <div class="flex w-4/12 flex-col gap-2">
+
+                            <label>
+                                {{'Horizontal'|translate}} </label>
+                            <select [(ngModel)]="titleConfig.left" name="left" #leftInput="ngModel"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary">
+                                <option value="left">Left</option>
+                                <option value="center">Center</option>
+                                <option value="right">Right</option>
+                            </select>
+                        </div>
+                        <div class="flex w-2/5 flex-col gap-2">
+                            <label>
+                                {{'Vertical'|translate}}
+                            </label>
+                            <select class="w-4/12" name="top" [(ngModel)]="titleConfig.top"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-customorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-customorring-customOrange-primary">
+                                <option value="top">Top</option>
+                                <option value="bottom">Bottom</option>
+                            </select>
+                        </div>
+                        <div class="flex w-3/12 flex-col gap-2">
+                            <label for="favcolor"> {{'chooseColor'|translate}}</label>
+                            <input type="color" name="color" id="favcolor" [(ngModel)]="titleConfig.color"
+                                value="#ff0000">
+                        </div>
+                        <div class="w-full">
+                            <!-- Text Input -->
+                            <input type="number" max="50" name="fontSize" [(ngModel)]="titleConfig.fontSize"
+                                class="w-full mb-3 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-center" />
+                        </div>
+                    </div>
+                </div>
+                <button type="submit"
+                    class="c-btn bg-customOrange-primary text-clight px-5 my-2">{{'save'|translate}}</button>
+            </form>
+        </div>
+        }
+        @case("legendConfig") {
+        <div
+            class="p-6 bg-white g-shadow text-medium text-gray-500 dark:text-gray-400 dark:bg-gray-800 rounded-lg w-full">
+            <h3 class="font-bold text-2xl text-customGray-primary dark:text-white mb-5">{{ 'Legend Configuration' |
+                translate }}
+            </h3>
+
+            <form class="space-y-5" #legendForm="ngForm" (ngSubmit)="submitLegendConfig(legendForm)">
+                @if(legendForm?.dirty){
+                <div class="bg-yellow-100 p-5 rounded-lg">
+                    {{'You have unsaved changes. Please save the form before leaving.'|translate}}
+                </div>
+                }
+                <div>
+                    <label class="block mb-2 text-sm font-medium">{{ 'Legend Position (Horizontal)' | translate
+                        }}</label>
+                    <select [(ngModel)]="legend.left" name="legendLeft" class="form-select w-full">
+                        <option value="left">{{ 'Left' | translate }}</option>
+                        <option value="center">{{ 'Center' | translate }}</option>
+                        <option value="right">{{ 'Right' | translate }}</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block mb-2 text-sm font-medium">{{ 'Legend Position (Vertical)' | translate }}</label>
+                    <select [(ngModel)]="legend.top" name="legendTop" class="form-select w-full">
+                        <option value="top">{{ 'Top' | translate }}</option>
+                        <option value="middle">{{ 'Middle' | translate }}</option>
+                        <option value="bottom">{{ 'Bottom' | translate }}</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm font-medium">{{ 'Orientation' | translate }}</label>
+                    <select [(ngModel)]="legend.orient" name="legendOrient" class="form-select w-full">
+                        <option value="horizontal">{{ 'Horizontal' | translate }}</option>
+                        <option value="vertical">{{ 'Vertical' | translate }}</option>
+                    </select>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" id="legendVisible" [(ngModel)]="legend.show" name="legendShow" />
+                    <label for="legendVisible" class="text-sm font-medium">{{ 'Show Legend' | translate }}</label>
+                </div>
+
+                <button type="submit" class="c-btn bg-customOrange-primary text-clight px-5 my-2">
+                    {{ 'save' | translate }}
+                </button>
+            </form>
+
+        </div>
+        }
+
+        @case("setValues"){
+        <div
+            class="p-6 bg-white g-shadow text-medium text-gray-500 dark:text-gray-400 dark:bg-gray-800 rounded-lg w-full">
+
+            <p class="mb-2">
+                @if(chartType=='LabelBarChart'||chartType=='line-stack'||chartType=='SelfComparativeTimeBarChart'||chartType=='SelfComparativeTimeBarChartHorizontalType'){
+                <app-dynamic-chart [chartType]="chartType" [graph]="graph" [chartData]="chartData"></app-dynamic-chart>
+                }
+                @else{
+            <div>
+                <div class="flex justify-between items-center">
+                    <div>
+                        <div class="font-bold text-customGray-primary dark:text-white">
+                            {{'chart_values'|translate}}
+                        </div>
+                    </div>
+                    <button class="c-btn bg-customOrange-primary text-clight px-5 my-2" (click)="addRow()">
+                        <span>
+                            {{'Add'|translate}}
+                        </span>
+                        <span>
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </button>
+                </div>
+                <form [formGroup]="dataSetForm">
+                    <table formArrayName="rows" class="my-10 g-shadow"
+                        class="w-full text-sm text-left rounded-t-2xl     rtl:text-right bg-customGray-light  text-customGray-dark dark:text-gray-400 table-auto">
+                        <thead class="text-xs text-uppercase bg-customGray-light dark:bg-gray-700 dark:text-gray-400">
+                            <tr>
+                                <th>
+
+                                </th>
+                                <th scope="col" class="px-6 py-3 text-center">
+                                    {{'name'|translate}}
+                                </th>
+                                <th scope="col" class="px-6 py-3  text-center">
+                                    {{'chart_values'|translate}}
+                                </th>
+                                <th scope="col" class="px-6 py-3  text-center">
+
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="border">
+                            @for (row of rows.controls ;track row;let i = $index) {
+
+                            <tr [formGroupName]="i" class="bg-white border-b dark:bg-gray-800 dark:border-gray-700"
+                                scope="row">
+
+
+                                <td class="flex justify-center items-center px-6 py-3">
+                                    <span (click)="DeleteDataSet(i)" style="border-radius: 50%;"
+                                        class="rounded-full w-3  h-3 flex justify-center items-center cursor-pointer bg-red-500 p-3">
+                                        <i class="fa-solid fa-minus text-clight"></i>
+                                    </span>
+                                </td>
+
+                                <td scope="col" class="px-6 py-3 text-center">
+                                    <div>
+                                        @if(isEditMode&&i==selectRowIndex){
+                                        <input formControlName="name" type="text" id="name"
+                                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                                            placeholder="{{'title' | translate}}" required />
+
+                                        @if(row.get('name')?.touched && row.get('name')?.hasError('required')){
+                                        <div class="text-red-500 text-xs">
+                                            {{'fieldRequired'|translate}}
+                                        </div>
+                                        }
+                                        }@else{
+                                        {{row.get('name').value}}
+                                        }
+
+                                    </div>
+                                </td>
+                                <td scope="col" class="px-6 py-3 text-center">
+                                    <div class="flex justify-center">
+                                        @if(isEditMode&&i==selectRowIndex){
+
+                                        <input formControlName="value" type="text" id="value"
+                                            class="bg-gray-50 w-1/2 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-customOrange-primary focus:border-cutomorring-customOrange-primary block  p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-customOrange-primary dark:focus:border-cutomorring-customOrange-primary"
+                                            placeholder="{{'values'|translate}}" required />
+
+                                        }
+                                        @else{
+                                        {{row.get('value').value}}
+                                        }
+                                    </div>
+                                    @if(row.get('value')?.touched && row.get('value')?.hasError('required')){
+                                    <div class="text-red-500 text-xs">
+                                        {{'fieldRequired'|translate}}
+                                    </div>
+                                    }
+                                </td>
+                                <td scope="col" class="px-6 py-3 text-center">
+                                    <div class="flex gap-3">
+                                        @if(isEditMode&&i==selectRowIndex){
+                                        <button
+                                            [disabled]="row.get('value')?.hasError('required')||row.get('value')?.invalid"
+                                            class="c-btn bg-customOrange-primary text-clight" (click)="saveNewRow(i)">
+                                            {{'save'|translate}}
+                                        </button>
+                                        }
+
+                                        <button class="c-btn bg-customOrange-light rounded-full text-clight"
+                                            (click)="ediRow(i)">
+                                            <i class="fa-solid fa-pen text-customGreen-dark"></i>
+                                        </button>
+                                    </div>
+
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </form>
+            </div>
+            }
+            </p>
+        </div>
+        }
+        @case("legendConfig") {
+        <div
+            class="p-6 bg-white g-shadow text-medium text-gray-500 dark:text-gray-400 dark:bg-gray-800 rounded-lg w-full">
+            <h3 class="font-bold text-2xl text-customGray-primary dark:text-white mb-5">{{ 'Legend Configuration' |
+                translate }}
+            </h3>
+
+            <form class="space-y-5">
+                <div>
+                    <label class="block mb-2 text-sm font-medium">{{ 'Legend Position (Horizontal)' | translate
+                        }}</label>
+                    <select [(ngModel)]="legend.left" name="legendLeft" class="form-select w-full">
+                        <option value="left">{{ 'Left' | translate }}</option>
+                        <option value="center">{{ 'Center' | translate }}</option>
+                        <option value="right">{{ 'Right' | translate }}</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block mb-2 text-sm font-medium">{{ 'Legend Position (Vertical)' | translate }}</label>
+                    <select [(ngModel)]="legend.top" name="legendTop" class="form-select w-full">
+                        <option value="top">{{ 'Top' | translate }}</option>
+                        <option value="middle">{{ 'Middle' | translate }}</option>
+                        <option value="bottom">{{ 'Bottom' | translate }}</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block mb-2 text-sm font-medium">{{ 'Orientation' | translate }}</label>
+                    <select [(ngModel)]="legend.orient" name="legendOrient" class="form-select w-full">
+                        <option value="horizontal">{{ 'Horizontal' | translate }}</option>
+                        <option value="vertical">{{ 'Vertical' | translate }}</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" id="legendVisible" [(ngModel)]="legend.show" name="legendShow" />
+                    <label for="legendVisible" class="text-sm font-medium">{{ 'Show Legend' | translate }}</label>
+                </div>
+            </form>
+        </div>
+        }
+
+        }
+        <ng-template #chartTemplate let-chartType="chartType" let-chartData="chartData" legend="legend">
+            @switch(chartType){
+            @case("pie"){
+            <div>
+                <div echarts [options]="getChartOption('pie', chartData, legend)"> </div>
+            </div>
+            }
+            @case("pie-borderRadius"){
+            <div>
+                <div echarts [options]="getChartOption('pie-borderRadius', chartData, legend)"> </div>
+            </div>
+            }
+            @case("bar"){
+            <div>
+                <div echarts [options]="getChartOption('bar', chartData, legend)"> </div>
+            </div>
+            }
+            }
+        </ng-template>
+    </div>
+</div>

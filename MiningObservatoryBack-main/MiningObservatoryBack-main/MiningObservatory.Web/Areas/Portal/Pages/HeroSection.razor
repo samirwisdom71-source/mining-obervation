@@ -1,0 +1,81 @@
+@page "/portal/heroSection"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@inject IPortalHeroVideoService HeroVideo
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "قسم البطل" : "Hero section")</PageTitle>
+
+<h1 class="h4 mb-3">@(IsRtl ? "إدارة فيديو الصفحة الرئيسية" : "Home hero video")</h1>
+
+<div class="portal-card p-3">
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <label class="form-label">@(IsRtl ? "رفع فيديو (MP4، حتى 20MB)" : "Upload video (MP4, max 20MB)")</label>
+            <InputFile OnChange="OnVideoSelected" accept="video/mp4,video/webm" class="form-control" />
+            @if (!string.IsNullOrEmpty(_error)) { <div class="text-danger small mt-1">@_error</div> }
+            @if (_uploading)
+            {
+                <div class="progress mt-2"><div class="progress-bar" style="width:@_progress%"></div></div>
+            }
+        </div>
+        <div class="col-lg-7">
+            @if (!string.IsNullOrEmpty(_videoUrl))
+            {
+                <video class="w-100 rounded" controls src="@_videoUrl"></video>
+            }
+            else
+            {
+                <EmptyState Title="@(IsRtl ? "لا فيديو" : "No video")" Message="@(IsRtl ? "ارفع فيديو للعرض على الصفحة الرئيسية" : "Upload a video for the home page")" />
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private string _videoUrl = "";
+    private string? _error;
+    private bool _uploading;
+    private int _progress;
+
+    protected override void OnInitialized()
+    {
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "فيديو البطل" : "Hero video", null)!);
+        _videoUrl = HeroVideo.GetStreamUrl(AppSettings.Value.ApiUrl ?? "");
+    }
+
+    private async Task OnVideoSelected(InputFileChangeEventArgs e)
+    {
+        _error = null;
+        var file = InputFileChange.FirstOrDefault(e);
+        if (file is null)
+            return;
+
+        _uploading = true;
+        _progress = 30;
+        try
+        {
+            var (ok, err) = await HeroVideo.UploadAsync(file);
+            _progress = 100;
+            if (ok)
+            {
+                _videoUrl = HeroVideo.GetStreamUrl(AppSettings.Value.ApiUrl ?? "");
+                Toasts.Success(IsRtl ? "تم تحميل الفيديو" : "Video uploaded");
+            }
+            else
+            {
+                _error = err;
+                Toasts.Error(err ?? "Upload failed");
+            }
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+            Toasts.Error(ex.Message);
+        }
+        finally
+        {
+            _uploading = false;
+        }
+    }
+}

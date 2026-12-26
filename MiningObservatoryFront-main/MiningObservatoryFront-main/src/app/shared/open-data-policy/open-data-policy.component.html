@@ -1,0 +1,52 @@
+<div class="container">
+    <div class="border-2 border-gray-200 rounded-lg my-32">
+        <div>
+            <img src="images/EEEEE.png" class="w-full" />
+        </div>
+
+        <!-- 👇 ADD dir="rtl" for Arabic layout -->
+        <div dir="rtl" class="flex flex-col gap-8 p-5 text-right">
+            <header class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-customBlue-primary">
+                    {{ 'openDataPolicy.title' | translate }}
+                </h1>
+            </header>
+
+            <h2 class="text-xl font-bold text-customBlue-primary">
+                {{ 'openDataPolicy.arabicTitle' | translate }}
+            </h2>
+
+            <p class="leading-8">
+                {{ 'openDataPolicy.intro' | translate }}
+            </p>
+
+            <h3 class="text-lg font-bold text-customBlue-primary">
+                {{ 'openDataPolicy.scopeTitle' | translate }}
+            </h3>
+            <ul class="list-disc flex flex-col gap-2 pr-6">
+                <li>{{ 'openDataPolicy.scope1' | translate }}</li>
+                <li>{{ 'openDataPolicy.scope2' | translate }}</li>
+                <li>{{ 'openDataPolicy.scope3' | translate }}</li>
+            </ul>
+
+            <h3 class="text-lg font-bold text-customBlue-primary">
+                {{ 'openDataPolicy.usageTitle' | translate }}
+            </h3>
+            <ul class="list-disc flex flex-col gap-2 pr-6">
+                <li>{{ 'openDataPolicy.usage1' | translate }}</li>
+                <li>{{ 'openDataPolicy.usage2' | translate }}</li>
+                <li>{{ 'openDataPolicy.usage3' | translate }}</li>
+            </ul>
+
+            <h3 class="text-lg font-bold text-customBlue-primary">
+                {{ 'openDataPolicy.disclaimerTitle' | translate }}
+            </h3>
+            <ul class="list-disc flex flex-col gap-2 pr-6">
+                <li>{{ 'openDataPolicy.disclaimer1' | translate }}</li>
+                <li>{{ 'openDataPolicy.disclaimer2' | translate }}</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<app-footer></app-footer>

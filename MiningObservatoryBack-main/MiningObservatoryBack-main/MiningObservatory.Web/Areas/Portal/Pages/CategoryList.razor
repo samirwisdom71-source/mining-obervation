@@ -1,0 +1,74 @@
+@page "/portal/category-list"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@inject IPortalStudiesAdminService StudiesAdmin
+@inject IModalService Modal
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "فئات الدراسات" : "Study categories")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">@(IsRtl ? "فئات الدراسات" : "Study categories")</h1>
+    <a class="btn btn-primary btn-sm" href="/portal/studies-category">@(IsRtl ? "إضافة فئة" : "Add category")</a>
+</div>
+
+<AdminDataGrid TItem="CategoryRow" Items="_rows" IsLoading="_loading"
+               EmptyTitle="@(IsRtl ? "لا توجد فئات" : "No categories")"
+               Columns="_columns"
+               RowActions="RowActions" />
+
+@code {
+    private sealed record CategoryRow(int Id, string Name, string NameEn);
+
+    private bool _loading = true;
+    private List<CategoryRow> _rows = [];
+    private List<DataGridColumn<CategoryRow>> _columns = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _columns =
+        [
+            new() { Header = IsRtl ? "الاسم (عربي)" : "Name (AR)", ValueSelector = r => r.Name },
+            new() { Header = IsRtl ? "الاسم (إنجليزي)" : "Name (EN)", ValueSelector = r => r.NameEn }
+        ];
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "الدراسات" : "Studies", "/portal/studiesAndResearch-managemnet"), (IsRtl ? "الفئات" : "Categories", null)!);
+        await LoadAsync();
+    }
+
+    private RenderFragment<CategoryRow> RowActions => row => @<text>
+        <GridIconLink Href="@($"/portal/studies-category/{row.Id}")" Title="@(IsRtl ? "تعديل" : "Edit")" />
+        <GridIconButton Title="@(IsRtl ? "حذف" : "Delete")" OnClick="@(() => DeleteAsync(row.Id))" />
+    </text>;
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        try
+        {
+            var cats = await StudiesAdmin.GetCategoriesAsync();
+            _rows = cats.Select(c => new CategoryRow(c.Id, c.Name, c.NameEn)).ToList();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _loading = false; }
+    }
+
+    private async Task DeleteAsync(int id)
+    {
+        var ok = await Modal.ConfirmAsync(new ConfirmDialogOptions
+        {
+            Title = IsRtl ? "تأكيد" : "Confirm",
+            Message = IsRtl ? "حذف الفئة؟" : "Delete category?",
+            ConfirmText = IsRtl ? "حذف" : "Delete",
+            CancelText = IsRtl ? "إلغاء" : "Cancel"
+        });
+        if (!ok) return;
+        try
+        {
+            await StudiesAdmin.DeleteCategoryAsync(id);
+            Toasts.Success(IsRtl ? "تم الحذف" : "Deleted");
+            await LoadAsync();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+    }
+}

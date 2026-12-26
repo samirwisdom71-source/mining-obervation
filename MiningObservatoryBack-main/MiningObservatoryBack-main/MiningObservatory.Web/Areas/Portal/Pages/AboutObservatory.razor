@@ -1,0 +1,272 @@
+@page "/portal/about-observatory"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@inject ISiteContentService SiteContent
+
+<PageTitle>@(IsRtl ? "عن المرصد" : "About observatory")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "عن المرصد" : "About the observatory")</h1>
+<p class="text-muted small mb-3">
+    @(IsRtl
+        ? "إدارة نصوص وصورة قسم عن المرصد على الصفحة الرئيسية، وتسمية مؤشر Transactions."
+        : "Manage the About section copy and image on the home page, plus the Transactions KPI label.")
+</p>
+
+<hr class="my-4" />
+
+<h2 class="h5 mb-3">@(IsRtl ? "نصوص القسم" : "Section copy")</h2>
+<div class="portal-card p-3 mb-3">
+    <h3 class="h6 mb-3">@(IsRtl ? "عنوان القسم" : "Section heading")</h3>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "العنوان (عربي)" : "Heading (AR)")</label>
+            <input class="form-control" @bind="_heading.LabelAr" maxlength="256" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "العنوان (إنجليزي)" : "Heading (EN)")</label>
+            <input class="form-control" dir="ltr" @bind="_heading.LabelEn" maxlength="256" />
+        </div>
+    </div>
+
+    <h3 class="h6 mb-3">@(IsRtl ? "قطاع التعدين" : "Mining Sector")</h3>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "اسم البطاقة (عربي)" : "Pill title (AR)")</label>
+            <input class="form-control" @bind="_mining.LabelAr" maxlength="256" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "اسم البطاقة (إنجليزي)" : "Pill title (EN)")</label>
+            <input class="form-control" dir="ltr" @bind="_mining.LabelEn" maxlength="256" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "النص (عربي)" : "Body (AR)")</label>
+            <textarea class="form-control" rows="5" @bind="_mining.DescriptionAr"></textarea>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "النص (إنجليزي)" : "Body (EN)")</label>
+            <textarea class="form-control" dir="ltr" rows="5" @bind="_mining.DescriptionEn"></textarea>
+        </div>
+    </div>
+
+    <h3 class="h6 mb-3">@(IsRtl ? "مؤسسة الفجيرة للموارد الطبيعية" : "Fujairah Natural Resources Corporation")</h3>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "اسم البطاقة (عربي)" : "Pill title (AR)")</label>
+            <input class="form-control" @bind="_fnrc.LabelAr" maxlength="256" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "اسم البطاقة (إنجليزي)" : "Pill title (EN)")</label>
+            <input class="form-control" dir="ltr" @bind="_fnrc.LabelEn" maxlength="256" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "النص (عربي)" : "Body (AR)")</label>
+            <textarea class="form-control" rows="5" @bind="_fnrc.DescriptionAr"></textarea>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@(IsRtl ? "النص (إنجليزي)" : "Body (EN)")</label>
+            <textarea class="form-control" dir="ltr" rows="5" @bind="_fnrc.DescriptionEn"></textarea>
+        </div>
+        <div class="col-12">
+            <button type="button" class="btn btn-primary" disabled="@_saving" @onclick="SaveCopyAsync">
+                @(IsRtl ? "حفظ النصوص" : "Save copy")
+            </button>
+        </div>
+    </div>
+</div>
+
+<hr class="my-4" />
+
+<h2 class="h5 mb-3">@(IsRtl ? "صورة قسم عن المرصد" : "About section image")</h2>
+@if (_assetLoading)
+{
+    <div class="spinner-border spinner-border-sm"></div>
+}
+else if (_asset is null)
+{
+    <div class="alert alert-warning">
+        @(IsRtl
+            ? "سجل الصورة غير موجود بعد. طبّق ترحيل Sprint 1 ثم أعد تحميل الصفحة."
+            : "Image record not found yet. Apply the Sprint 1 migration, then reload.")
+    </div>
+}
+else
+{
+    <div class="portal-card p-3 mb-3">
+        @if (_asset.RequiresOfficialAsset)
+        {
+            <div class="alert alert-info small">
+                @(IsRtl
+                    ? "مطلوب أصل صورة معتمد من مؤسسة الفجيرة للموارد الطبيعية. لا تستخدم صوراً غير موثّقة."
+                    : "An FNRC-approved Fujairah photograph is required. Do not use unverified imagery.")
+            </div>
+        }
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "اسم ملف الصورة" : "Image file name")</label>
+                <input class="form-control" @bind="_asset.ImageFileName" placeholder="approved-fujairah.jpg" />
+                <div class="form-text">@(IsRtl ? "ارفع الملف عبر وسائط النظام ثم ضع اسم الملف هنا. الأنواع: JPG/PNG/WebP، الحد المقترح 2MB." : "Upload via system media then paste the file name. Types: JPG/PNG/WebP, suggested max 2MB.")</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "ملف احتياطي" : "Fallback file")</label>
+                <input class="form-control" @bind="_asset.FallbackImageFileName" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "النص البديل (عربي)" : "Alt text (AR)")</label>
+                <input class="form-control" @bind="_asset.AltTextAr" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "النص البديل (إنجليزي)" : "Alt text (EN)")</label>
+                <input class="form-control" dir="ltr" @bind="_asset.AltTextEn" />
+            </div>
+            <div class="col-12">
+                <label class="form-label">@(IsRtl ? "ملاحظات محتوى" : "Content notes")</label>
+                <textarea class="form-control" rows="2" @bind="_asset.ContentNotes"></textarea>
+            </div>
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input type="checkbox" class="form-check-input" @bind="_asset.RequiresOfficialAsset" />
+                    <span class="form-check-label">@(IsRtl ? "يتطلب أصلاً رسمياً" : "Requires official asset")</span>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input type="checkbox" class="form-check-input" @bind="_asset.IsActive" />
+                    <span class="form-check-label">@(IsRtl ? "نشط" : "Active")</span>
+                </label>
+            </div>
+            <div class="col-12">
+                <button type="button" class="btn btn-primary" disabled="@_saving" @onclick="SaveAssetAsync">
+                    @(IsRtl ? "حفظ إعدادات الصورة" : "Save image settings")
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+<hr class="my-4" />
+
+<h2 class="h5 mb-3">@(IsRtl ? "تسمية مؤشر Transactions" : "Transactions KPI label")</h2>
+@if (_label is not null)
+{
+    <div class="portal-card p-3">
+        @if (_label.RequiresDepartmentApproval)
+        {
+            <p class="small text-muted">@(IsRtl ? "الصياغة النهائية تتطلب اعتماد دائرة التعدين." : "Final wording requires Mining Department approval.")</p>
+        }
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">AR</label>
+                <input class="form-control" @bind="_label.LabelAr" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">EN</label>
+                <input class="form-control" dir="ltr" @bind="_label.LabelEn" />
+            </div>
+            <div class="col-12">
+                <button type="button" class="btn btn-outline-primary" disabled="@_saving" @onclick="SaveLabelAsync">
+                    @(IsRtl ? "حفظ التسمية" : "Save label")
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private SiteContentAsset? _asset;
+    private UiLabelSetting? _label;
+    private UiLabelSetting _heading = SiteContentService.DefaultAboutHeading();
+    private UiLabelSetting _mining = SiteContentService.DefaultAboutMiningSector();
+    private UiLabelSetting _fnrc = SiteContentService.DefaultAboutFnrc();
+    private bool _assetLoading = true;
+    private bool _saving;
+
+    protected override async Task OnInitializedAsync()
+    {
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "عن المرصد" : "About", null)!);
+        try
+        {
+            _asset = await SiteContent.GetAssetByKeyAsync(SiteContentService.AboutObservatoryImageKey);
+            _label = await SiteContent.GetUiLabelEntityAsync(SiteContentService.TransactionsLabelKey);
+            _heading = await SiteContent.GetUiLabelEntityAsync(SiteContentService.AboutHeadingKey) ?? _heading;
+            _mining = await SiteContent.GetUiLabelEntityAsync(SiteContentService.AboutMiningSectorKey) ?? _mining;
+            _fnrc = await SiteContent.GetUiLabelEntityAsync(SiteContentService.AboutFnrcKey) ?? _fnrc;
+        }
+        catch (Exception ex)
+        {
+            Toasts.Error(ex.Message);
+        }
+        finally
+        {
+            _assetLoading = false;
+        }
+    }
+
+    private async Task SaveCopyAsync()
+    {
+        _saving = true;
+        Loading.Show();
+        try
+        {
+            _heading.IsActive = true;
+            _mining.IsActive = true;
+            _fnrc.IsActive = true;
+            await SiteContent.SaveUiLabelAsync(_heading);
+            await SiteContent.SaveUiLabelAsync(_mining);
+            await SiteContent.SaveUiLabelAsync(_fnrc);
+            _heading = await SiteContent.GetUiLabelEntityAsync(SiteContentService.AboutHeadingKey) ?? _heading;
+            _mining = await SiteContent.GetUiLabelEntityAsync(SiteContentService.AboutMiningSectorKey) ?? _mining;
+            _fnrc = await SiteContent.GetUiLabelEntityAsync(SiteContentService.AboutFnrcKey) ?? _fnrc;
+            Toasts.Success(IsRtl ? "تم حفظ النصوص" : "Copy saved");
+        }
+        catch (Exception ex)
+        {
+            Toasts.Error(ex.Message);
+        }
+        finally
+        {
+            _saving = false;
+            Loading.Hide();
+        }
+    }
+
+    private async Task SaveAssetAsync()
+    {
+        if (_asset is null) return;
+        _saving = true;
+        Loading.Show();
+        try
+        {
+            await SiteContent.SaveAboutAssetMetaAsync(_asset);
+            Toasts.Success(IsRtl ? "تم الحفظ" : "Saved");
+        }
+        catch (Exception ex)
+        {
+            Toasts.Error(ex.Message);
+        }
+        finally
+        {
+            _saving = false;
+            Loading.Hide();
+        }
+    }
+
+    private async Task SaveLabelAsync()
+    {
+        if (_label is null) return;
+        _saving = true;
+        Loading.Show();
+        try
+        {
+            await SiteContent.SaveUiLabelAsync(_label);
+            Toasts.Success(IsRtl ? "تم الحفظ" : "Saved");
+        }
+        catch (Exception ex)
+        {
+            Toasts.Error(ex.Message);
+        }
+        finally
+        {
+            _saving = false;
+            Loading.Hide();
+        }
+    }
+}

@@ -1,0 +1,21 @@
+<div class="portal-card p-3 mb-3">
+    <p class="fw-semibold small text-muted mb-2">@Title</p>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">@ArabicLabel</label>
+            <input class="form-control" dir="rtl" @bind="Value.Arabic" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">@EnglishLabel</label>
+            <input class="form-control" dir="ltr" @bind="Value.English" />
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public MultilingualText Value { get; set; } = new();
+    [Parameter] public EventCallback<MultilingualText> ValueChanged { get; set; }
+    [Parameter] public string Title { get; set; } = "Multilingual";
+    [Parameter] public string ArabicLabel { get; set; } = "العربية";
+    [Parameter] public string EnglishLabel { get; set; } = "English";
+}

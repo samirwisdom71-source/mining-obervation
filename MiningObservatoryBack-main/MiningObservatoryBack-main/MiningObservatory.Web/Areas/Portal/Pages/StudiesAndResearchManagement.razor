@@ -1,0 +1,9 @@
+@page "/portal/studiesAndResearch-managemnet"
+@page "/portal/studies-and-research-management"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inject NavigationManager Nav
+
+@code {
+    protected override void OnInitialized() =>
+        Nav.NavigateTo($"/portal/page-header-management/{PortalStaticIds.Pages.StudiesAndResearch}", replace: true);
+}

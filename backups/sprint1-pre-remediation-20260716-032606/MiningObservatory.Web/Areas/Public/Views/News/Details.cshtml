@@ -1,0 +1,9 @@
+@model NewsDetailsViewModel
+<partial name="_DetailHero" model="Model.Hero" />
+<div class="container py-4">
+    @if (!string.IsNullOrWhiteSpace(Model.Author))
+    {
+        <p class="text-muted">@(Model.IsRtl ? "الكاتب:" : "Author:") @Model.Author · @(Model.IsRtl ? "المشاهدات:" : "Views:") @Model.ViewCount</p>
+    }
+    <article>@Html.Raw((Model.Content ?? "").Replace("\n", "<br />"))</article>
+</div>

@@ -1,0 +1,12 @@
+@page "/portal/logistics-management"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+
+<PageTitle>@(IsRtl ? "الخدمات اللوجستية" : "Logistics")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "شركات الخدمات اللوجستية" : "Logistics companies")</h1>
+<SectionMetricEditor StaticId="@PortalStaticIds.LogisticsCompanies" IsRtl="IsRtl" />
+
+@code {
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "المرافق" : "Facilities", "/portal/facility-management"), (IsRtl ? "اللوجستيات" : "Logistics", null)!);
+}

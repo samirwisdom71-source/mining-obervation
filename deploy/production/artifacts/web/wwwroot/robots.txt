@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Legacy SPA paths redirect via middleware — disallow direct crawl of old hash routes if proxied
+Disallow: /assets/angular-legacy/
+
+Sitemap: /sitemap.xml

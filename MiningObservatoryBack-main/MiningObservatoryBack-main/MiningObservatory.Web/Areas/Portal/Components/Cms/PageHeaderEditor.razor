@@ -1,0 +1,59 @@
+@inject IPortalCmsService Cms
+@inject IToastService Toasts
+
+@if (_loading)
+{
+    <div class="text-center py-4"><span class="spinner-border"></span></div>
+}
+else
+{
+    <EditForm Model="_model" OnValidSubmit="SaveAsync">
+        <div class="portal-card p-3 mb-3">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">@(IsRtl ? "العنوان (عربي)" : "Title (AR)")</label>
+                    <input class="form-control" maxlength="50" @bind="_model.Title" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">@(IsRtl ? "العنوان (إنجليزي)" : "Title (EN)")</label>
+                    <input class="form-control" maxlength="50" dir="ltr" @bind="_model.TitleEn" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">@(IsRtl ? "المحتوى (عربي)" : "Content (AR)")</label>
+                    <textarea class="form-control" rows="4" @bind="_model.Content"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">@(IsRtl ? "المحتوى (إنجليزي)" : "Content (EN)")</label>
+                    <textarea class="form-control" rows="4" dir="ltr" @bind="_model.ContentEn"></textarea>
+                </div>
+            </div>
+        </div>
+        <AdminFormActions IsSaving="_saving" SaveText="@(IsRtl ? "حفظ" : "Save")" ShowCancel="false" />
+    </EditForm>
+}
+
+@code {
+    [Parameter, EditorRequired] public string PageId { get; set; } = "";
+    [Parameter] public bool IsRtl { get; set; } = true;
+
+    private PortalPageHeaderEditModel _model = new();
+    private bool _loading = true;
+    private bool _saving;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        _model = await Cms.LoadPageHeaderAsync(PageId);
+        _model.PageIdentifier = PageId;
+        _loading = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        var (ok, err) = await Cms.SavePageHeaderAsync(_model);
+        _saving = false;
+        if (ok) Toasts.Success(IsRtl ? "تم الحفظ" : "Saved");
+        else Toasts.Error(err ?? (IsRtl ? "فشل الحفظ" : "Save failed"));
+    }
+}

@@ -1,0 +1,41 @@
+<div class="sunbeam-effect py-10">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        @if(isAllowedToEdit){
+        <div class="flex container justify-between mb-6">
+            <div>
+            </div>
+            <button class="c-btn bg-customOrange-light rounded-full text-clight edit-button"
+                [routerLink]="['portal','mining-sector-numbers']">
+                <i class="fa-solid fa-pen text-customGreen-dark text-sm sm:text-base"></i>
+            </button>
+        </div>
+        }
+    
+        <div class="flex flex-col gap-6 sm:gap-8 lg:gap-10">
+            <h2 class="font-bold text-center text-xl sm:text-2xl lg:text-3xl text-customBlue-primary px-4 section-title">
+                {{sectiondata.title}}
+            </h2>
+            <div class="numbers-grid">
+                @for (numberRow of sectiondata.sectionNumbers;track numberRow) {
+                <div class="number-card">
+                    <div class="number-icon">
+                        <i style="background: linear-gradient(180deg, #F37B21 0%, #4156A5 100%);
+                          -webkit-background-clip: text;
+                          -webkit-text-fill-color: transparent;
+                          display: inline-block;" 
+                          class="text-3xl sm:text-4xl lg:text-5xl {{numberRow.icon}}"></i>
+                    </div>
+                    <div class="flex flex-col gap-1 sm:gap-2">
+                        <div class="number-value text-customOrange-primary">
+                            {{numberRow.statisticsSummary}}
+                        </div>
+                        <div class="number-title text-customGray-primary">
+                            {{numberRow.title}}
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

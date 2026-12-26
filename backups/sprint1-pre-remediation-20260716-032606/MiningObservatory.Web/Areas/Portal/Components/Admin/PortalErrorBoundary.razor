@@ -1,0 +1,23 @@
+<ErrorBoundary @ref="_boundary">
+    <ChildContent>
+        @ChildContent
+    </ChildContent>
+    <ErrorContent Context="ex">
+        <div class="alert alert-danger m-3">
+            <strong>@(IsRtl ? "حدث خطأ في الواجهة" : "A UI error occurred")</strong>
+            <p class="small mb-2">@ex.Message</p>
+            <button type="button" class="btn btn-sm btn-outline-danger" @onclick="Recover">
+                @(IsRtl ? "إعادة المحاولة" : "Try again")
+            </button>
+        </div>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public bool IsRtl { get; set; } = true;
+
+    private ErrorBoundary? _boundary;
+
+    private void Recover() => _boundary?.Recover();
+}

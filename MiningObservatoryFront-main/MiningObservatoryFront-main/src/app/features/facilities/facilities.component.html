@@ -1,0 +1,20 @@
+<app-page-header [staticId]="'FacilityManagement'" mainTitel="{{pageHeader.title}}">
+    <p class="leading-8">
+        {{pageHeader.content}}
+    </p>
+</app-page-header>
+<div class="flex flex-col gap-20 py-10">
+    <div class="relative">
+        <app-mining-installations [sectionData]="MiningFacilityData"></app-mining-installations>
+    </div>
+    <div>
+        <app-industrial-activities [sectionData]="MiningfacilitiesByActivityData"> </app-industrial-activities>
+    </div>
+    <div>
+        <app-mining-workforce [sectionData]="MiningSectorWorkforceSectionData"></app-mining-workforce>
+    </div>
+    <div>
+        <app-vector-map></app-vector-map>
+    </div>
+</div>
+<!-- <app-footer></app-footer> -->

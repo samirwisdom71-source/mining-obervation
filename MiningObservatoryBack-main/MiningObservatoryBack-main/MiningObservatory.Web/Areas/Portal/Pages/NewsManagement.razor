@@ -1,0 +1,113 @@
+@page "/portal/news-management"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@inject IPortalNewsAdminService NewsAdmin
+@inject IModalService Modal
+
+<PageTitle>@(IsRtl ? "إدارة الأخبار" : "News CMS")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">@(IsRtl ? "الأخبار" : "News")</h1>
+    <a class="btn btn-primary portal-btn-add btn-sm" href="/portal/news-details-management">
+        <i class="fa-solid fa-plus me-1"></i>@(IsRtl ? "إضافة خبر" : "Add news")
+    </a>
+</div>
+
+<SearchFilterToolbar @bind-SearchText="_search"
+                     SearchLabel="@(IsRtl ? "بحث" : "Search")"
+                     OnSearchRequested="LoadAsync" />
+
+<AdminDataGrid TItem="NewsRow" Items="_rows" IsLoading="_loading"
+               EmptyTitle="@(IsRtl ? "لا توجد أخبار" : "No news")"
+               Page="_page" PageSize="_pageSize" PagerTotal="_total"
+               OnPageChanged="OnPageChanged"
+               Columns="_columns"
+               RowActions="RowActions" />
+
+@code {
+    private sealed record NewsRow(int Id, string TitleAr, string TitleEn, bool Published, DateTime Date);
+
+    private bool _loading = true;
+    private int _page = 1;
+    private const int _pageSize = 10;
+    private int _total;
+    private string _search = "";
+    private List<NewsRow> _rows = [];
+    private List<DataGridColumn<NewsRow>> _columns = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _columns =
+        [
+            new() { Header = IsRtl ? "العنوان (عربي)" : "Title (AR)", ValueSelector = r => r.TitleAr },
+            new() { Header = IsRtl ? "العنوان (إنجليزي)" : "Title (EN)", ValueSelector = r => r.TitleEn },
+            new() { Header = IsRtl ? "منشور" : "Published", ValueSelector = r => r.Published ? (IsRtl ? "نعم" : "Yes") : (IsRtl ? "لا" : "No") },
+            new() { Header = IsRtl ? "التاريخ" : "Date", ValueSelector = r => r.Date.ToString("yyyy-MM-dd") }
+        ];
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "الأخبار" : "News", null)!);
+        await LoadAsync();
+    }
+
+    private RenderFragment<NewsRow> RowActions => row => @<text>
+        <GridIconLink Href="@($"/portal/news-details-management/{row.Id}")" Title="@(IsRtl ? "تعديل" : "Edit")" />
+        <GridIconButton Title="@(row.Published ? (IsRtl ? "إلغاء النشر" : "Unpublish") : (IsRtl ? "نشر" : "Publish"))"
+                        Icon="@(row.Published ? "fa-solid fa-eye-slash" : "fa-solid fa-eye")"
+                        Variant="@(row.Published ? GridActionVariant.Warning : GridActionVariant.Success)"
+                        OnClick="@(() => ToggleAsync(row))" />
+        <GridIconButton Title="@(IsRtl ? "حذف" : "Delete")" OnClick="@(() => DeleteAsync(row.Id))" />
+    </text>;
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        try
+        {
+            var paged = await NewsAdmin.GetPagedAsync(_page, _pageSize);
+            _total = paged.TotalRecords;
+            var data = paged.data.AsEnumerable();
+            if (!string.IsNullOrWhiteSpace(_search))
+            {
+                var q = _search.Trim();
+                data = data.Where(n =>
+                    n.Title.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                    n.TitleEn.Contains(q, StringComparison.OrdinalIgnoreCase));
+            }
+            _rows = data.Select(n => new NewsRow(n.Id, n.Title, n.TitleEn, n.IsApproved, n.PublishedDate)).ToList();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _loading = false; }
+    }
+
+    private async Task OnPageChanged(int page) { _page = page; await LoadAsync(); }
+
+    private async Task ToggleAsync(NewsRow row)
+    {
+        try
+        {
+            await NewsAdmin.TogglePublishAsync(row.Id, !row.Published);
+            Toasts.Success(IsRtl ? "تم التحديث" : "Updated");
+            await LoadAsync();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+    }
+
+    private async Task DeleteAsync(int id)
+    {
+        var ok = await Modal.ConfirmAsync(new ConfirmDialogOptions
+        {
+            Title = IsRtl ? "تأكيد" : "Confirm",
+            Message = IsRtl ? "حذف الخبر؟" : "Delete news item?",
+            ConfirmText = IsRtl ? "حذف" : "Delete",
+            CancelText = IsRtl ? "إلغاء" : "Cancel"
+        });
+        if (!ok) return;
+        try
+        {
+            await NewsAdmin.DeleteAsync(id);
+            Toasts.Success(IsRtl ? "تم الحذف" : "Deleted");
+            await LoadAsync();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+    }
+}

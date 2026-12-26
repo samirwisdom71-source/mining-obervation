@@ -1,0 +1,106 @@
+@page "/portal/mineral-list-management"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@inject IPortalMineralsAdminService MineralsAdmin
+@inject IModalService Modal
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "قائمة المواد" : "Materials list")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">@(IsRtl ? "قائمة المواد التعدينية" : "Mining materials")</h1>
+    <a class="btn btn-primary portal-btn-add btn-sm" href="/portal/minerals-details-management">
+        <i class="fa-solid fa-plus me-1"></i>@(IsRtl ? "إضافة" : "Add")
+    </a>
+</div>
+
+<SearchFilterToolbar @bind-SearchText="_search"
+                     SearchLabel="@(IsRtl ? "بحث" : "Search")"
+                     SearchPlaceholder="@(IsRtl ? "اسم المادة..." : "Material name...")"
+                     SearchButtonText="@(IsRtl ? "بحث" : "Search")"
+                     ClearButtonText="@(IsRtl ? "مسح" : "Clear")"
+                     OnSearchRequested="LoadAsync" />
+
+<AdminDataGrid TItem="MineralRow" Items="_rows" IsLoading="_loading"
+               EmptyTitle="@(IsRtl ? "لا توجد مواد" : "No materials")"
+               Page="_page" PageSize="_pageSize" PagerTotal="_total"
+               OnPageChanged="OnPageChanged"
+               Columns="_columns"
+               RowActions="RowActions" />
+
+@code {
+    private sealed record MineralRow(int Id, string NameAr, string NameEn, string? Image);
+
+    private bool _loading = true;
+    private int _page = 1;
+    private const int _pageSize = 10;
+    private int _total;
+    private string _search = "";
+    private List<MineralRow> _rows = [];
+    private string _apiBase = "";
+
+    private List<DataGridColumn<MineralRow>> _columns = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _apiBase = AppSettings.Value.ApiUrl ?? "";
+        _columns =
+        [
+            new() { Header = IsRtl ? "الاسم (عربي)" : "Name (AR)", ValueSelector = r => r.NameAr },
+            new() { Header = IsRtl ? "الاسم (إنجليزي)" : "Name (EN)", ValueSelector = r => r.NameEn },
+            new() { Header = IsRtl ? "صورة" : "Image", ValueSelector = r => string.IsNullOrEmpty(r.Image) ? "—" : "✓" }
+        ];
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "قائمة المواد" : "Materials", null)!);
+        await LoadAsync();
+    }
+
+    private RenderFragment<MineralRow> RowActions => row => @<text>
+        <GridIconLink Href="@($"/portal/minerals-details-management/{row.Id}")" Title="@(IsRtl ? "تعديل" : "Edit")" />
+        <GridIconButton Title="@(IsRtl ? "حذف" : "Delete")" OnClick="@(() => DeleteAsync(row.Id))" />
+    </text>;
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        try
+        {
+            var paged = await MineralsAdmin.GetPagedAsync(_page, _pageSize);
+            _total = paged.TotalRecords;
+            var data = paged.data.AsEnumerable();
+            if (!string.IsNullOrWhiteSpace(_search))
+            {
+                var q = _search.Trim();
+                data = data.Where(m =>
+                    (m.Name?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                    (m.NameEn?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false));
+            }
+            _rows = data.Select(m => new MineralRow(m.Id, m.Name, m.NameEn, m.MineralsImage)).ToList();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _loading = false; }
+    }
+
+    private async Task OnPageChanged(int page) { _page = page; await LoadAsync(); }
+
+    private async Task DeleteAsync(int id)
+    {
+        var ok = await Modal.ConfirmAsync(new ConfirmDialogOptions
+        {
+            Title = IsRtl ? "تأكيد الحذف" : "Confirm delete",
+            Message = IsRtl ? "حذف هذه المادة؟" : "Delete this material?",
+            ConfirmText = IsRtl ? "حذف" : "Delete",
+            CancelText = IsRtl ? "إلغاء" : "Cancel"
+        });
+        if (!ok) return;
+        _loading = true;
+        try
+        {
+            await MineralsAdmin.DeleteAsync(id);
+            Toasts.Success(IsRtl ? "تم الحذف" : "Deleted");
+            await LoadAsync();
+        }
+        catch (Exception ex) { NotifyError(ex); _loading = false; }
+    }
+}

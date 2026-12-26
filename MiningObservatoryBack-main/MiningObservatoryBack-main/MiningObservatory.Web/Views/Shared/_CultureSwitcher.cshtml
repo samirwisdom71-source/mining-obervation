@@ -1,0 +1,11 @@
+@{
+    var culture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var returnUrl = Uri.EscapeDataString($"{Context.Request.Path}{Context.Request.QueryString}");
+}
+<div class="fmo-culture-switcher" role="navigation" aria-label="Language">
+    <a class="nav-link @(culture == "ar" ? "is-active fw-bold" : "")"
+       href="/culture/set?culture=ar&amp;returnUrl=@returnUrl">العربية</a>
+    <span class="fmo-culture-sep text-muted" aria-hidden="true">|</span>
+    <a class="nav-link @(culture == "en" ? "is-active fw-bold" : "")"
+       href="/culture/set?culture=en&amp;returnUrl=@returnUrl">English</a>
+</div>

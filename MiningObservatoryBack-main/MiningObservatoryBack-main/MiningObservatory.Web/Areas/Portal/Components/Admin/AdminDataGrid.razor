@@ -1,0 +1,73 @@
+@typeparam TItem
+
+<div class="portal-card overflow-hidden">
+    @if (IsLoading)
+    {
+        <div class="p-4 text-center text-muted"><span class="spinner-border spinner-border-sm"></span></div>
+    }
+    else if (Items is null || !Items.Any())
+    {
+        <EmptyState Title="@EmptyTitle" Message="@EmptyMessage" />
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover portal-datagrid mb-0">
+                <thead>
+                    <tr>
+                        @foreach (var col in Columns)
+                        {
+                            <th class="@col.CssClass">@col.Header</th>
+                        }
+                        @if (RowActions is not null)
+                        {
+                            <th class="text-end">@(IsRtl ? "الإجراءات" : "Actions")</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Items)
+                    {
+                        <tr>
+                            @foreach (var col in Columns)
+                            {
+                                <td class="@col.CssClass">
+                                    @if (col.ValueSelector is not null)
+                                    {
+                                        @col.ValueSelector(item)
+                                    }
+                                </td>
+                            }
+                            @if (RowActions is not null)
+                            {
+                                <td class="text-end">
+                                    <div class="portal-row-actions">@RowActions(item)</div>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (PagerTotal > 0)
+        {
+            <div class="p-3 border-top">
+                <AdminDataPager Page="@Page" PageSize="@PageSize" TotalCount="@PagerTotal" OnPageChanged="OnPageChanged" IsRtl="@IsRtl" />
+            </div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public IEnumerable<TItem>? Items { get; set; }
+    [Parameter] public IReadOnlyList<DataGridColumn<TItem>> Columns { get; set; } = [];
+    [Parameter] public RenderFragment<TItem>? RowActions { get; set; }
+    [Parameter] public bool IsLoading { get; set; }
+    [Parameter] public string EmptyTitle { get; set; } = "No data";
+    [Parameter] public string EmptyMessage { get; set; } = "";
+    [Parameter] public int Page { get; set; } = 1;
+    [Parameter] public int PageSize { get; set; } = 10;
+    [Parameter] public int PagerTotal { get; set; }
+    [Parameter] public EventCallback<int> OnPageChanged { get; set; }
+    [Parameter] public bool IsRtl { get; set; } = true;
+}

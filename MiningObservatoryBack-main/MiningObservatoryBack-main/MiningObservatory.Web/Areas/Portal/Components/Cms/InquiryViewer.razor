@@ -1,0 +1,36 @@
+@using MiningObservatory.DAL.Entities
+
+<div class="portal-card p-3">
+    <h3 class="h6 mb-3">@(IsRtl ? "تفاصيل الاستفسار" : "Inquiry details")</h3>
+    <dl class="row mb-0">
+        <dt class="col-sm-3">@(IsRtl ? "العنوان" : "Title")</dt>
+        <dd class="col-sm-9">@Item.Title</dd>
+        <dt class="col-sm-3">@(IsRtl ? "البريد" : "Email")</dt>
+        <dd class="col-sm-9"><a href="mailto:@Item.Email">@Item.Email</a></dd>
+        <dt class="col-sm-3">@(IsRtl ? "التاريخ" : "Date")</dt>
+        <dd class="col-sm-9">@Item.CreatedDate.ToString("g")</dd>
+        <dt class="col-sm-3">@(IsRtl ? "مقروء" : "Read")</dt>
+        <dd class="col-sm-9">@(Item.IsRead ? (IsRtl ? "نعم" : "Yes") : (IsRtl ? "لا" : "No"))</dd>
+        <dt class="col-sm-3">@(IsRtl ? "الوصف" : "Description")</dt>
+        <dd class="col-sm-9"><div class="border rounded p-2 bg-light">@Item.Description</div></dd>
+    </dl>
+    @{
+        var subject = Uri.EscapeDataString((IsRtl ? "رد على استفسار: " : "Re: Inquiry: ") + Item.Title);
+        var body = Uri.EscapeDataString(IsRtl
+            ? $"مرحباً،\n\nبخصوص استفسارك «{Item.Title}»:\n\n"
+            : $"Hello,\n\nRegarding your inquiry \"{Item.Title}\":\n\n");
+        var mailto = $"mailto:{Item.Email}?subject={subject}&body={body}";
+    }
+    <div class="mt-3">
+        <a class="btn btn-sm btn-primary" href="@mailto">
+            <i class="fa-solid fa-reply"></i>
+            @(IsRtl ? "الرد عبر البريد" : "Reply by email")
+        </a>
+        <span class="small text-muted ms-2">@(IsRtl ? "يفتح بريدك مع عنوان المستلم وموضوع الرد." : "Opens your email client with recipient and subject filled.")</span>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Recommendation Item { get; set; } = default!;
+    [Parameter] public bool IsRtl { get; set; } = true;
+}

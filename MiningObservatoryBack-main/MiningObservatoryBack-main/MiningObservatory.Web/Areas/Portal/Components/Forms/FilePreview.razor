@@ -1,0 +1,20 @@
+@inject FilePreviewInterop PreviewInterop
+
+<div id="@_hostId" class="mt-2"></div>
+
+@code {
+    [Parameter] public string? ObjectUrl { get; set; }
+
+    private readonly string _hostId = $"fp-{Guid.NewGuid():N}";
+    private string? _lastUrl;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (ObjectUrl == _lastUrl) return;
+        if (_lastUrl is not null)
+            await PreviewInterop.RevokeObjectUrlAsync(_lastUrl);
+        _lastUrl = ObjectUrl;
+        if (!string.IsNullOrEmpty(ObjectUrl))
+            await PreviewInterop.PreviewImageAsync(_hostId, ObjectUrl);
+    }
+}

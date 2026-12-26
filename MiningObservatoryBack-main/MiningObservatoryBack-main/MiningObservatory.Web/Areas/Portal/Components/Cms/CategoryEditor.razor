@@ -1,0 +1,50 @@
+@using MiningObservatory.Web.Areas.Portal.Models.Cms
+
+<EditForm Model="Model" OnValidSubmit="HandleSave">
+    <DataAnnotationsValidator />
+    <AdminValidationSummary />
+
+    <div class="portal-card p-3 mb-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الاسم (عربي)" : "Name (AR)")</label>
+                <input class="form-control" dir="rtl" @bind="Model.Name" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الاسم (إنجليزي)" : "Name (EN)")</label>
+                <input class="form-control" dir="ltr" @bind="Model.NameEn" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف (عربي)" : "Description (AR)")</label>
+                <textarea class="form-control" dir="rtl" rows="3" @bind="Model.Description"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">@(IsRtl ? "الوصف (إنجليزي)" : "Description (EN)")</label>
+                <textarea class="form-control" dir="ltr" rows="3" @bind="Model.DescriptionEn"></textarea>
+            </div>
+            <div class="col-12">
+                <ImageUpload Label="@(IsRtl ? "صورة الفئة" : "Category image")"
+                             PreviewUrl="@CategoryImagePreview"
+                             FileChanged="OnImageSelected" />
+            </div>
+        </div>
+    </div>
+
+    <AdminFormActions IsRtl="IsRtl" IsSaving="IsSaving" CancelHref="@CancelHref" />
+</EditForm>
+
+@code {
+    [Parameter] public PortalCategoryEditModel Model { get; set; } = new();
+    [Parameter] public bool IsRtl { get; set; } = true;
+    [Parameter] public bool IsSaving { get; set; }
+    [Parameter] public string ApiBaseUrl { get; set; } = "";
+    [Parameter] public string CancelHref { get; set; } = "/portal/category-list";
+    [Parameter] public EventCallback OnSave { get; set; }
+
+    private string? CategoryImagePreview =>
+        Model.Image is not null ? null : PublicMediaUrls.StudyImage(ApiBaseUrl, Model.ImagePath);
+
+    private void OnImageSelected(IBrowserFile file) => Model.Image = file;
+
+    private async Task HandleSave() => await OnSave.InvokeAsync();
+}

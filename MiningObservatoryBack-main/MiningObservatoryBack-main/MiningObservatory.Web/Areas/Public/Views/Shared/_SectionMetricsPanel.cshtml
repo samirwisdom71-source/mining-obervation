@@ -1,0 +1,66 @@
+@model MiningObservatory.Web.ViewModels.Public.SectionMetricsViewModel
+@if (Model?.HasContent == true)
+{
+    var isRtl = ViewData["IsRtl"] as bool? ?? false;
+    <section class="fmo-section-metrics-panel py-4 py-lg-5">
+        <div class="container">
+            <div class="row g-4 g-lg-5 align-items-start">
+                <div class="@(Model.ShowChartPanel ? "col-lg-6" : "col-12")">
+                    @if (!string.IsNullOrWhiteSpace(Model.Title))
+                    {
+                        <h2 class="fmo-section-title">@Model.Title</h2>
+                    }
+                    @if (Model.ReportingYear.HasValue)
+                    {
+                        <p class="small text-muted mb-2">@(isRtl ? "سنة التقرير:" : "Reporting year:") @Model.ReportingYear</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Description))
+                    {
+                        <p class="fmo-section-lead">@Model.Description</p>
+                    }
+                    @if (Model.HasCards)
+                    {
+                        @if (Model.AggregateTotal.HasValue && Model.Cards.Count > 1)
+                        {
+                            <p class="fw-semibold mt-3 mb-0">
+                                @(isRtl ? "الإجمالي:" : "Total:") @Model.AggregateTotal.Value.ToString("N0")
+                            </p>
+                        }
+                        <div class="fmo-metric-cards d-flex flex-wrap gap-3 gap-lg-4 mt-3">
+                            @foreach (var card in Model.Cards)
+                            {
+                                <div class="fmo-metric-card" tabindex="0">
+                                    <div class="fmo-metric-card-title">@card.MainTitle</div>
+                                    <div class="fmo-metric-card-value">@card.Value.ToString("N0")</div>
+                                    @if (!string.IsNullOrWhiteSpace(card.Subtitle))
+                                    {
+                                        <div class="fmo-metric-card-sub">@card.Subtitle</div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(card.Purpose))
+                                    {
+                                        <div class="fmo-metric-card-purpose small text-muted mt-2">@card.Purpose</div>
+                                    }
+                                    @if (card.ReportingYear.HasValue)
+                                    {
+                                        <div class="small text-muted">@card.ReportingYear</div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+                @if (Model.ShowChartPanel && !string.IsNullOrWhiteSpace(Model.ChartOptionsJson))
+                {
+                    <div class="col-lg-6">
+                        <div class="fmo-section-chart-card rounded-3 p-3">
+                            <script type="application/json" id="chart-data-@Model.ChartElementId">@Html.Raw(Model.ChartOptionsJson)</script>
+                            <script type="application/json" id="chart-title-@Model.ChartElementId">@Html.Raw(string.IsNullOrWhiteSpace(Model.ChartTitleConfigJson) ? "{}" : Model.ChartTitleConfigJson)</script>
+                            <script type="application/json" id="chart-legend-@Model.ChartElementId">@Html.Raw(string.IsNullOrWhiteSpace(Model.ChartLegendConfigJson) ? "{}" : Model.ChartLegendConfigJson)</script>
+                            <div id="chart-@Model.ChartElementId" class="fmo-section-chart" data-chart-id="@Model.ChartElementId" data-chart-type="@(Model.ChartType ?? "pie")"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

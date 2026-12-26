@@ -1,0 +1,13 @@
+@page "/portal/licensed-mining-facilities-Years"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+
+<PageTitle>@(IsRtl ? "المرافق المرخصة" : "Licensed facilities")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "المرافق التعدينية المرخصة (بالسنوات)" : "Licensed mining facilities (years)")</h1>
+<SectionMetricEditor StaticId="@PortalStaticIds.MiningFacilitySection" IsRtl="IsRtl" />
+
+@code {
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "المرافق" : "Facilities", "/portal/facility-management"), (IsRtl ? "المرخصة" : "Licensed", null)!);
+}

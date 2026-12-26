@@ -1,0 +1,44 @@
+@model InvestmentListViewModel
+@{
+    var isRtl = Model.IsRtl;
+    ViewData["IsRtl"] = isRtl;
+    var homeLabel = isRtl ? "الرئيسية" : "Home";
+    var businessLabel = isRtl ? "قطاع الأعمال" : "Business sector";
+    var pageTitle = isRtl ? "فرص استثمارية واعدة" : "Promising investment opportunities";
+}
+<section class="fmo-list-page-header">
+    <div class="container">
+        <nav class="fmo-breadcrumb-bar" aria-label="Breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a asp-area="Public" asp-controller="Home" asp-action="Index">@homeLabel</a></li>
+                <li class="breadcrumb-item"><a asp-area="Public" asp-controller="Business" asp-action="Index">@businessLabel</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@pageTitle</li>
+            </ol>
+        </nav>
+        <h1 class="fmo-list-page-title">@pageTitle</h1>
+    </div>
+</section>
+
+<section class="fmo-investment-search-wrap">
+    <div class="container">
+        <form method="get" class="fmo-investment-search">
+            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input type="search" name="q" value="@Context.Request.Query["q"]" class="form-control"
+                   placeholder="@(isRtl ? "بحث..." : "Search...")" />
+        </form>
+    </div>
+</section>
+
+<section class="fmo-investment-grid">
+    <div class="container py-2">
+        <div class="row g-4">
+            @foreach (var item in Model.Items.Items)
+            {
+                ViewData["DetailsLabel"] = isRtl ? "التفاصيل" : "Details";
+                <partial name="_InvestmentCard" model="item" />
+            }
+        </div>
+        @{ ViewData["Page"] = Model.Items.Page; ViewData["TotalPages"] = Model.Items.TotalPages; }
+        <partial name="_Pagination" />
+    </div>
+</section>

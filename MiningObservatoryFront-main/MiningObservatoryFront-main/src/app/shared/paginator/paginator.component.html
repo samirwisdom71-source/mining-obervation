@@ -1,0 +1,49 @@
+<div class="flex justify-center items-center my-6">
+    <ul class="pagination   flex  items-center">
+
+        @if(currentPage > 1){
+        <li (click)="goToPage(1)">
+            First
+        </li>
+        }
+        @if(currentPage > 1){
+        <li (click)="goToPage(currentPage - 1)">
+            <a>&raquo;</a>
+        </li>
+        }
+        <!-- Page Numbers -->
+        @for (page of getPagesRange(); track $index) {
+        <li [class.active]="page === currentPage" (click)="goToPage(page)">
+            <a>{{ page }}</a>
+        </li>
+        }
+        @if(currentPage < totalPages){ <!-- Next Button -->
+            <li (click)="goToPage(currentPage + 1)">
+                <a>&laquo;</a>
+            </li>
+            }
+
+            <!-- First Page Button -->
+            @if(currentPage < totalPages){ <li class="page-item" (click)="goToPage(totalPages)">
+                Last
+                </li>
+                }
+    </ul>
+    <div class="flex items-center justify-center gap-5 w-full">
+
+        <select [(ngModel)]="pageSize" class="w-14" (change)="onPageSizeChange($event)">
+            <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+
+        <div class="pagination-summary flex gap-5">
+            <span>
+                showing {{ currentPage }} - {{ totalPages }}
+            </span>
+            <span>
+                {{totalItems}} items
+            </span>
+
+        </div>
+
+    </div>
+</div>

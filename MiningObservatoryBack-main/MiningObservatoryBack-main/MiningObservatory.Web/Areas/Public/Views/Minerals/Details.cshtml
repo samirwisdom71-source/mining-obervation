@@ -1,0 +1,186 @@
+@model MaterialDetailsViewModel
+@{
+    var isRtl = Model.IsRtl;
+}
+<section class="fmo-page-header py-5">
+    <div class="container">
+        <nav class="fmo-breadcrumb mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a asp-area="Public" asp-controller="Home" asp-action="Index">@(isRtl ? "الرئيسية" : "Home")</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-area="Public" asp-controller="Minerals" asp-action="All">@(isRtl ? "بيانات المعادن" : "Minerals data")</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Hero.Title</li>
+            </ol>
+        </nav>
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <h1 class="display-6 fw-bold mb-2">@Model.Hero.Title</h1>
+                @if (!string.IsNullOrWhiteSpace(Model.Status))
+                {
+                    <span class="badge bg-light text-primary">@Model.Status</span>
+                }
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.Hero.ImageSrc))
+            {
+                <div class="col-lg-5">
+                    <img src="@Model.Hero.ImageSrc" alt="@Model.Hero.Title" class="img-fluid rounded-4 g-shadow" loading="lazy" />
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@if (Model.GalleryImages.Count > 0)
+{
+    <div class="container pb-4">
+        <h2 class="h4 fmo-blue-heading mb-3">@(isRtl ? "معرض الصور" : "Image gallery")</h2>
+        <div class="row g-2">
+            @foreach (var img in Model.GalleryImages)
+            {
+                <div class="col-4 col-md-3">
+                    <img src="@img" class="img-fluid rounded g-shadow fmo-detail-gallery-img" alt="@Model.Hero.Title" loading="lazy" />
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.Description))
+{
+    <div class="container fmo-section-gap pt-0">
+        <h2 class="h4 fmo-blue-heading mb-3">@(isRtl ? "نظرة عامة" : "Overview")</h2>
+        <div class="study-body" dir="@(isRtl ? "rtl" : "ltr")">@Html.Raw(Model.Description)</div>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.GeologicalDescription))
+{
+    <div class="container fmo-section-gap pt-0">
+        <h2 class="h4 fmo-blue-heading mb-3">@(isRtl ? "الوصف الجيولوجي" : "Geological description")</h2>
+        <div class="study-body" dir="@(isRtl ? "rtl" : "ltr")">@Html.Raw(Model.GeologicalDescription)</div>
+    </div>
+}
+
+@if (Model.Properties.Count > 0)
+{
+    <div class="container fmo-section-gap pt-0">
+        <h2 class="h4 fmo-blue-heading mb-4">
+            @(isRtl ? "الخصائص" : "Properties") — @Model.Hero.Title
+        </h2>
+        <ul class="fmo-property-list">
+            @foreach (var p in Model.Properties)
+            {
+                <li>
+                    <h3>@p.Title</h3>
+                    <div class="small text-muted mb-0">@Html.Raw(p.Description)</div>
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+@if (Model.OreGrades.Count > 0)
+{
+    <div class="container fmo-section-gap pt-0">
+        <h2 class="h4 fmo-blue-heading mb-4">@(isRtl ? "درجة الخام" : "Ore grade")</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th>@(isRtl ? "القيمة" : "Grade")</th>
+                        <th>@(isRtl ? "الوحدة" : "Unit")</th>
+                        <th>@(isRtl ? "المصدر" : "Source")</th>
+                        <th>@(isRtl ? "تاريخ التحقق" : "Verified date")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var grade in Model.OreGrades)
+                    {
+                        <tr>
+                            <td>@grade.OreGrade</td>
+                            <td>@grade.Unit</td>
+                            <td>@grade.Source</td>
+                            <td>@grade.VerifiedDate?.ToString("yyyy-MM-dd")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.LocationDescription) || Model.Locations.Count > 0 || !string.IsNullOrWhiteSpace(Model.MapReference))
+{
+    <div class="container fmo-section-gap pt-0">
+        <h2 class="h4 fmo-blue-heading mb-4">@(isRtl ? "مواقع التعدين" : "Mining locations")</h2>
+        @if (!string.IsNullOrWhiteSpace(Model.LocationDescription))
+        {
+            <div class="study-body mb-3" dir="@(isRtl ? "rtl" : "ltr")">@Html.Raw(Model.LocationDescription)</div>
+        }
+        @foreach (var location in Model.Locations)
+        {
+            <article class="border rounded-3 p-3 mb-3">
+                @if (!string.IsNullOrWhiteSpace(location.LocationDescription))
+                {
+                    <div class="study-body mb-2">@Html.Raw(location.LocationDescription)</div>
+                }
+                <dl class="row small mb-0">
+                    @if (!string.IsNullOrWhiteSpace(location.Governorate)) { <dt class="col-sm-3">@(isRtl ? "الإمارة" : "Governorate")</dt><dd class="col-sm-9">@location.Governorate</dd> }
+                    @if (!string.IsNullOrWhiteSpace(location.Region)) { <dt class="col-sm-3">@(isRtl ? "المنطقة" : "Region")</dt><dd class="col-sm-9">@location.Region</dd> }
+                    @if (!string.IsNullOrWhiteSpace(location.GisReference)) { <dt class="col-sm-3">GIS</dt><dd class="col-sm-9">@location.GisReference</dd> }
+                    @if (!string.IsNullOrWhiteSpace(location.MapLayer)) { <dt class="col-sm-3">@(isRtl ? "طبقة الخريطة" : "Map layer")</dt><dd class="col-sm-9">@location.MapLayer</dd> }
+                </dl>
+            </article>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.MapReference))
+        {
+            <p class="small text-muted mb-0">@(isRtl ? "مرجع الخريطة:" : "Map reference:") @Model.MapReference</p>
+        }
+    </div>
+}
+
+@if (Model.Industries.Count > 0)
+{
+    <div class="container fmo-section-gap pt-0 pb-5">
+        <h2 class="h4 fmo-blue-heading mb-4">
+            @(isRtl ? "الصناعات المرتبطة" : "Related industries") — @Model.Hero.Title
+        </h2>
+        <div class="row g-4">
+            @foreach (var i in Model.Industries)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <article class="fmo-industry-card g-shadow">
+                        @if (!string.IsNullOrWhiteSpace(i.ImageSrc))
+                        {
+                            <img src="@i.ImageSrc" class="industry-img" alt="@i.Title" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="industry-img bg-light"></div>
+                        }
+                        <div class="industry-title g-gradient">@i.Title</div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.ReferenceSource) || !string.IsNullOrWhiteSpace(Model.VerifiedBy) || Model.LastReviewed.HasValue)
+{
+    <div class="container fmo-section-gap pt-0 pb-4">
+        <h2 class="h5 fmo-blue-heading mb-3">@(isRtl ? "المراجع وبيانات الإدارة" : "References and admin metadata")</h2>
+        <dl class="row small">
+            @if (!string.IsNullOrWhiteSpace(Model.ReferenceSource)) { <dt class="col-sm-3">@(isRtl ? "المصدر" : "Source")</dt><dd class="col-sm-9">@Model.ReferenceSource</dd> }
+            @if (!string.IsNullOrWhiteSpace(Model.VerifiedBy)) { <dt class="col-sm-3">@(isRtl ? "تم التحقق بواسطة" : "Verified by")</dt><dd class="col-sm-9">@Model.VerifiedBy</dd> }
+            @if (Model.LastReviewed.HasValue) { <dt class="col-sm-3">@(isRtl ? "آخر مراجعة" : "Last reviewed")</dt><dd class="col-sm-9">@Model.LastReviewed.Value.ToString("yyyy-MM-dd")</dd> }
+        </dl>
+    </div>
+}
+
+<p class="container pb-4">
+    <a asp-action="All" class="c-btn">@(isRtl ? "← جميع المواد" : "← All materials")</a>
+</p>

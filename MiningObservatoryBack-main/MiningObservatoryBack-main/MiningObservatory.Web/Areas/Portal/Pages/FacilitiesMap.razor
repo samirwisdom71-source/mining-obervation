@@ -1,0 +1,27 @@
+@page "/portal/mining-facilities-map"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@inject MapLibreInterop MapLibre
+
+<PageTitle>@(IsRtl ? "خريطة المرافق" : "Facilities map")</PageTitle>
+<h1 class="h4 mb-3">@(IsRtl ? "التوزيع الجغرافي للمرافق" : "Geographic facilities map")</h1>
+
+<div class="alert alert-info small">
+    @(IsRtl ? "هيكل MapLibre جاهز — ربط بيانات CompanyProfile/القسم في مرحلة لاحقة." : "MapLibre scaffold ready — company/section data binding in a later phase.")
+</div>
+
+<div id="facilities-map-host" class="portal-card mb-3" style="min-height:360px;"></div>
+
+<SectionMetricEditor StaticId="@PortalStaticIds.MiningFacilitySection" IsRtl="IsRtl" />
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (firstRender)
+            await MapLibre.InitVectorMapAsync("facilities-map-host", "https://demotiles.maplibre.org/style.json", 56.3, 25.1, 8);
+    }
+
+    protected override void OnInitialized() =>
+        SetBreadcrumbs((IsRtl ? "المرافق" : "Facilities", "/portal/facility-management"), (IsRtl ? "الخريطة" : "Map", null)!);
+}

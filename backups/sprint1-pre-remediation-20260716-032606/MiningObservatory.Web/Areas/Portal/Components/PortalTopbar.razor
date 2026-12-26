@@ -1,0 +1,37 @@
+@inject IPortalNotificationService Notifications
+@implements IDisposable
+
+<header class="portal-topbar">
+    <button type="button" class="btn btn-sm btn-outline-secondary d-lg-none" data-portal-sidebar-toggle aria-label="Menu">
+        <i class="bi bi-list"></i>
+    </button>
+    <button type="button" class="btn btn-sm btn-outline-secondary d-none d-lg-inline-flex" @onclick="OnToggleSidebar">
+        <i class="bi bi-layout-sidebar"></i>
+    </button>
+    <div class="flex-grow-1">
+        <a href="/portal/command-search" class="btn btn-sm btn-outline-secondary" title="@(IsRtl ? "بحث سريع (Ctrl+K)" : "Quick search (Ctrl+K)")">
+            <i class="bi bi-search"></i>
+        </a>
+    </div>
+    <NotificationBell IsRtl="@IsRtl" />
+    <PortalUserMenu IsRtl="@IsRtl" />
+    <a href="/" class="btn btn-sm btn-link text-decoration-none">@(IsRtl ? "الموقع" : "Public site")</a>
+</header>
+
+@code {
+    [Parameter] public bool IsRtl { get; set; }
+    [Parameter] public EventCallback OnToggleSidebar { get; set; }
+
+    protected override void OnInitialized() =>
+        Notifications.OnChange += OnNotificationsChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            _ = Notifications.StartConnectionAsync();
+    }
+
+    private void OnNotificationsChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Notifications.OnChange -= OnNotificationsChanged;
+}

@@ -1,0 +1,20 @@
+@model MiningObservatory.Web.ViewModels.Account.ConfirmEmailViewModel
+@{
+    ViewData["Title"] = "تأكيد البريد الإلكتروني";
+}
+
+<h1>تأكيد البريد الإلكتروني</h1>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert @(Model.Confirmed == true ? "alert-success" : "alert-warning")">
+        @Model.Message
+    </div>
+}
+
+@if (Model.Confirmed == true)
+{
+    <p>
+        <a asp-action="Login" class="btn btn-primary">تسجيل الدخول</a>
+    </p>
+}

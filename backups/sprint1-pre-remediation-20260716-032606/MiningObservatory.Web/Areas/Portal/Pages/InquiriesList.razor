@@ -1,0 +1,108 @@
+@page "/portal/inquiriesList"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@inject IPortalInquiriesAdminService InquiriesAdmin
+@inject IModalService Modal
+
+<PageTitle>@(IsRtl ? "الاستفسارات" : "Inquiries")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<h1 class="h4 mb-3">@(IsRtl ? "قائمة الاستفسارات والتوصيات" : "Inquiries & recommendations")</h1>
+
+<SearchFilterToolbar @bind-SearchText="_search" SearchLabel="@(IsRtl ? "بحث" : "Search")" OnSearchRequested="LoadAsync" />
+
+@if (_selected is not null)
+{
+    <InquiryViewer Item="_selected" IsRtl="IsRtl" />
+    <button type="button" class="btn btn-sm btn-outline-secondary mb-3" @onclick="() => _selected = null">@(IsRtl ? "إغلاق" : "Close")</button>
+}
+
+<AdminDataGrid TItem="InquiryRow" Items="_rows" IsLoading="_loading"
+               EmptyTitle="@(IsRtl ? "لا توجد استفسارات" : "No inquiries")"
+               Page="_page" PageSize="_pageSize" PagerTotal="_total"
+               OnPageChanged="OnPageChanged"
+               Columns="_columns"
+               RowActions="RowActions" />
+
+@code {
+    private sealed record InquiryRow(int Id, string Title, string Email, DateTime Date, bool IsRead);
+
+    private bool _loading = true;
+    private int _page = 1;
+    private const int _pageSize = 10;
+    private int _total;
+    private string _search = "";
+    private List<InquiryRow> _rows = [];
+    private List<DataGridColumn<InquiryRow>> _columns = [];
+    private Recommendation? _selected;
+    private List<Recommendation> _source = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _columns =
+        [
+            new() { Header = IsRtl ? "العنوان" : "Title", ValueSelector = r => r.Title },
+            new() { Header = IsRtl ? "البريد" : "Email", ValueSelector = r => r.Email },
+            new() { Header = IsRtl ? "التاريخ" : "Date", ValueSelector = r => r.Date.ToString("yyyy-MM-dd") },
+            new() { Header = IsRtl ? "مقروء" : "Read", ValueSelector = r => r.IsRead ? "✓" : "—" }
+        ];
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"), (IsRtl ? "الاستفسارات" : "Inquiries", null)!);
+        await LoadAsync();
+    }
+
+    private RenderFragment<InquiryRow> RowActions => row => @<text>
+        <GridIconButton Title="@(IsRtl ? "عرض" : "View")"
+                        Icon="fa-solid fa-eye"
+                        Variant="@GridActionVariant.Primary"
+                        OnClick="@(() => View(row.Id))" />
+        <GridIconButton Title="@(IsRtl ? "حذف" : "Delete")" OnClick="@(() => DeleteAsync(row.Id))" />
+    </text>;
+
+    private void View(int id) => _selected = _source.FirstOrDefault(x => x.Id == id);
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        try
+        {
+            var paged = await InquiriesAdmin.GetPagedAsync(_page, _pageSize);
+            _total = paged.TotalRecords;
+            _source = paged.data.ToList();
+            var data = _source.AsEnumerable();
+            if (!string.IsNullOrWhiteSpace(_search))
+            {
+                var q = _search.Trim();
+                data = data.Where(x =>
+                    x.Title.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                    x.Email.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                    x.Description.Contains(q, StringComparison.OrdinalIgnoreCase));
+            }
+            _rows = data.Select(x => new InquiryRow(x.Id, x.Title, x.Email, x.CreatedDate, x.IsRead)).ToList();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _loading = false; }
+    }
+
+    private async Task OnPageChanged(int page) { _page = page; await LoadAsync(); }
+
+    private async Task DeleteAsync(int id)
+    {
+        var ok = await Modal.ConfirmAsync(new ConfirmDialogOptions
+        {
+            Title = IsRtl ? "تأكيد" : "Confirm",
+            Message = IsRtl ? "حذف الاستفسار؟" : "Delete inquiry?",
+            ConfirmText = IsRtl ? "حذف" : "Delete",
+            CancelText = IsRtl ? "إلغاء" : "Cancel"
+        });
+        if (!ok) return;
+        try
+        {
+            await InquiriesAdmin.DeleteAsync(id);
+            if (_selected?.Id == id) _selected = null;
+            Toasts.Success(IsRtl ? "تم الحذف" : "Deleted");
+            await LoadAsync();
+        }
+        catch (Exception ex) { NotifyError(ex); }
+    }
+}

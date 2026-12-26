@@ -1,0 +1,27 @@
+@inject IPortalLoadingService Loading
+@implements IDisposable
+
+@if (Show)
+{
+    <div class="portal-loading-overlay portal-loading-inline" role="alert">
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status"></div>
+            @if (!string.IsNullOrEmpty(DisplayMessage))
+            {
+                <p class="mt-2 mb-0 text-muted">@DisplayMessage</p>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Visible { get; set; }
+    [Parameter] public string? Message { get; set; }
+
+    private bool Show => Visible || Loading.IsLoading;
+    private string? DisplayMessage => Message ?? Loading.Message;
+
+    protected override void OnInitialized() => Loading.OnChange += OnChanged;
+    public void Dispose() => Loading.OnChange -= OnChanged;
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+}

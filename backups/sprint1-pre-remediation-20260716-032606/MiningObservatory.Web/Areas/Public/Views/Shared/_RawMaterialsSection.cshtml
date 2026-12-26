@@ -1,0 +1,62 @@
+@model MiningObservatory.Web.ViewModels.Public.SectionMetricsViewModel?
+@if (Model != null)
+{
+    var isRtl = ViewData["IsRtl"] as bool? == true;
+    <section class="fmo-raw-materials-section">
+        <div class="row g-4 align-items-stretch fmo-raw-materials-grid">
+            <div class="col-lg-7 fmo-raw-materials-col-text">
+                @if (!string.IsNullOrWhiteSpace(Model.Title))
+                {
+                    <h2 class="fmo-raw-materials-title">@Model.Title</h2>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <p class="fmo-raw-materials-desc">@Model.Description</p>
+                }
+                @if (Model.HasCards)
+                {
+                    <div class="d-flex flex-wrap gap-3 fmo-raw-materials-cards">
+                        @foreach (var card in Model.Cards)
+                        {
+                            <div class="fmo-number-card text-center p-3 flex-shrink-0">
+                                <div class="small fw-semibold mb-1">@card.MainTitle</div>
+                                <div class="fs-3 fw-bold text-success">@card.Value.ToString("N0")</div>
+                                @if (!string.IsNullOrWhiteSpace(card.Subtitle))
+                                {
+                                    <div class="small fw-semibold mt-1">@card.Subtitle</div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            @if (Model.ShowChartPanel)
+            {
+                <div class="col-lg-5 fmo-raw-materials-col-chart">
+                    <div class="fmo-metrics-chart-panel h-100">
+                        <div class="fmo-metrics-chart-title">@(isRtl ? "مؤشرات المواد الخام" : "Raw materials indicators")</div>
+                        <div class="fmo-metrics-chart-bars" aria-hidden="true">
+                            <span style="--h:72%"></span>
+                            <span style="--h:55%"></span>
+                            <span style="--h:88%"></span>
+                            <span style="--h:64%"></span>
+                            <span style="--h:48%"></span>
+                            <span style="--h:76%"></span>
+                        </div>
+                        <div class="fmo-metrics-chart-actions" aria-hidden="true">
+                            <span class="fmo-metrics-chart-action fmo-metrics-chart-action-primary">
+                                @(isRtl ? "بيانات تفصيلية" : "Detailed data")
+                            </span>
+                            <span class="fmo-metrics-chart-action fmo-metrics-chart-action-icon">
+                                <i class="fa-solid fa-image" aria-hidden="true"></i>
+                            </span>
+                            <span class="fmo-metrics-chart-action fmo-metrics-chart-action-icon">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}

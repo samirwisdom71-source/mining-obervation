@@ -1,0 +1,85 @@
+@model MiningObservatory.Web.ViewModels.Public.HomeIndexViewModel
+@{
+    var isRtl = Model.IsRtl;
+    var videoUrl = Url.Content("~/media/hero-video");
+    var posterUrl = Url.Content("~/images/placeholders/hero-poster.svg");
+}
+<svg class="position-absolute" width="0" height="0" aria-hidden="true">
+    <defs>
+        <clipPath id="fmo-wave-clip" clipPathUnits="objectBoundingBox">
+            <path d="M0,0 H1 V0.9 C0.85,0.85, 0.6,0.98, 0.5,0.9 C0.4,0.82, 0.2,0.88, 0,0.95 V0 Z"></path>
+        </clipPath>
+    </defs>
+</svg>
+
+<section class="fmo-hero-fullscreen" aria-label="@(isRtl ? "قسم البداية" : "Hero")">
+    <div class="fmo-hero-media-wrap hero-wavy-bottom">
+        <div class="fmo-hero-media">
+            <video class="fmo-hero-video" autoplay muted loop playsinline preload="metadata"
+                   poster="@posterUrl"
+                   data-hero-video data-hero-poster="@posterUrl" src="@videoUrl">
+                <source src="@videoUrl" type="video/mp4" />
+            </video>
+            <div class="fmo-hero-fallback" aria-hidden="true"></div>
+        </div>
+        <div class="fmo-hero-overlay"></div>
+    </div>
+    <div class="fmo-hero-content">
+        <div class="container fmo-hero-stack">
+            <h1 class="fmo-hero-title">@(isRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory")</h1>
+
+            <div class="fmo-hero-search w-100">
+                <form method="get" asp-area="Public" asp-controller="Search" asp-action="Index" class="input-group input-group-lg">
+                    <input type="search" name="q" class="form-control @(isRtl ? "rounded-end" : "rounded-start")"
+                           placeholder="@(isRtl ? "بحث..." : "Search...")"
+                           data-algolia-app-id="@Model.Search.AppId"
+                           data-algolia-key="@Model.Search.SearchApiKey"
+                           data-algolia-index="@Model.Search.IndexName"
+                           data-suggest-url="/Public/Search/Suggest"
+                           @(Model.Search.Enabled ? "data-algolia-enabled=true" : null)
+                           autocomplete="off" />
+                    <button type="submit" class="btn btn-search-icon @(isRtl ? "rounded-start" : "rounded-end")" aria-label="@(isRtl ? "بحث" : "Search")">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+                <div id="algolia-hits-hero" class="list-group mt-2 d-none text-start shadow"></div>
+            </div>
+
+            <p class="fmo-hero-tagline mb-0">
+                <span class="bracket bracket-open">[</span>
+                <span class="fmo-hero-tagline-lines">
+                    <span class="tagline-line tagline-word">@(isRtl ? "من مواردنا" : "From our resources")</span>
+                    <span class="tagline-line tagline-word">@(isRtl ? "نبني" : "we build")</span>
+                    <span class="tagline-line tagline-word">@(isRtl ? "مستقبلنا" : "our future")</span>
+                </span>
+                <span class="bracket bracket-close">]</span>
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="fmo-inquiry-drawer-wrap">
+    <button type="button" class="fmo-inquiry-tab" aria-expanded="false" aria-controls="fmo-inquiry-panel">
+        @(isRtl ? "الاستفسارات" : "Inquiries")
+    </button>
+    <div class="fmo-inquiry-panel" id="fmo-inquiry-panel" role="region" aria-label="@(isRtl ? "نموذج الاستفسار" : "Inquiry form")">
+        <h2 class="h6 fw-bold text-fmo-primary mb-3">@(isRtl ? "استفسار / توصية" : "Inquiry / recommendation")</h2>
+        <form asp-area="Public" asp-controller="Inquiry" asp-action="Submit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+            <div class="mb-2">
+                <label class="form-label small">@(isRtl ? "العنوان" : "Title")</label>
+                <input name="Title" class="form-control form-control-sm" required />
+            </div>
+            <div class="mb-2">
+                <label class="form-label small">@(isRtl ? "البريد" : "Email")</label>
+                <input name="Email" type="email" class="form-control form-control-sm" required />
+            </div>
+            <div class="mb-2">
+                <label class="form-label small">@(isRtl ? "الوصف" : "Description")</label>
+                <textarea name="Description" class="form-control form-control-sm" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">@(isRtl ? "إرسال" : "Send")</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,213 @@
+@model CompanyProfilePageViewModel
+@{
+    var isRtl = Model.IsRtl;
+    ViewData["BodyClass"] = "public-company-detail";
+}
+
+<article class="fmo-company-detail">
+    <header class="fmo-company-hero">
+        <div class="container">
+            <div class="row align-items-center g-4 @(isRtl ? "flex-row-reverse" : "")">
+                <div class="col-lg-8">
+                    <nav aria-label="@(isRtl ? "مسار التنقل" : "Breadcrumb")" class="mb-2">
+                        <ol class="breadcrumb mb-0 small">
+                            <li class="breadcrumb-item"><a asp-action="Index">@(isRtl ? "قطاع الأعمال" : "Business")</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">@Model.Hero.Title</li>
+                        </ol>
+                    </nav>
+                    <h1 class="display-6 fw-bold text-dark mb-2">@Model.Hero.Title</h1>
+                    <div class="fmo-heading-accent mb-3" aria-hidden="true"></div>
+                    <ul class="fmo-company-stats list-unstyled d-flex flex-wrap gap-3 mb-0">
+                        @if (!string.IsNullOrWhiteSpace(Model.NoProject))
+                        {
+                            <li class="fmo-stat-card">
+                                <span class="fmo-stat-value">@Model.NoProject</span>
+                                <span class="fmo-stat-label">@(isRtl ? "مشاريع" : "Projects")</span>
+                            </li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.NoProduct))
+                        {
+                            <li class="fmo-stat-card">
+                                <span class="fmo-stat-value">@Model.NoProduct</span>
+                                <span class="fmo-stat-label">@(isRtl ? "منتجات" : "Products")</span>
+                            </li>
+                        }
+                        <li class="fmo-stat-card">
+                            <span class="fmo-stat-value">@Model.Views</span>
+                            <span class="fmo-stat-label">@(isRtl ? "مشاهدات" : "Views")</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 d-flex justify-content-center">
+                    <div class="fmo-company-logo-wrap">
+                        @if (!string.IsNullOrWhiteSpace(Model.Hero.ImageSrc))
+                        {
+                            <img src="@Model.Hero.ImageSrc" alt="@Model.Hero.Title" width="200" height="200" loading="eager" />
+                        }
+                        else
+                        {
+                            <div class="fmo-company-logo-fallback" aria-hidden="true"><i class="fa-solid fa-building"></i></div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-4 py-lg-5 d-flex flex-column gap-4">
+        @if (Model.HasOverview)
+        {
+            <section class="fmo-company-section" aria-labelledby="company-overview">
+                <h2 id="company-overview" class="h5 fw-bold fmo-blue-heading">@(isRtl ? "نظرة عامة" : "Overview")</h2>
+                <div class="fmo-richtext study-body">@Html.Raw(Model.Description)</div>
+            </section>
+        }
+
+        @if (Model.HasActivity)
+        {
+            <section class="fmo-company-section" aria-labelledby="company-activity">
+                <h2 id="company-activity" class="h5 fw-bold fmo-blue-heading">@(isRtl ? "النشاط التجاري" : "Business activity")</h2>
+                @if (!string.IsNullOrWhiteSpace(Model.Industry))
+                {
+                    <p class="mb-2"><strong>@(isRtl ? "القطاع:" : "Industry:")</strong> @Model.Industry</p>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Activity))
+                {
+                    <p class="mb-0 study-body">@Model.Activity</p>
+                }
+            </section>
+        }
+
+        @if (Model.HasLicense)
+        {
+            <section class="fmo-company-section" aria-labelledby="company-license">
+                <h2 id="company-license" class="h5 fw-bold fmo-blue-heading">@(isRtl ? "معلومات الترخيص" : "License information")</h2>
+                <p class="mb-0 study-body">@Model.LicenseInfo</p>
+            </section>
+        }
+
+        @if (Model.HasMapCoordinates)
+        {
+            <section class="fmo-company-section" aria-labelledby="company-location">
+                <h2 id="company-location" class="h5 fw-bold fmo-blue-heading">@(isRtl ? "الموقع" : "Location")</h2>
+                <div class="fmo-company-map"
+                     id="company-map"
+                     role="img"
+                     aria-label="@(isRtl ? "خريطة موقع الشركة" : "Company location map")"
+                     data-lat="@Model.Latitude"
+                     data-lng="@Model.Longitude"
+                     data-title="@Model.Hero.Title">
+                </div>
+                <p class="small text-muted mt-2 mb-0">@Model.Latitude, @Model.Longitude</p>
+            </section>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.ProjectProductDescription) || Model.Products.Count > 0)
+        {
+            <section class="fmo-company-section" aria-labelledby="company-products">
+                <h2 id="company-products" class="h5 fw-bold fmo-blue-heading">@(isRtl ? "المنتجات والمشاريع" : "Products & projects")</h2>
+                @if (!string.IsNullOrWhiteSpace(Model.ProjectProductDescription))
+                {
+                    <div class="fmo-richtext mb-3">@Html.Raw(Model.ProjectProductDescription)</div>
+                }
+                @if (Model.Products.Count > 0)
+                {
+                    <div class="row g-3 fmo-card-equal">
+                        @foreach (var p in Model.Products)
+                        {
+                            <div class="col-md-4">
+                                <div class="card g-shadow border-0 h-100 fmo-product-card">
+                                    @if (!string.IsNullOrWhiteSpace(p.ImageSrc))
+                                    {
+                                        <img src="@p.ImageSrc" class="card-img-top fmo-card-img" alt="@p.Title" loading="lazy" width="400" height="240" />
+                                    }
+                                    <div class="card-body"><h3 class="h6 fw-bold fmo-blue-heading mb-0">@p.Title</h3></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+        }
+
+        @if (Model.ProjectImages.Count > 0)
+        {
+            <section class="fmo-company-section" aria-labelledby="company-gallery">
+                <h2 id="company-gallery" class="h5 fw-bold fmo-blue-heading">@(isRtl ? "المعرض" : "Gallery")</h2>
+                <div class="row g-2 fmo-media-grid">
+                    @foreach (var img in Model.ProjectImages)
+                    {
+                        <div class="col-6 col-md-3">
+                            <img src="@img" class="img-fluid rounded g-shadow fmo-gallery-img" alt="" loading="lazy" width="300" height="200" />
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+
+        @if (Model.HasContacts)
+        {
+            <section class="fmo-company-section" aria-labelledby="company-contacts">
+                <h2 id="company-contacts" class="h5 fw-bold fmo-blue-heading">@(isRtl ? "التواصل" : "Contacts")</h2>
+                <ul class="list-unstyled mb-0 fmo-contact-list">
+                    @if (!string.IsNullOrWhiteSpace(Model.WebsiteUrl))
+                    {
+                        <li><i class="fa-solid fa-globe me-2" aria-hidden="true"></i><a href="@Model.WebsiteUrl" rel="noopener" target="_blank">@Model.WebsiteUrl</a></li>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.ContactEmail))
+                    {
+                        <li><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i><a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a></li>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.ContactPhone))
+                    {
+                        <li><i class="fa-solid fa-phone me-2" aria-hidden="true"></i><a href="tel:@Model.ContactPhone">@Model.ContactPhone</a></li>
+                    }
+                </ul>
+            </section>
+        }
+
+        @if (Model.RelatedInvestments.Count > 0)
+        {
+            <section class="fmo-company-section" aria-labelledby="company-investments">
+                <h2 id="company-investments" class="h5 fw-bold fmo-blue-heading">@(isRtl ? "فرص استثمارية" : "Investment opportunities")</h2>
+                <div class="row g-4 fmo-card-equal">
+                    @foreach (var inv in Model.RelatedInvestments)
+                    {
+                        ViewData["DetailsLabel"] = isRtl ? "التفاصيل" : "Details";
+                        <partial name="_InvestmentCard" model="inv" />
+                    }
+                </div>
+            </section>
+        }
+
+        @if (Model.RelatedCompanies.Count > 0)
+        {
+            <section class="fmo-company-section" aria-labelledby="related-companies">
+                <h2 id="related-companies" class="h5 fw-bold fmo-blue-heading">@(isRtl ? "شركات ذات صلة" : "Related companies")</h2>
+                <div class="row g-4 fmo-card-equal">
+                    @foreach (var c in Model.RelatedCompanies)
+                    {
+                        <partial name="_CompanyCard" model="c" />
+                    }
+                </div>
+            </section>
+        }
+    </div>
+
+    <p class="container pb-4">
+        <a asp-action="Index" class="c-btn">@(isRtl ? "← قطاع الأعمال" : "← Business sector")</a>
+    </p>
+</article>
+
+@section Styles {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="~/css/public-sprint3-business.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    @if (Model.HasMapCoordinates)
+    {
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+        <script src="~/js/public/company-detail-map.js" asp-append-version="true"></script>
+    }
+}

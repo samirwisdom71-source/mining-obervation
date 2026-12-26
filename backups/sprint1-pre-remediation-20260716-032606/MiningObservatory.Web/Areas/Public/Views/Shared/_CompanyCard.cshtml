@@ -1,0 +1,20 @@
+@model MiningObservatory.Web.ViewModels.Public.CompanyCardViewModel
+<div class="col-md-6 col-lg-4">
+    <article class="card h-100 border-0 shadow-sm fmo-company-card">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageSrc))
+        {
+            <img src="@Model.ImageSrc" class="card-img-top fmo-card-img" alt="@Model.Name" loading="lazy" />
+        }
+        <div class="card-body">
+            <h3 class="h6 fw-bold text-primary">@Model.Name</h3>
+            @if (!string.IsNullOrWhiteSpace(Model.NoProject) || !string.IsNullOrWhiteSpace(Model.NoProduct))
+            {
+                <p class="small text-muted mb-2">
+                    @if (!string.IsNullOrWhiteSpace(Model.NoProject)) { <span>@Model.NoProject @(ViewData["ProjectsLabel"] ?? "مشاريع")</span> }
+                    @if (!string.IsNullOrWhiteSpace(Model.NoProduct)) { <span class="ms-2">@Model.NoProduct @(ViewData["ProductsLabel"] ?? "منتجات")</span> }
+                </p>
+            }
+            <a asp-area="Public" asp-controller="Business" asp-action="Company" asp-route-id="@Model.CompanyUserId" class="stretched-link"></a>
+        </div>
+    </article>
+</div>

@@ -1,0 +1,42 @@
+
+
+.orange{
+    background: #f17c57fa;
+}
+.center {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.circle {
+  width: 15px;
+  height:15px;
+  border-radius: 50%;
+  box-shadow: 0px 0px 1px 1px #ff05051a;
+}
+
+.pulse {
+  animation: pulse-animation 2s infinite;
+}
+
+@keyframes pulse-animation {
+  0% {
+    box-shadow: 0 0 0 0px rgba(247, 255, 16, 0.875);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(232, 233, 210, 0.875);;
+  }
+}
+
+
+.master{
+  color:black;
+  float:right;
+}
+
+@media (max-width:900px){
+  .master{
+    display:none
+  }
+}

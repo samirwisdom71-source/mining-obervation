@@ -1,0 +1,66 @@
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.Extensions.DependencyInjection
+@using MiningObservatory.DAL.Entities
+@inject AuthenticationStateProvider AuthState
+@inject IServiceScopeFactory ScopeFactory
+
+<div class="dropdown portal-user-menu">
+    <button class="btn btn-sm btn-outline-primary dropdown-toggle portal-user-menu-btn" type="button" data-bs-toggle="dropdown">
+        @if (!string.IsNullOrEmpty(_profileImageUrl))
+        {
+            <img src="@_profileImageUrl" alt="" class="portal-user-menu-avatar" />
+        }
+        else
+        {
+            <span class="portal-user-menu-avatar portal-user-menu-avatar--placeholder" aria-hidden="true">
+                <i class="bi bi-person-fill"></i>
+            </span>
+        }
+        <span class="portal-user-menu-name">@_displayName</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+            <a class="dropdown-item" href="/portal/profile">
+                <i class="bi bi-person me-2"></i>@(IsRtl ? "الملف الشخصي" : "Profile")
+            </a>
+        </li>
+        <li><span class="dropdown-item-text small text-muted">@_roles</span></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li>
+            <form method="post" action="/Account/Auth/LogoutPost">
+                <AntiforgeryToken />
+                <button type="submit" class="dropdown-item">@(IsRtl ? "تسجيل الخروج" : "Logout")</button>
+            </form>
+        </li>
+    </ul>
+</div>
+
+@code {
+    [Parameter] public bool IsRtl { get; set; }
+    private string _displayName = "—";
+    private string _roles = "";
+    private string _profileImageUrl = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await AuthState.GetAuthenticationStateAsync();
+        var principal = state.User;
+        _displayName = principal.Identity?.Name
+            ?? principal.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value
+            ?? "User";
+        _roles = string.Join(", ", principal.Claims
+            .Where(c => c.Type == System.Security.Claims.ClaimTypes.Role)
+            .Select(c => c.Value));
+
+        if (principal.Identity?.IsAuthenticated != true)
+            return;
+
+        using var scope = ScopeFactory.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.GetUserAsync(principal);
+        if (user is not null && !string.IsNullOrWhiteSpace(user.ProfileImageUrl))
+        {
+            _profileImageUrl = PublicMediaUrls.UserProfileImageLocal(user.ProfileImageUrl.Trim());
+        }
+    }
+}

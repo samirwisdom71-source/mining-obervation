@@ -1,0 +1,7 @@
+@* Static SSR: menu renders with the initial HTML (no interactive circuit wait). *@
+<PortalSidebar Collapsed="Collapsed" IsRtl="IsRtl" />
+
+@code {
+    [Parameter] public bool Collapsed { get; set; }
+    [Parameter] public bool IsRtl { get; set; }
+}

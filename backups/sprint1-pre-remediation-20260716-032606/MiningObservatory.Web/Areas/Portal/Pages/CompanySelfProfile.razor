@@ -1,0 +1,114 @@
+@page "/portal/company-self-profile"
+@layout CompanyShellLayout
+@attribute [Authorize(Policy = AuthPolicies.CompanyProfile)]
+@rendermode InteractiveServer
+@inherits PortalPageBase
+@inject IPortalCompaniesAdminService CompaniesAdmin
+@inject AuthenticationStateProvider AuthState
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "إدارة ملف الشركة" : "Company profile")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<div class="portal-company-page-header mb-4">
+    <h1 class="h4 mb-1">@(IsRtl ? "إدارة ملف الشركة" : "Company profile management")</h1>
+    <p class="text-muted mb-0 small">
+        @(IsRtl
+            ? "حدّث بيانات شركتك ومنتجاتها وموقعها على الخريطة. التعديلات قد تحتاج موافقة الإدارة قبل النشر."
+            : "Update your company details, products, and map location. Changes may require admin approval before publishing.")
+    </p>
+</div>
+
+@if (!_loading && !_model.IsApproved)
+{
+    <div class="alert alert-warning d-flex align-items-start gap-2 mb-3" role="status">
+        <i class="bi bi-hourglass-split mt-1"></i>
+        <div>
+            @(IsRtl
+                ? "ملف الشركة قيد المراجعة أو غير منشور بعد. يمكنك متابعة التعديل والحفظ."
+                : "Your company profile is pending review or not yet published. You can continue editing and saving.")
+        </div>
+    </div>
+}
+
+@if (!_loading)
+{
+    <CompanyEditor Model="_model"
+                   IsRtl="IsRtl"
+                   IsSaving="_saving"
+                   ApiBaseUrl="@_apiBase"
+                   CancelHref="/"
+                   OnSave="SaveAsync" />
+}
+
+@code {
+    private PortalCompanyEditModel _model = new();
+    private bool _loading = true;
+    private bool _saving;
+    private string _apiBase = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _apiBase = AppSettings.Value.ApiUrl ?? "";
+        try
+        {
+            var state = await AuthState.GetAuthenticationStateAsync();
+            var accountId = ResolveAccountId(state);
+            if (string.IsNullOrEmpty(accountId))
+            {
+                Toasts.Error(IsRtl ? "تعذر تحديد حساب الشركة." : "Could not resolve company account.");
+                return;
+            }
+
+            _model = await CompaniesAdmin.LoadEditModelByAccountIdAsync(accountId);
+        }
+        catch (Exception ex)
+        {
+            NotifyError(ex);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        var state = await AuthState.GetAuthenticationStateAsync();
+        var accountId = ResolveAccountId(state);
+        if (state.User.IsInRole(AuthRoles.Company)
+            && !string.Equals(_model.CompanyId, accountId, StringComparison.Ordinal))
+        {
+            Toasts.Error(IsRtl ? "غير مسموح بتعديل ملف شركة أخرى." : "You cannot edit another company's profile.");
+            return;
+        }
+
+        if (_model.Id <= 0)
+        {
+            Toasts.Error(IsRtl ? "لم يُنشأ ملف الشركة بعد. تواصل مع الإدارة." : "Company profile not found. Contact administration.");
+            return;
+        }
+
+        _saving = true;
+        try
+        {
+            await CompaniesAdmin.SaveAsync(_model);
+            if (!string.IsNullOrEmpty(accountId))
+                _model = await CompaniesAdmin.LoadEditModelByAccountIdAsync(accountId);
+
+            Toasts.Success(IsRtl ? "تم الحفظ — قد يتطلب الموافقة قبل النشر" : "Saved — approval may be required before publishing");
+        }
+        catch (Exception ex)
+        {
+            NotifyError(ex);
+        }
+        finally
+        {
+            _saving = false;
+        }
+    }
+
+    private static string? ResolveAccountId(AuthenticationState state) =>
+        state.User.FindFirst("uid")?.Value
+        ?? state.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+}

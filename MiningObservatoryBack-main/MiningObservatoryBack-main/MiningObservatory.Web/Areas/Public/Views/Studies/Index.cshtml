@@ -1,0 +1,135 @@
+@model StudyListViewModel
+
+@{
+
+    ViewData["BodyClass"] = "public-studies";
+
+    ViewData["IsRtl"] = Model.IsRtl;
+
+    ViewData["ReadMoreLabel"] = Model.IsRtl ? "عرض التفاصيل" : "View Details";
+
+    var searchPlaceholder = Model.IsRtl ? "بحث  ..." : "Search  ...";
+
+    var pageSize = Model.Studies.PageSize > 0 ? Model.Studies.PageSize : 8;
+
+    var totalPages = Model.Studies.TotalPages > 0
+
+        ? Model.Studies.TotalPages
+
+        : (Model.Studies.TotalRecords > 0
+
+            ? (int)Math.Ceiling(Model.Studies.TotalRecords / (double)pageSize)
+
+            : (Model.Studies.Items.Count > 0 ? 1 : 0));
+
+}
+
+<link rel="stylesheet" href="~/css/public-pass-studies.css" asp-append-version="true" />
+
+
+
+<partial name="_PageHeader" model="Model.PageHeader" />
+
+
+
+<section class="fmo-studies-search-section">
+
+    <div class="container d-flex justify-content-center fmo-studies-search-row">
+
+        <form method="get" class="fmo-studies-search-form" role="search">
+
+            <label class="visually-hidden" for="studies-search">@searchPlaceholder</label>
+
+            <div class="fmo-studies-search-wrap">
+
+                <i class="fa-solid fa-magnifying-glass fmo-studies-search-icon" aria-hidden="true"></i>
+
+                <input type="search" id="studies-search" name="q" value="@Model.SearchQuery"
+
+                       class="fmo-studies-search-input" placeholder="@searchPlaceholder" autocomplete="off" />
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+@if (Model.Studies.Items.Count > 0)
+
+{
+
+    <section class="fmo-studies-list-section">
+
+        <div class="container fmo-studies-grid-row">
+
+            <ul class="fmo-studies-grid list-unstyled mb-0"
+
+                id="fmo-studies-grid"
+
+                data-current-page="@Model.Studies.Page"
+
+                data-total-pages="@totalPages"
+
+                data-total-records="@Model.Studies.TotalRecords"
+
+                data-page-size="@pageSize"
+
+                data-search="@(Model.SearchQuery ?? "")"
+
+                data-load-url="@Url.Action("Index", "Studies", new { area = "Public" })">
+
+                @foreach (var study in Model.Studies.Items)
+
+                {
+
+                    <partial name="_StudyCard" model="study" />
+
+                }
+
+            </ul>
+
+            <div class="fmo-studies-scroll-pad" aria-hidden="true"></div>
+
+            <div class="fmo-studies-load-status text-center py-4 d-none" id="fmo-studies-load-status" aria-live="polite"></div>
+
+        </div>
+
+    </section>
+
+}
+
+else
+
+{
+
+    <section class="fmo-studies-empty-section">
+
+        <div class="container fmo-studies-empty-row d-flex flex-column align-items-center justify-content-center">
+
+            <div class="fmo-studies-empty-art" aria-hidden="true"></div>
+
+            <p class="fmo-studies-empty-text fw-semibold mb-0">
+
+                @(Model.IsRtl ? "لا توجد دراسات" : "No studies exist")
+
+            </p>
+
+        </div>
+
+    </section>
+
+}
+
+
+
+@section Scripts {
+
+    <script src="~/js/public/studies-page.js" asp-append-version="true"></script>
+
+}
+
+

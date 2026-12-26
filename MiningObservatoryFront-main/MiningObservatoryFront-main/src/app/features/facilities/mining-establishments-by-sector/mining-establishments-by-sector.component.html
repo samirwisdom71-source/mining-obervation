@@ -1,0 +1,45 @@
+<div class="flex gap-5  container">
+    <div class="flex flex-col gap-10 w-1/2">
+        <h2 class="text-2xl font-bold text-customBlue-primary">
+            عدد المنشآت التعدينية المصرح لها في كل قطاع سنوات
+        </h2>
+        <p class="leading-8">
+            يتميز قطاع التعدين بنموه الكبير واهتمامه بتطوير المنشآت التعدينية عبر سياسات مستدامة لتقليل البصمة الكربونية
+            وتعزيز
+            البيئة الاقتصادية للإمارة ، تشمل مشاريع متنوعة في إنتاج مواد مثل الحجر الجيري والكنكري، وتوريد مواد البناء
+            والبنى
+            التحتية، إذ تُصدر الفجيرة ما يقارب 70% من إنتاج الجابرو المستخدم في تشييد المرافق والبنية التحتية داخل
+            الإمارات
+            وخارجها​.
+        </p>
+        <div class="flex gap-10 flex-wrap">
+            <div class="counter-card">
+                <span class="text-sm font-semibold">
+                    إجمالي عدد المنشآت
+                </span>
+                <span class="text-5xl font-semibold  text-customGreen-primary">
+                    0
+                </span>
+                <span class="text-sm font-semibold">
+                    منشأة
+                </span>
+
+            </div>
+            <div class="counter-card">
+                <span class="text-sm font-semibold text-center">
+                    إجمالي عدد المواد
+                </span>
+                <span class="text-5xl font-semibold  text-customGreen-primary">
+                    0
+                </span>
+                <span class="text-sm font-semibold">
+                    مادة تعدينية
+                </span>
+
+            </div>
+        </div>
+    </div>
+    <div class="w-1/2 ">
+        <div echarts [options]="option" style="height: 400px; width: 100%;"> </div>
+    </div>
+</div>

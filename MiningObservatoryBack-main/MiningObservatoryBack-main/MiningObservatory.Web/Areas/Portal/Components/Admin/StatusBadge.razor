@@ -1,0 +1,18 @@
+<span class="badge @CssClass">@Text</span>
+
+@code {
+    [Parameter] public string Text { get; set; } = "";
+    [Parameter] public StatusBadgeKind Kind { get; set; } = StatusBadgeKind.Neutral;
+
+    private string CssClass => Kind switch
+    {
+        StatusBadgeKind.Success => "bg-success",
+        StatusBadgeKind.Warning => "bg-warning text-dark",
+        StatusBadgeKind.Danger => "bg-danger",
+        StatusBadgeKind.Info => "bg-info text-dark",
+        StatusBadgeKind.Primary => "bg-primary",
+        _ => "bg-secondary"
+    };
+
+    public enum StatusBadgeKind { Neutral, Success, Warning, Danger, Info, Primary }
+}

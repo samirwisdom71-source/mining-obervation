@@ -1,0 +1,97 @@
+@model MaterialDetailsViewModel
+@{
+    var isRtl = Model.IsRtl;
+}
+<section class="fmo-page-header py-5">
+    <div class="container">
+        <nav class="fmo-breadcrumb mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a asp-area="Public" asp-controller="Home" asp-action="Index">@(isRtl ? "الرئيسية" : "Home")</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-area="Public" asp-controller="Minerals" asp-action="All">@(isRtl ? "بيانات المعادن" : "Minerals data")</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Hero.Title</li>
+            </ol>
+        </nav>
+        <h1 class="display-6 fw-bold mb-0">@Model.Hero.Title</h1>
+    </div>
+</section>
+
+<div class="container fmo-material-detail-layout">
+    <div class="fmo-material-detail-desc">
+        <h2 class="h4 fmo-blue-heading mb-3">@(isRtl ? "الوصف" : "Description")</h2>
+        <div class="study-body" dir="ltr">@Html.Raw(Model.Description)</div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.Hero.ImageSrc))
+    {
+        <div class="fmo-material-detail-img g-shadow">
+            <img src="@Model.Hero.ImageSrc" alt="@Model.Hero.Title" />
+        </div>
+    }
+</div>
+
+@if (Model.GalleryImages.Count > 1)
+{
+    <div class="container pb-4">
+        <h2 class="h4 fmo-blue-heading mb-3">@(isRtl ? "معرض الصور" : "Image gallery")</h2>
+        <div class="row g-2">
+            @foreach (var img in Model.GalleryImages)
+            {
+                <div class="col-4 col-md-3">
+                    <img src="@img" class="img-fluid rounded g-shadow" alt="" loading="lazy" />
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@if (Model.Properties.Count > 0)
+{
+    <div class="container fmo-section-gap pt-0">
+        <h2 class="h4 fmo-blue-heading mb-4">
+            @(isRtl ? "الخصائص" : "Properties") — @Model.Hero.Title
+        </h2>
+        <ul class="fmo-property-list">
+            @foreach (var p in Model.Properties)
+            {
+                <li>
+                    <h3>@p.Title</h3>
+                    <p class="small text-muted mb-0">@p.Description</p>
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+@if (Model.Industries.Count > 0)
+{
+    <div class="container fmo-section-gap pt-0 pb-5">
+        <h2 class="h4 fmo-blue-heading mb-4">
+            @(isRtl ? "الصناعات المرتبطة" : "Related industries") — @Model.Hero.Title
+        </h2>
+        <div class="row g-4">
+            @foreach (var i in Model.Industries)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <article class="fmo-industry-card g-shadow">
+                        @if (!string.IsNullOrWhiteSpace(i.ImageSrc))
+                        {
+                            <img src="@i.ImageSrc" class="industry-img" alt="@i.Title" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="industry-img bg-light"></div>
+                        }
+                        <div class="industry-title g-gradient">@i.Title</div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<p class="container pb-4">
+    <a asp-action="All" class="c-btn">@(isRtl ? "← جميع المواد" : "← All materials")</a>
+</p>

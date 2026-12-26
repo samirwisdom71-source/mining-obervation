@@ -1,0 +1,30 @@
+@model MiningObservatory.Web.ViewModels.Public.HomeIndexViewModel
+@{
+    var isRtl = Model?.IsRtl ?? ViewData["IsRtl"] as bool? ?? false;
+    var heading = string.IsNullOrWhiteSpace(Model?.ResearchHeading)
+        ? (isRtl ? "أبحاث ودراسات" : "Research and Studies")
+        : Model.ResearchHeading;
+    var lead = string.IsNullOrWhiteSpace(Model?.ResearchLead)
+        ? (isRtl
+            ? "حلول رقمية وأدوات مبتكرة لتسهيل عملية الاستثمار حيث نقدم تجربة ذكية وتقنيات حديثة عبر منصتنا لمساعدة المستثمرين على المنافسة والتقدم. تُعتبر إمارة الفجيرة في الإمارات العربية المتحدة واحدة من المناطق الرئيسية التي تملك ثروات طبيعية غنية، خاصةً في مجال التعدين."
+            : "Digital solutions and innovative tools to facilitate the investment process, offering a smart experience and modern technologies through our platform to help investors compete and advance. Fujairah, in the United Arab Emirates, is considered one of the main regions with rich natural resources, particularly in the field of mining.")
+        : Model.ResearchLead;
+}
+<section class="fmo-research-studies animate-on-scroll" aria-labelledby="research-studies-heading">
+    <div class="container py-5">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6">
+                <h2 id="research-studies-heading" class="fmo-research-title">@heading</h2>
+                <p class="fmo-research-lead">@lead</p>
+                <a asp-area="Public" asp-controller="Studies" asp-action="Index" class="c-btn fmo-research-btn mt-3">
+                    @(isRtl ? "المزيد" : "More")
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <div class="fmo-research-illustration rounded overflow-hidden">
+                    <img src="~/images/home-research-illustration.svg" alt="" class="img-fluid w-100" loading="lazy" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

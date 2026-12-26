@@ -1,0 +1,25 @@
+@using System.Globalization
+@{
+    var isRtl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    ViewData["Title"] = isRtl ? "سياسة مشاركة البيانات" : "Data Sharing Policy";
+    ViewData["IsRtl"] = isRtl;
+    ViewData["PolicyTitle"] = isRtl ? "سياسة مشاركة البيانات" : "Data Sharing Policy";
+    ViewData["PolicySubtitle"] = isRtl ? "مرصد الفجيرة التعديني" : "Fujairah Mining Observatory";
+    ViewData["PolicyIntro"] = isRtl
+        ? "تهدف سياسة مشاركة البيانات إلى توضيح المبادئ والإجراءات المتعلقة بتبادل البيانات مع الجهات المعنية والمجتمع الأكاديمي والقطاع الخاص، بما يضمن الاستخدام الأمثل للمعلومات ويعزز الشفافية والتعاون."
+        : "This policy outlines the principles and procedures for sharing data with relevant authorities, academic institutions, and the private sector, ensuring optimal use of information and promoting transparency and collaboration.";
+    ViewData["PolicySections"] = isRtl
+        ? new List<(string, IReadOnlyList<string>)>
+        {
+            ("الجهات المؤهلة لاستلام البيانات:", new[] { "الجهات الحكومية والاتحادية ذات العلاقة.", "الجامعات ومراكز الأبحاث.", "المستثمرون المرخصون والجهات المهنية." }),
+            ("آليات المشاركة:", new[] { "عبر طلب رسمي يتم تقديمه من خلال الموقع.", "توقيع اتفاقية مشاركة بيانات عند الضرورة.", "مشاركة بيانات ذات طابع حساس تكون محدودة ومقيدة بضوابط أمنية." }),
+            ("ضوابط المشاركة:", new[] { "الالتزام باستخدام البيانات في الغرض المخصص لها فقط.", "منع نسخ أو تداول البيانات لأطراف ثالثة دون إذن.", "التقيّد بحقوق الملكية الفكرية وذكر مصدر البيانات الرسمي." })
+        }
+        : new List<(string, IReadOnlyList<string>)>
+        {
+            ("Eligible Data Recipients:", new[] { "Federal and local government entities.", "Universities and research institutions.", "Licensed investors and professional bodies." }),
+            ("Data Sharing Mechanisms:", new[] { "Through formal requests submitted via the website.", "Based on a signed Data Sharing Agreement where required.", "Sensitive data is shared with restricted access and under security protocols." }),
+            ("Sharing Conditions:", new[] { "Data must be used solely for the purpose for which it was shared.", "Reproduction or redistribution to third parties is prohibited without authorization.", "Recipients must respect intellectual property rights and acknowledge the official data source." })
+        };
+}
+<partial name="_PolicyDocument" />

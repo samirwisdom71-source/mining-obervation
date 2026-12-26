@@ -1,0 +1,48 @@
+@model MiningObservatory.Web.ViewModels.Public.MineralsIndexViewModel
+@{
+    var isRtl = Model.IsRtl;
+    ViewData["BodyClass"] = "public-minerals";
+    ViewData["IsRtl"] = isRtl;
+}
+
+<partial name="_PageHeader" model="Model.PageHeader" />
+
+@* Title alone is not enough — avoid empty section shells from neutral fallbacks. *@
+@if (Model.RawMaterials is { } raw && (raw.HasCards || !string.IsNullOrWhiteSpace(raw.Description) || (raw.ShowChartPanel && !string.IsNullOrWhiteSpace(raw.ChartOptionsJson))))
+{
+    <div class="container py-10 fmo-minerals-raw fmo-minerals-section-block">
+        <partial name="_RawMaterialsSection" model="raw" />
+    </div>
+}
+
+@if (Model.MineralsCarousel?.HasItems == true)
+{
+    <div class="container fmo-minerals-carousel-wrap fmo-minerals-section-block">
+        <partial name="_MaterialsCarousel" model="Model.MineralsCarousel" />
+    </div>
+}
+
+@if (Model.MineralsSectionTwo is { } sectionTwo && (sectionTwo.HasCards || !string.IsNullOrWhiteSpace(sectionTwo.Description) || (sectionTwo.ShowChartPanel && !string.IsNullOrWhiteSpace(sectionTwo.ChartOptionsJson))))
+{
+    <div class="container py-10 fmo-minerals-section-two fmo-minerals-section-block">
+        <partial name="_SectionMetricsPanel" model="sectionTwo" />
+    </div>
+}
+@if (Model.MiningMaps?.HasItems == true)
+{
+    <div class="fmo-minerals-mining-areas py-5 fmo-minerals-section-block">
+        <p class="container small text-muted mb-2">
+            @(isRtl ? "القسم الثالث: خرائط مناطق التعدين (M3) — بيانات معتمدة من إدارة الخرائط في البوابة." : "Section 3: Mining area maps (M3) — data managed from Maps in the admin portal.")
+        </p>
+        <partial name="_MiningAreasCarousel" model="Model.MiningMaps" />
+    </div>
+}
+
+@section Scripts {
+    @if ((Model.RawMaterials?.ShowChartPanel == true && !string.IsNullOrWhiteSpace(Model.RawMaterials.ChartOptionsJson))
+        || (Model.MineralsSectionTwo?.ShowChartPanel == true && !string.IsNullOrWhiteSpace(Model.MineralsSectionTwo.ChartOptionsJson)))
+    {
+        <script src="https://unpkg.com/echarts@5.5.1/dist/echarts.min.js" crossorigin="anonymous" defer></script>
+        <script src="~/js/public/facilities-page.js" asp-append-version="true" defer></script>
+    }
+}

@@ -1,0 +1,29 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<div class="mb-3">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="form-label">@Label</label>
+    }
+    <InputFile OnChange="OnFileSelected" accept="@Accept" class="form-control" multiple="@AllowMultiple" />
+    @if (_selectedName is not null)
+    {
+        <p class="small text-muted mt-1 mb-0">@_selectedName</p>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string Accept { get; set; } = "*/*";
+    [Parameter] public bool AllowMultiple { get; set; }
+    [Parameter] public EventCallback<IBrowserFile> FileChanged { get; set; }
+
+    private string? _selectedName;
+
+    private async Task OnFileSelected(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        _selectedName = file.Name;
+        await FileChanged.InvokeAsync(file);
+    }
+}

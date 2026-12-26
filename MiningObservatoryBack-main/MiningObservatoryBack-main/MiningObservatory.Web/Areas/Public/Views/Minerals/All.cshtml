@@ -1,0 +1,40 @@
+@model MaterialListViewModel
+@{
+    var isRtl = Model.IsRtl;
+    ViewData["IsRtl"] = isRtl;
+    var homeLabel = isRtl ? "الرئيسية" : "Home";
+    var mineralsLabel = isRtl ? "بيانات المعادن" : "Minerals data";
+    var pageTitle = isRtl ? "جميع المواد" : "All materials";
+}
+<section class="fmo-list-page-header">
+    <div class="container">
+        <nav class="fmo-breadcrumb-bar" aria-label="Breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a asp-area="Public" asp-controller="Home" asp-action="Index">@homeLabel</a></li>
+                <li class="breadcrumb-item"><a asp-area="Public" asp-controller="Minerals" asp-action="Index">@mineralsLabel</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@pageTitle</li>
+            </ol>
+        </nav>
+        <h1 class="fmo-list-page-title">@pageTitle</h1>
+    </div>
+</section>
+
+<div class="container py-5">
+    <form method="get" class="row g-2 mb-4 fmo-materials-all-search">
+        <div class="col-md-8">
+            <input type="search" name="q" value="@Model.SearchQuery" class="form-control"
+                   placeholder="@(isRtl ? "بحث..." : "Search...")" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn c-btn w-100">@(isRtl ? "بحث" : "Search")</button>
+        </div>
+    </form>
+    <div class="row g-3">
+        @foreach (var m in Model.Items.Items)
+        {
+            <partial name="_MaterialCard" model="m" />
+        }
+    </div>
+    @{ ViewData["Page"] = Model.Items.Page; ViewData["TotalPages"] = Model.Items.TotalPages; ViewData["PaginationAction"] = "All"; }
+    <partial name="_Pagination" />
+</div>

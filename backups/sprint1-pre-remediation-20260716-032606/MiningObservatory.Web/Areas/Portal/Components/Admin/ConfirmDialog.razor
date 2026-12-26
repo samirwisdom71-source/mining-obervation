@@ -1,0 +1,25 @@
+@inject IModalService Modal
+@implements IDisposable
+
+@if (Modal.PendingConfirm is { } opts)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,.45);">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@opts.Title</h5>
+                </div>
+                <div class="modal-body">@opts.Message</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => Modal.CompleteConfirm(false)">@opts.CancelText</button>
+                    <button type="button" class="btn @(opts.IsDanger ? "btn-danger" : "btn-primary")" @onclick="() => Modal.CompleteConfirm(true)">@opts.ConfirmText</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized() => Modal.OnChange += StateHasChanged;
+    public void Dispose() => Modal.OnChange -= StateHasChanged;
+}

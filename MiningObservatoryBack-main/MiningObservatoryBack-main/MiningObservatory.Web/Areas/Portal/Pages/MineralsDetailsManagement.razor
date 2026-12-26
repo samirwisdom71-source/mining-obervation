@@ -1,0 +1,127 @@
+@page "/portal/minerals-details-management"
+@page "/portal/minerals-details-management/{Id:int}"
+@attribute [Authorize(Policy = AuthPolicies.PortalAccess)]
+@inherits PortalPageBase
+@inject IPortalMineralsAdminService MineralsAdmin
+@inject NavigationManager Nav
+@inject Microsoft.Extensions.Options.IOptions<MiningObservatory.BLL.DTOs.Configration.AppSettings> AppSettings
+
+<PageTitle>@(IsRtl ? "تفاصيل المادة" : "Material details")</PageTitle>
+<LoadingOverlay Visible="_loading" />
+
+<h1 class="h4 mb-3">@(_editId > 0 ? (IsRtl ? "تعديل مادة" : "Edit material") : (IsRtl ? "إضافة مادة" : "Add material"))</h1>
+
+@if (!_loading)
+{
+    <MineralEditor Model="_model" IsRtl="IsRtl" IsSaving="_saving" ApiBaseUrl="@_apiBase"
+                   CancelHref="/portal/mineral-list-management" OnSave="SaveAsync" />
+}
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private PortalMineralEditModel _model = new();
+    private bool _loading = true;
+    private bool _saving;
+    private int _editId;
+    private string _apiBase = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _apiBase = AppSettings.Value.ApiUrl ?? "";
+        _editId = Id ?? 0;
+        SetBreadcrumbs((IsRtl ? "البوابة" : "Portal", "/portal/dashboard"),
+            (IsRtl ? "المعادن" : "Minerals", "/portal/minerals-management"),
+            (_editId > 0 ? (IsRtl ? "تعديل" : "Edit") : (IsRtl ? "إضافة" : "Add"), null)!);
+
+        if (_editId > 0)
+        {
+            try
+            {
+                var dto = await MineralsAdmin.GetForEditAsync(_editId);
+                if (dto is null) { Toasts.Error(IsRtl ? "غير موجود" : "Not found"); return; }
+                _model = new PortalMineralEditModel
+                {
+                    Id = dto.Id,
+                    Name = dto.Name ?? "",
+                    NameEn = dto.NameEn ?? "",
+                    Description = dto.Description ?? "",
+                    DescriptionEn = dto.DescriptionEn ?? "",
+                    MineralsImagePath = dto.MineralsImage,
+                    GeologicalDescriptionAr = dto.GeologicalDescriptionAr ?? "",
+                    GeologicalDescriptionEn = dto.GeologicalDescriptionEn ?? "",
+                    LocationDescriptionAr = dto.LocationDescriptionAr ?? "",
+                    LocationDescriptionEn = dto.LocationDescriptionEn ?? "",
+                    MapReference = dto.MapReference ?? "",
+                    ReferenceSource = dto.ReferenceSource ?? "",
+                    VerifiedBy = dto.VerifiedBy ?? "",
+                    LastReviewed = dto.LastReviewed,
+                    Approved = dto.Approved,
+                    Visible = dto.Visible,
+                    Status = dto.Status ?? "",
+                    DisplayOrder = dto.DisplayOrder,
+                    Properties = (dto.Properties ?? []).Select(p => new PortalMineralPropertyModel
+                    {
+                        Id = p.Id,
+                        Title = p.Title ?? "",
+                        TitleEn = p.TitleEn ?? "",
+                        Description = p.Description ?? "",
+                        DescriptionEn = p.DescriptionEn ?? ""
+                    }).ToList(),
+                    Industries = (dto.Industries ?? []).Select(i => new PortalMineralIndustryModel
+                    {
+                        Id = i.Id,
+                        Title = i.Title ?? "",
+                        TitleEn = i.TitleEn ?? "",
+                        IndustryImagePath = i.IndustryImage
+                    }).ToList(),
+                    Locations = (dto.Locations ?? []).Select(l => new PortalMineralLocationModel
+                    {
+                        Id = l.Id,
+                        LocationDescriptionAr = l.LocationDescriptionAr ?? "",
+                        LocationDescriptionEn = l.LocationDescriptionEn ?? "",
+                        GisReference = l.GisReference ?? "",
+                        MapLayer = l.MapLayer ?? "",
+                        Governorate = l.Governorate ?? "",
+                        Region = l.Region ?? "",
+                        Latitude = l.Latitude,
+                        Longitude = l.Longitude,
+                        GeoJson = l.GeoJson ?? "",
+                        ReferenceSource = l.ReferenceSource ?? "",
+                        VerifiedBy = l.VerifiedBy ?? "",
+                        LastReviewed = l.LastReviewed,
+                        Approved = l.Approved,
+                        Visible = l.Visible,
+                        DisplayOrder = l.DisplayOrder
+                    }).ToList(),
+                    OreGrades = (dto.OreGrades ?? []).Select(g => new PortalMineralOreGradeModel
+                    {
+                        Id = g.Id,
+                        OreGrade = g.OreGrade,
+                        Unit = g.Unit,
+                        Source = g.Source ?? "",
+                        VerifiedDate = g.VerifiedDate,
+                        Approved = g.Approved,
+                        Visible = g.Visible,
+                        DisplayOrder = g.DisplayOrder
+                    }).ToList()
+                };
+            }
+            catch (Exception ex) { NotifyError(ex); }
+        }
+        _loading = false;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        try
+        {
+            var id = await MineralsAdmin.SaveAsync(_model);
+            Toasts.Success(IsRtl ? "تم الحفظ" : "Saved");
+            Nav.NavigateTo($"/portal/minerals-details-management/{id}", replace: true);
+        }
+        catch (Exception ex) { NotifyError(ex); }
+        finally { _saving = false; }
+    }
+}
